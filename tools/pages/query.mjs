@@ -96,7 +96,7 @@ export default function query(ctx) {
           <button type="button" class="btn small ghost" id="qb-forget" hidden>Forget it</button>
           <input type="file" id="qb-dir" webkitdirectory multiple hidden>
         </div>
-        <p class="qb-own-note">Or drop one on the workbench. The files go from your disk to this tab's Worker and no further: this page may connect to ontosys.io only, and sends them nowhere. The build is held in memory until you forget it or close the tab.</p>
+        <p class="qb-own-note">Or drop one on the workbench. The files go from your disk to this tab's Worker and no further: this page may connect to ontosys.io only, and sends them nowhere. If your browser asks whether to upload them, it means handing them to this page. The build is held in memory until you forget it or close the tab.</p>
       </div>
     </div>
     <h2 class="qb-h">Questions</h2>

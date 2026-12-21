@@ -16,9 +16,11 @@
 //   out: { id, type: "bytes", name, data }
 //   in:  { id, op: "forget", build }                              let a build held here go
 //   out: { id, type: "forgot" }
-//   in:  { id, op: "query", build, sparql, limit }                a read-only SPARQL query over a build held here
-//   out: { id, type: "done", answer, ms, memory }  or  { id, type: "error", message, fatal }
-import { build as buildFiles, query, version } from "ontosys";
+//   in:  { id, op: "query", build, sparql, limit }                a read-only SPARQL query over a build held here,
+//                                                                 loaded into a store on its first question and
+//                                                                 kept there (load(), ontosys 0.22.5)
+//   out: { id, type: "done", answer, ms, loadMs, memory }  or  { id, type: "error", message, fatal }
+import { build as buildFiles, load as loadStore, version } from "ontosys";
 import init from "ontosys-glue";
 
 // by the time this runs the package has fetched and compiled its wasm (the import awaited it): the page times the load
@@ -26,7 +28,27 @@ const wasm = await init(); // the instance the package already made: its memory 
 const memory = () => wasm.memory.buffer.byteLength;
 postMessage({ type: "ready", version, memory: memory() });
 
-const builds = new Map(); // id -> Promise<{ files: Map<name, Uint8Array>, info, ms }>
+const builds = new Map(); // id -> Promise<{ files: Map<name, Uint8Array>, gz?: Map<name, Uint8Array>, info, ms, store? }>
+
+// a build let go: its store gives its memory back at once
+function drop(id) {
+  const b = builds.get(id);
+  builds.delete(id);
+  b?.then((x) => { x.store?.free(); x.store = null; }, () => {});
+}
+
+// a build's store, loaded on its first question and kept: each question after it is answered without loading again
+function storeOf(b) {
+  if (b.store) return { store: b.store, loadMs: null };
+  const t = performance.now();
+  b.store = loadStore(b.files);
+  return { store: b.store, loadMs: performance.now() - t };
+}
+
+// bytes kept gzipped, about a twentieth of their size, and unpacked when asked for
+const squeeze = async (bytes, how) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(how)).arrayBuffer());
+const pack = (bytes) => squeeze(bytes, new CompressionStream("gzip"));
+const unpackBytes = (gz) => squeeze(gz, new DecompressionStream("gzip"));
 
 // a build's file as served: gzip bytes (unpacked here), or already unpacked by a server that sent it with
 // Content-Encoding (Vite's, in development); gzip's first two bytes say which
@@ -126,7 +148,7 @@ async function* untar(stream) {
   reader.cancel().catch(() => {});
 }
 
-// ---- the private file system: each output kept under its digest, and checked when read back --------------------
+// ---- the private file system: each output kept gzipped under the digest of its bytes, and checked when read back --
 
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 const digest = async (bytes) => hex(await crypto.subtle.digest("SHA-256", bytes));
@@ -135,22 +157,23 @@ async function keep(outputs) {
   if (!navigator.storage?.getDirectory) return { kept: false, why: "this browser offers no private file system" };
   try {
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle("ontosys", { create: true });
-    let bytes = 0;
+    let bytes = 0, raw = 0;
     for (const o of outputs) {
+      const gz = await pack(o.data);
       const fh = await dir.getFileHandle(o.sha256, { create: true });
       if (fh.createSyncAccessHandle) {
         const h = await fh.createSyncAccessHandle();
-        h.truncate(0); h.write(o.data, { at: 0 }); h.flush(); h.close();
+        h.truncate(0); h.write(gz, { at: 0 }); h.flush(); h.close();
       } else {
-        const w = await fh.createWritable(); await w.write(o.data); await w.close();
+        const w = await fh.createWritable(); await w.write(gz); await w.close();
       }
       const back = new Uint8Array(await (await fh.getFile()).arrayBuffer());
-      if ((await digest(back)) !== o.sha256) return { kept: false, why: `${o.name} read back other than written` };
-      bytes += back.length;
+      if ((await digest(await unpackBytes(back))) !== o.sha256) return { kept: false, why: `${o.name} read back other than written` };
+      bytes += back.length; raw += o.data.length;
     }
     let held = 0, files = 0;
     for await (const [, h] of dir.entries()) if (h.kind === "file") { held += (await h.getFile()).size; files++; }
-    return { kept: true, bytes, held, files };
+    return { kept: true, bytes, raw, held, files };
   } catch (e) {
     return { kept: false, why: e?.message || String(e) };
   }
@@ -197,6 +220,7 @@ async function buildHere(data, tell) {
   const stored = await keep(outputs);
   lap("opfs");
   const held = new Map(outputs.map((o) => [o.name, o.data]));
+  drop(data.as);
   builds.set(data.as, Promise.resolve({ files: held, info: outputs.map(({ name, bytes }) => ({ name, bytes, gz: null })), ms: 0 }));
   return {
     as: data.as, gz, edited, options,
@@ -213,7 +237,7 @@ async function buildOwn(data, tell) {
   const ms = {};
   let t = performance.now();
   const lap = (stage) => { const now = performance.now(); ms[stage] = (ms[stage] || 0) + now - t; t = now; };
-  builds.delete(data.as); // the last folder goes before the next is read
+  drop(data.as); // the last folder goes before the next is read
   const files = new Map();
   let read = 0, last = 0, n = 0;
   for (const path of data.named || []) files.set(path, new Uint8Array(0)); // counted as not read, by name only
@@ -235,11 +259,23 @@ async function buildOwn(data, tell) {
   const outputs = [];
   for (const name of ["graph.nt", "complexity.nt", "build.nt"]) outputs.push({ name, data: out[name], bytes: out[name].length, sha256: await digest(out[name]) });
   lap("digest");
-  builds.set(data.as, Promise.resolve({ files: new Map(outputs.map((o) => [o.name, o.data])), info: outputs.map(({ name, bytes }) => ({ name, bytes, gz: null })), ms: 0 }));
+  // loaded once, now: the questions that follow are answered from the store; the outputs are then kept gzipped,
+  // for saving, and the unpacked bytes let go
+  tell({ stage: "load" });
+  await new Promise((ok) => setTimeout(ok, 0));
+  t = performance.now();
+  const held = { files: new Map(outputs.map((o) => [o.name, o.data])), info: outputs.map(({ name, bytes }) => ({ name, bytes, gz: null })), ms: 0 };
+  storeOf(held);
+  lap("load");
+  held.gz = new Map();
+  for (const o of outputs) held.gz.set(o.name, await pack(o.data));
+  held.files = null;
+  lap("pack");
+  builds.set(data.as, Promise.resolve(held));
   return {
     as: data.as, options: data.options,
     read: { files: data.files.length, named: (data.named || []).length, bytes: read },
-    outputs: outputs.map(({ name, bytes, sha256 }) => ({ name, bytes, sha256 })),
+    outputs: outputs.map(({ name, bytes, sha256 }) => ({ name, bytes, sha256, gz: held.gz.get(name).length })),
     ms,
   };
 }
@@ -252,12 +288,13 @@ onmessage = async ({ data }) => {
       postMessage({ id, type: "built", ...r, memory: memory() });
     } else if (op === "bytes") {
       const b = await load(data.build);
-      const bytes = b.files.get(data.name);
+      const gz = b.gz?.get(data.name);
+      const bytes = gz ? await unpackBytes(gz) : b.files?.get(data.name);
       if (!bytes) throw new Error(`no ${data.name} in ${data.build}`);
-      const copy = bytes.slice();
+      const copy = gz ? bytes : bytes.slice();
       postMessage({ id, type: "bytes", name: data.name, data: copy }, [copy.buffer]);
     } else if (op === "forget") {
-      builds.delete(data.build);
+      drop(data.build);
       postMessage({ id, type: "forgot" });
     } else if (op === "load") {
       const b = await load(data.build, data.files);
@@ -267,9 +304,10 @@ onmessage = async ({ data }) => {
       postMessage({ id, type: "built", ...r, memory: memory() });
     } else if (op === "query") {
       const b = await load(data.build, data.files);
+      const { store, loadMs } = storeOf(b);
       const t = performance.now();
-      const answer = query(b.files, data.sparql, data.limit ? { limit: data.limit } : {});
-      postMessage({ id, type: "done", answer, ms: performance.now() - t, memory: memory() });
+      const answer = store.query(data.sparql, data.limit ? { limit: data.limit } : {});
+      postMessage({ id, type: "done", answer, ms: performance.now() - t, loadMs, memory: memory() });
     } else throw new Error(`no such op: ${op}`);
   } catch (e) {
     // a trap inside the WebAssembly (out of memory, a panic) leaves the instance unfit for another call: the page

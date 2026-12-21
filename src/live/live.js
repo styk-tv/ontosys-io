@@ -16,7 +16,7 @@ const STAGES = [
   { id: "gunzip", t: "DecompressionStream", s: "gzip, the browser's own" },
   { id: "tar", t: "tar reader", s: "a file at a time" },
   { id: "build", t: "build(files)", s: "ontosys in WebAssembly" },
-  { id: "opfs", t: "private file system", s: "each file by its digest" },
+  { id: "opfs", t: "private file system", s: "each file gzipped, by its digest" },
   { id: "query", t: "query()", s: "SPARQL over the build" },
 ];
 const bytes = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : n >= 1e3 ? `${(n / 1e3).toFixed(1)} KB` : `${fmt(n)} bytes`);
@@ -110,7 +110,7 @@ async function run(id, edits = null) {
         if (p.stage === "gunzip") { pipe?.num("gunzip", bytes(p.bytes)); pipe?.chunk("gunzip", "tar"); }
         if (p.stage === "tar") { pipe?.num("tar", `${fmt(p.files)} files`); pipe?.chunk("tar", "build"); if (p.name) say(`Unpacked <code>${esc(p.name)}</code>…`); }
         if (p.stage === "build") { pipe?.num("build", "building…"); say(`Building ${fmt(p.files)} files in WebAssembly…`); }
-        if (p.stage === "opfs") { pipe?.num("opfs", "keeping…"); say("Keeping the build in the private file system, each file under its digest…"); }
+        if (p.stage === "opfs") { pipe?.num("opfs", "keeping…"); say("Keeping the build in the private file system, each file gzipped under its digest…"); }
       },
     });
     pipe?.ok("fetch"); pipe?.ok("gunzip", r.gz ? undefined : "unpacked in transit"); pipe?.ok("tar", `${fmt(r.read.files)} files`);
@@ -157,7 +157,7 @@ function showFacts(r, m) {
     ["ontosys", `${esc(m.ready.version)}, the npm package's WebAssembly, served from this site`],
     ["read", `${fmt(r.read.files)} files, ${bytes(r.read.bytes)}, from ${r.gz ? "a gzipped" : "an"} archive streamed in ${ms(r.ms.stream)}`],
     ["built", `${ms(r.ms.build)} in WebAssembly, for ${esc(r.options.project)} at <code>${esc(r.options.commit.slice(0, 12))}</code>${r.options.dirty ? ", dirty" : ""}`],
-    ["kept", k.kept ? `${r.outputs.length} files, ${bytes(k.bytes)}, read back and checked; the private file system holds ${fmt(k.files)} files of this site's, ${bytes(k.held)}` : `not kept: ${esc(k.why)}`],
+    ["kept", k.kept ? `${r.outputs.length} files gzipped, ${bytes(k.bytes)} of ${bytes(k.raw)}, read back, unpacked and checked by digest; the private file system holds ${fmt(k.files)} files of this site's, ${bytes(k.held)}` : `not kept: ${esc(k.why)}`],
     ["asked", `${fmt(m.triples)} triples`],
     ["WebAssembly memory", `${(m.memory / 1048576).toFixed(1)} MiB, as the module reports it`],
     ["from start to answer", `${ms(m.whole)}, of which ${ms(m.worker)} starting the Worker${m.worker > 50 ? " and its WebAssembly" : ""}`],

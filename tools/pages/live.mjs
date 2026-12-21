@@ -91,7 +91,7 @@ export default function live(ctx) {
 
 ${relay ? `<section class="sec live-opts" id="relay" aria-labelledby="relay-h">
   <h2 id="relay-h">Your own repositories, through the relay</h2>
-  <p>The relay is a small Node server in the ontosys repository, <a href="${relayAt}" rel="noopener"><code>${esc(relay)}</code></a>. It answers <code class="wrap">/src/local/&lt;name&gt;.tar.gz?ref=&lt;commit&gt;&amp;path=&lt;folder&gt;</code> with that commit's <code>git archive</code>, or one folder of it, streamed as git writes it, and names the commit in an <code>X-Commit</code> header. Its page runs the same pipeline as this one, on the npm package, and keeps each build in the browser's private file system under its digests.</p>
+  <p>The relay is a small Node server in the ontosys repository, <a href="${relayAt}" rel="noopener"><code>${esc(relay)}</code></a>. It answers <code class="wrap">/src/local/&lt;name&gt;.tar.gz?ref=&lt;commit&gt;&amp;path=&lt;folder&gt;</code> with that commit's <code>git archive</code>, or one folder of it, streamed as git writes it, and names the commit in an <code>X-Commit</code> header. Its page runs the same pipeline as this one, on the npm package: it keeps each build in the browser's private file system, gzipped under the digests of its files, and loads it once, so each question after the first is answered in milliseconds.</p>
 <pre><code>git clone --branch ${esc(ctx.pin.tag)} --depth 1 ${SITE.repo}
 cd ontosys
 npm pack ontosys@${esc(ctx.pin.version)} &amp;&amp; tar xzf ontosys-${esc(ctx.pin.version)}.tgz
@@ -107,7 +107,7 @@ node ${esc(relay)}/server.mjs --package package --repo mine=../your-repository
       <p>On 127.0.0.1, port 8793, unless you say otherwise with <code>--host</code> and <code>--port</code>. Anyone who can reach it can read the committed content of the repositories it offers, so keep it on your machine or inside a container's own network. With no <code>--repo</code> it offers the repository it sits in; <code>--github</code> also relays the archive of a public GitHub repository's commit.</p>
     </div>
   </div>
-  <p class="note">Tried as written with ontosys 0.22.4: the relay streamed <code>${esc(relay)}</code> at v0.22.4, and its page built those 11 files in Chrome in 181 ms, with 11.8 MiB of WebAssembly memory, and kept the three outputs.</p>
+  <p class="note">Tried as written with ontosys 0.22.5: the relay streamed <code>${esc(relay)}</code> at v0.22.5, and its page built those 12 files in Chrome in 220 ms, 183 ms of it inside ontosys, with 12.1 MiB of WebAssembly memory; it kept the three outputs gzipped in 50.4 KiB, and answered the same question twice, in 11 ms and then 6 ms.</p>
 </section>
 
 ` : ""}<section class="sec" id="kept-apart" aria-labelledby="apart-h">

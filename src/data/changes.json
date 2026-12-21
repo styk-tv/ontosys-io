@@ -1,6 +1,12 @@
 {
  "releases": [
   {
+   "version": "0.22.5",
+   "title": "a build loaded once, kept gzipped in the browser",
+   "date": "2026-12-21T11:39:07Z",
+   "body": "- npm and PyPI: `load(build)` loads a build's files once and answers many\n  questions without loading them again; each answer is the one `query` gives.\n  In JavaScript, `free()` gives its memory back at once.\n- `examples/live`: the build is loaded once, so a question takes milliseconds,\n  and its files are kept gzipped, about a twentieth of their size. Files kept\n  unpacked by the previous version are still read."
+  },
+  {
    "version": "0.22.4",
    "title": "a repository built in a browser Worker",
    "date": "2026-12-21T07:59:44Z",
@@ -515,6 +521,11 @@
    "tag": "v0.22.4",
    "date": "2026-12-21T07:59:44Z",
    "commits": 158
+  },
+  {
+   "tag": "v0.22.5",
+   "date": "2026-12-21T11:39:07Z",
+   "commits": 159
   }
  ]
 }

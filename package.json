@@ -12,7 +12,7 @@
     "og": "node tools/og.mjs"
   },
   "dependencies": {
-    "ontosys": "0.22.4"
+    "ontosys": "0.22.5"
   },
   "devDependencies": {
     "marked": "18.4.2",
@@ -20,5 +20,5 @@
     "playwright-core": "1.65.1",
     "vite": "8.4.2"
   },
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

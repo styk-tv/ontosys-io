@@ -19,14 +19,14 @@
    {
     "name": "build.nt",
     "bytes": 2659,
-    "gz": 572,
-    "sha256": "4c7bb2d1854ab027fe2abba2daaaa9b1351637998647412b3e2b8056ed713962"
+    "gz": 570,
+    "sha256": "f8511b081bc2c25b945dfa1adc188c7f6c18cf33f1354551ab82355f22bc485c"
    },
    {
     "name": "narratives.jsonl",
     "bytes": 4424,
-    "gz": 1041,
-    "sha256": "db66ab1c3a906425de69b50fd632ac2f8d6b64ac7eab388dfd37f74efd2fa80c"
+    "gz": 1040,
+    "sha256": "0c134f4e3ec6d21bff96f25403d8dbb1efdcda2c614c9757ffb0fc7ae03da308"
    }
   ],
   "triples": 268,
@@ -39,7 +39,7 @@
    "JavaScript",
    "Go"
   ],
-  "built": "2026-12-21T10:07:15.138249+00:00",
+  "built": "2026-12-21T12:33:23.546786+00:00",
   "graphSha256": "a67ec80c4b40d8bfd3c3c7a4d50f16ad559efb6b1807ac3ffe460fea90bb5e85",
   "sources": [
    {
@@ -55,11 +55,11 @@
    "files": 2,
    "bytes": 520,
    "tar": 10240,
-   "gz": 473,
+   "gz": 471,
    "project": "shop",
-   "commit": "e98a82b7f42e698eabdaa14568165fbd01dbb212",
+   "commit": "aa42ddd35770a7fffe8d47371162eca6aece69ea",
    "dirty": false,
-   "inMemoryMs": 51
+   "inMemoryMs": 56
   }
  },
  {
@@ -83,7 +83,7 @@
     "name": "build.nt",
     "bytes": 3937,
     "gz": 662,
-    "sha256": "f12e2ea20efddb3647cb157f8f611d1acd60c34ef2bdff277d733dfe4d76d0f3"
+    "sha256": "4aed7264c6e03198562698f2cc797ca7e40272419435e9d1333af31a3f94e911"
    }
   ],
   "triples": 829,
@@ -96,7 +96,7 @@
    "JavaScript",
    "Go"
   ],
-  "built": "2026-12-21T10:07:15.348189+00:00",
+  "built": "2026-12-21T12:33:23.764923+00:00",
   "graphSha256": "46c28c25596437aedfea9091d49fa17980178c259705c64dd0f5d882a34e9964",
   "sources": [
    {
@@ -160,9 +160,9 @@
    "files": 14,
    "bytes": 3107,
    "tar": 20480,
-   "gz": 1977,
+   "gz": 1975,
    "project": "members",
-   "commit": "d5540ba87b12691fb668fa3f321b0c8f9477f87c",
+   "commit": "b592676bcf35a5984d87ff5889d3c9438290a2ff",
    "dirty": false,
    "inMemoryMs": 28
   }
@@ -187,8 +187,8 @@
    {
     "name": "build.nt",
     "bytes": 2787,
-    "gz": 571,
-    "sha256": "dd499cbe01941f66f5e9e878e83893b5570c7cd496cf3fc949edbc90a2c200b8"
+    "gz": 570,
+    "sha256": "13ead1610a51b833064e4bc4b4259958c97928547aa5a7f65eef051fbf77c067"
    }
   ],
   "triples": 83056,
@@ -201,18 +201,18 @@
    "JavaScript",
    "Go"
   ],
-  "built": "2026-12-21T10:07:16.926734+00:00",
+  "built": "2026-12-21T12:33:25.342135+00:00",
   "graphSha256": "4ea914b739b6d584dc1a2f06c615693e66a55f53f28db84e3cafdd9002ae03a6",
   "sources": null,
   "source": {
    "files": 27,
    "bytes": 781411,
    "tar": 808960,
-   "gz": 178316,
+   "gz": 178305,
    "project": "complexity",
-   "commit": "cdfe3a1d494c8768a1e5fd7722c72286f3f23f34",
+   "commit": "a6b5a69731e36ef8486d59c21b8aebb1add0df6e",
    "dirty": false,
-   "inMemoryMs": 2752
+   "inMemoryMs": 1470
   }
  }
 ]

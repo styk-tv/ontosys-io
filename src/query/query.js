@@ -40,6 +40,7 @@ function mount(root) {
   const osId = (id) => (id === "own" ? "tab:own" : id);
   const titleOf = (id) => (id === "own" ? `${own.project} (your folder)` : builds[id].title);
   let own = null; // the visitor's folder, once built: { project, sel, read, outputs, ms, memory, counts }
+  let onOwnLost = null; // when a fresh Worker no longer holds it
 
   function showFiles(id, loaded) {
     if (id === "own") { files.innerHTML = ownReport(); return; }
@@ -68,11 +69,12 @@ function mount(root) {
       last = r;
       showFiles(id, loaded);
       const rows = r.answer.rows ? r.answer.rows.length : 1;
-      said.textContent = `${rows} row${rows === 1 ? "" : "s"} in ${r.ms < 1 ? "<1" : Math.round(r.ms)} ms · ${(r.memory / 1048576).toFixed(1)} MiB of wasm memory`;
+      said.textContent = `${rows} row${rows === 1 ? "" : "s"} in ${r.ms < 1 ? "<1" : Math.round(r.ms)} ms${r.loadMs != null ? ` (the build loaded first, once, in ${Math.round(r.loadMs).toLocaleString("en-GB")} ms)` : ""} · ${(r.memory / 1048576).toFixed(1)} MiB of wasm memory`;
       render();
     } catch (e) {
       out.innerHTML = `<p class="err"></p>`;
       out.firstChild.textContent = e.message;
+      if (id === "own" && /no build tab:own/.test(e.message)) onOwnLost?.();
       said.textContent = "ontosys refused it: the message says why";
     } finally { run.disabled = false; }
   }
@@ -124,10 +126,10 @@ function mount(root) {
     const more = sel.passed.length > 6 ? ` and ${sel.passed.length - 6} more` : "";
     const out = outputs.map((o) => `<button type="button" class="chip" data-save="${o.name}" title="sha256 ${o.sha256}">${o.name} <small>${kb(o.bytes)}</small></button>`).join(" ");
     return `<div class="qb-own-report">
-  <p class="note"><b>${esc(own.project)}</b>, your folder: ${read.files.toLocaleString("en-GB")} files read (${langs}), ${kb(read.bytes)}, in ${Math.round(ms.read)} ms; built in ${Math.round(ms.build).toLocaleString("en-GB")} ms by ontosys's WebAssembly, here. ${counts.functions.toLocaleString("en-GB")} functions, ${counts.calls.toLocaleString("en-GB")} calls, ${counts.triples.toLocaleString("en-GB")} triples, and each question loads them afresh${ms.build > 5000 ? ", which at this size takes a few seconds" : ""}.</p>
+  <p class="note"><b>${esc(own.project)}</b>, your folder: ${read.files.toLocaleString("en-GB")} files read (${langs}), ${kb(read.bytes)}, in ${Math.round(ms.read)} ms; built in ${Math.round(ms.build).toLocaleString("en-GB")} ms by ontosys's WebAssembly, here, and loaded once into a store in ${Math.round(ms.load).toLocaleString("en-GB")} ms, which answers every question that follows. ${counts.functions.toLocaleString("en-GB")} functions, ${counts.calls.toLocaleString("en-GB")} calls, ${counts.triples.toLocaleString("en-GB")} triples.</p>
   <p class="note">Read as <code>ontosys build</code> reads a repository: the files git does not ignore${own.rules ? `, by the ${own.rules.toLocaleString("en-GB")} rules of the folder's own <code>.gitignore</code>, <code>.ignore</code> and <code>.git/info/exclude</code>` : ""}, and of them the sources of its languages, Markdown, and the <code>go.mod</code>, <code>package.json</code> and <code>Cargo.toml</code> files that say what an import names.${ignoredText()}${sel.passed.length ? ` Passed over, as a build passes them over: ${passed}${more}.` : ""}${sel.other ? ` ${sel.other.toLocaleString("en-GB")} other file${sel.other === 1 ? " is" : "s are"} counted by name only, as not read.` : ""}</p>
   <p class="note">The project's name in every IRI is <code>${esc(own.project)}</code>, ${own.from === "none" ? "as nothing names one" : `from ${esc(own.from)}`}, as the command line chooses it. No commit is named, so the build records none. For a checkout, these are the bytes <code>ontosys build</code> writes there but for the two lines of <code>build.nt</code> that name the commit, unless your global git excludes leave out more than the folder's own rules do. Comments, documents and commit messages are read by the command line only, so the narrative questions find nothing here.</p>
-  <p class="note qb-save">The build, held in this tab: ${out}</p>
+  <p class="note qb-save">The build, held in this tab gzipped (${kb(outputs.reduce((a, o) => a + o.gz, 0))} of ${kb(outputs.reduce((a, o) => a + o.bytes, 0))}): ${out}</p>
 </div>`;
   }
   function ignoredText() {
@@ -164,7 +166,10 @@ function mount(root) {
       try {
         if (own) { await os.forget("tab:own").catch(() => {}); own = null; }
         tell(`Reading ${sel.files.length.toLocaleString("en-GB")} files of ${project}…`);
-        tick = setInterval(() => { if (stage === "build") tell(`Building ${sel.files.length.toLocaleString("en-GB")} files of ${project} in WebAssembly… ${clock()}`); }, 100);
+        tick = setInterval(() => {
+          if (stage === "build") tell(`Building ${sel.files.length.toLocaleString("en-GB")} files of ${project} in WebAssembly… ${clock()}`);
+          else if (stage === "load") tell(`Loading the build of ${project} into a store, once… ${clock()}`);
+        }, 100);
         const r = await os.own(sel.files, sel.named, { project }, {
           onProgress: (p) => {
             stage = p.stage;
@@ -197,13 +202,17 @@ function mount(root) {
       tell(`Looking through ${list.length.toLocaleString("en-GB")} files…`);
       fromInput(list).then(take, (err) => tell(`Could not read the folder: ${err.message}`));
     });
-    forget.addEventListener("click", async () => {
-      await os.forget("tab:own").catch(() => {});
+    const letGo = (text) => {
       own = null;
       radio.disabled = true; forget.hidden = true; pick.textContent = "Choose a folder";
-      ownSaid.textContent = "Forgotten: nothing of it is held here now";
+      ownSaid.textContent = text;
       if (radio.checked) { setBuild(radios[0].value); showFiles(radios[0].value); go(); }
+    };
+    forget.addEventListener("click", async () => {
+      await os.forget("tab:own").catch(() => {});
+      letGo("Forgotten: nothing of it is held here now");
     });
+    onOwnLost = () => letGo("The WebAssembly was started again after an error, and your folder went with it: choose it again");
     // a drop anywhere on the workbench
     const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
     root.addEventListener("dragover", (e) => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; root.classList.add("qb-dropping"); });

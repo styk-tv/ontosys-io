@@ -118,7 +118,7 @@ export default function home({ self, vocab, pin, catalog }) {
     </div>
     <div class="answer" id="ask-answer" aria-live="polite"><p class="empty">The answer appears here.</p></div>
   </div>
-  <p class="note">More builds, more questions, and every answer drawn as a graph: <a href="/query/">the query page</a>, which also builds <a href="/query/#qb-own">a folder of your own</a>, in this tab. In Node or a bundler: <code>npm install ontosys</code>, then <code>query(files, sparql)</code>.</p>
+  <p class="note">More builds, more questions, and every answer drawn as a graph: <a href="/query/">the query page</a>, which also builds <a href="/query/#qb-own">a folder of your own</a>, in this tab. In Node or a bundler: <code>npm install ontosys</code>, then <code>load(files)</code> once and <code>.query(sparql)</code> as often as you like.</p>
 </section>
 
 <section class="sec" id="self" aria-labelledby="self-h">
@@ -204,16 +204,17 @@ ontosys query "SELECT ?f WHERE { ?f a &lt;https://ontosys.io/ns/code#AnalysedFun
       <h3>JavaScript, in browsers and Node</h3>
 <pre><code>npm install ontosys@${esc(pin.version)}
 
-import { query, version } from "ontosys";
+import { load } from "ontosys";
 
-const files = {
+const built = load({
   "graph.nt": await (await fetch("/data/graph.nt")).text(),
   "complexity.nt": await (await fetch("/data/complexity.nt")).text(),
-};
-const r = query(files, \`
+}); // loaded once: each question after this takes milliseconds
+const r = built.query(\`
   PREFIX code: &lt;https://ontosys.io/ns/code#&gt;
   SELECT ?f ?depth WHERE { ?f code:transitiveLoopDepth ?depth }
-  ORDER BY DESC(?depth) LIMIT 10\`);</code></pre>
+  ORDER BY DESC(?depth) LIMIT 10\`);
+built.free(); // its memory, back at once</code></pre>
     </div>
     <div>
       <h3>Python, 3.11 and later</h3>
@@ -222,8 +223,8 @@ const r = query(files, \`
 import ontosys
 
 files = {"orders.py": open("orders.py", "rb").read()}
-shop = ontosys.build(files, project="shop")
-slow = ontosys.query(shop, """
+shop = ontosys.load(ontosys.build(files, project="shop"))
+slow = shop.query("""
 PREFIX code: &lt;https://ontosys.io/ns/code#&gt;
 SELECT ?function WHERE {
   ?e code:estimates ?function ; code:upperClass code:ON2 }""")</code></pre>

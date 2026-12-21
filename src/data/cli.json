@@ -1,5 +1,5 @@
 {
- "version": "0.22.4",
+ "version": "0.22.5",
  "help": "Multi-language code knowledge graph system\n\nUsage: ontosys [OPTIONS] <COMMAND>\n\nCommands:\n  init    Initialize .ontosys/ folder in a git repository\n  build   Build/rebuild the knowledge graph from source files\n  stats   Show statistics about the knowledge graph\n  serve   Start the visualization web server\n  query   Run a SPARQL query against the built graph\n  export  Export the graph to a file\n  watch   Watch for file changes and rebuild automatically\n  diff    Semantic diff of two builds (repository paths or graph.nt files)\n  impact  What a change reaches: the callers of every function two builds differ in\n  claims  What doc comments say, checked against what the graph states\n  survey  Read every .ontosys/ under the roots into a private ledger, read-only; report progression\n  clean   Clean the .ontosys folder\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n  -p, --path <PATH>  Path to repository (defaults to current directory)\n  -v, --verbose      Verbose output\n  -h, --help         Print help\n  -V, --version      Print version\n",
  "commands": [
   {

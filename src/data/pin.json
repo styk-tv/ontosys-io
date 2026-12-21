@@ -1,12 +1,12 @@
 {
- "version": "0.22.4",
- "tag": "v0.22.4",
+ "version": "0.22.5",
+ "tag": "v0.22.5",
  "relay": "examples/live",
- "commit": "467937f27c3fceaf0a89895b5cc296e12be09901",
- "date": "2026-12-21T07:56:32Z",
+ "commit": "3fb828bd435b60829b6632a37510ae07c5112947",
+ "date": "2026-12-21T11:34:00Z",
  "wasm": {
-  "bytes": 10152973,
-  "sha256": "973788ebf5d6db618c2ddccc627ce2c04feaf6ea9fe37ef402e6547b0bc39e16"
+  "bytes": 10154973,
+  "sha256": "8c5d14050149945bc9b6fc5a666c38075b1d984558551fbee57c2802a35f6efa"
  },
  "accuracy": [
   {
@@ -42,5 +42,5 @@
  ],
  "accuracyNote": "In a file rust-analyzer treats as compiled out.",
  "catalogVersion": "v0 2026-11-09",
- "cliVersion": "0.22.4"
+ "cliVersion": "0.22.5"
 }
