@@ -232,8 +232,6 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: .9rem; }
 .ttl .iri { color: var(--accent-ink); } .ttl .prd { color: var(--edge); } .ttl .lit { color: var(--hot); }
 
 /* ---- the live bits ---- */
-.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; margin: 1.4rem 0; }
-@media (max-width: 960px) { .ask { grid-template-columns: 1fr; } }
 .q-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .7rem; }
 textarea.sparql, .sparql-in { width: 100%; min-height: 12rem; resize: vertical; font: 400 .82rem/1.55 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line2); border-radius: var(--radius); padding: .8rem .9rem; tab-size: 2; }
 textarea.sparql:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }

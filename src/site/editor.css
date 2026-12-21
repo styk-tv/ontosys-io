@@ -1,0 +1,31 @@
+/* The SPARQL editor (./editor.js): a dark window, as the home page's "Use it", with the question coloured as you type. */
+.sq { --u: var(--accent); --code: #0f1518; background: var(--code); border-radius: 14px; border: 1px solid #1f292e; box-shadow: var(--shadow), inset 0 3px 0 var(--u); overflow: hidden; position: relative; }
+.sq-bar { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .55rem .7rem .5rem 1.1rem; border-bottom: 1px solid #1d272c; }
+.sq-pfx { font: 500 .74rem var(--sans); color: #9fb0b8; background: none; border: 1px dashed #2f3c43; border-radius: 7px; padding: .18rem .5rem; cursor: pointer; display: inline-flex; gap: .4rem; align-items: center; }
+.sq-pfx code { background: none; border: 0; padding: 0; color: #ffb38a; font-size: .72rem; }
+.sq-pfx:hover, .sq-pfx[aria-expanded="true"] { border-color: color-mix(in srgb, var(--u) 60%, #2f3c43); color: #dfe7ea; }
+.sq-on { font-size: .78rem; color: #8a9aa5; flex: 1; min-width: 8rem; }
+.sq-on b { color: #d9e1e5; font-weight: 600; }
+.sq-act { display: inline-flex; gap: .4rem; margin-left: auto; }
+.sq-run { font: 600 .82rem var(--sans); color: #06201d; background: var(--u); border: 0; border-radius: 8px; padding: .32rem .8rem; cursor: pointer; display: inline-flex; align-items: center; gap: .1rem; }
+:root:not([data-theme="dark"]) .sq-run { background: #3cc4b6; }
+.sq-run:hover { filter: brightness(1.08); }
+.sq-run:disabled { opacity: .55; cursor: progress; }
+.sq-run kbd { font: 600 .68rem var(--mono); padding: .02rem .28rem; border-radius: 4px; border: 1px solid rgba(6, 32, 29, .35); color: #06201d; margin-left: .35rem; background: none; }
+.sq-prefixes { margin: 0; border: 0; border-radius: 0; background: #0b1013; color: #d9e1e5; font: 400 .78rem/1.7 var(--mono); padding: .5rem 1.1rem .5rem 3.4rem; border-bottom: 1px dashed #1f292e; overflow-x: auto; opacity: .85; }
+.sq-code { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); font: 400 .84rem/1.7 var(--mono); }
+.sq-gut { margin: 0; border: 0; border-radius: 0; background: none; padding: .9rem .55rem 1rem 0; text-align: right; color: #47565e; font: inherit; overflow: hidden; user-select: none; border-right: 1px solid #1a2327; }
+.sq-gut b { color: #ff8f80; font-weight: 600; }
+.sq-field { position: relative; min-width: 0; }
+.sq-hl, .sq-ta { font: inherit; letter-spacing: 0; tab-size: 2; white-space: pre; padding: .9rem 1.1rem 1rem .8rem; margin: 0; }
+.sq-hl { position: absolute; inset: 0; border: 0; border-radius: 0; background: none; color: #d9e1e5; overflow: hidden; pointer-events: none; }
+.sq-hl code { font: inherit; }
+.sq-ta { display: block; width: 100%; min-height: 7.5rem; max-height: 34rem; resize: none; border: 0; outline: none; background: transparent; color: transparent; -webkit-text-fill-color: transparent;
+  caret-color: #eaf2f4; overflow: auto; position: relative; }
+.sq-ta::selection { background: rgba(95, 215, 200, .28); }
+.sq-field:focus-within { box-shadow: inset 2px 0 0 var(--u); }
+.sq-bad { position: absolute; width: 2px; background: #ff8f80; border-radius: 1px; pointer-events: none; box-shadow: 0 0 0 3px rgba(255, 143, 128, .18); }
+.sq-err { margin: 0; padding: .6rem 1.1rem .7rem 3.4rem; color: #ffb4a8; font: .8rem/1.5 var(--mono); background: #1d1314; border-top: 1px solid #3a2224; white-space: pre-wrap; }
+.sq.sq-failed { box-shadow: var(--shadow), inset 0 3px 0 #ff8f80; }
+.sq.sq-busy .sq-run { cursor: progress; }
+@media (max-width: 640px) { .sq-code { grid-template-columns: 2rem minmax(0, 1fr); font-size: .78rem; } .sq-hl, .sq-ta { padding: .7rem .8rem .8rem .55rem; } .sq-prefixes, .sq-err { padding-left: 2.6rem; } .sq-bar { padding-left: .8rem; } }

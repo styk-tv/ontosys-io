@@ -3,6 +3,7 @@
 import { ask, PREFIXES, builds } from "../ask.mjs";
 import { esc, fmt, mb, meta, page, PIN, SITE, GROWTH } from "../site.mjs";
 import { highlight } from "../highlight.mjs";
+import { editorHtml } from "../../src/site/sqhtml.js";
 
 const Q = {
   file: `SELECT ?file ?language WHERE { ?f a co:File ; rdfs:label ?file ; ex:language ?language }`,
@@ -21,15 +22,27 @@ const Q = {
   ?f a code:AnalysedFunction ; rdfs:label ?function ; code:loopCount ?loops ;
      code:maxLoopNesting ?nested ; code:transitiveLoopDepth ?throughCalls
 } ORDER BY ?throughCalls ?function`,
-  growth: `SELECT ?function ?lower ?upper (GROUP_CONCAT(?why; separator=" · ") AS ?because) WHERE {
-  ?e code:estimates ?f ; code:lowerClass ?lower ; code:upperClass ?upper .
+  growth: `SELECT ?function ?lower ?upper
+       (GROUP_CONCAT(?why; separator=" · ") AS ?because)
+WHERE {
+  ?e code:estimates ?f ;
+     code:lowerClass ?lower ; code:upperClass ?upper .
   ?f rdfs:label ?function
   OPTIONAL { ?e code:assumptionText ?why }
-} GROUP BY ?function ?lower ?upper ORDER BY ?upper ?function`,
+}
+GROUP BY ?function ?lower ?upper
+ORDER BY ?upper ?function`,
   written: `SELECT ?function ?section ?words WHERE {
-  ?m code:mentions ?f ; code:mentionIn ?s ; code:text ?words .
-  ?s code:heading ?section . ?f rdfs:label ?function
+  ?m code:mentions ?f ; code:mentionIn ?s ;
+     code:text ?words .
+  ?s code:heading ?section .
+  ?f rdfs:label ?function
 } ORDER BY ?function`,
+  reach: `SELECT ?caller ?next WHERE {
+  ?c code:calls+ ?t . ?t rdfs:label "contains" .
+  ?c code:calls ?n . ?n code:calls* ?t .
+  ?c rdfs:label ?caller . ?n rdfs:label ?next
+} ORDER BY ?caller`,
   callers: `SELECT ?caller WHERE {
   ?c code:calls+ ?t . ?t rdfs:label "contains" . ?c rdfs:label ?caller
 } ORDER BY ?caller`,
@@ -37,9 +50,12 @@ const Q = {
 
 // the three questions the home page asks by itself, one after another
 export const QUESTIONS = [
-  { id: "growth", title: "How does each function's work grow?", sparql: Q.growth },
-  { id: "callers", title: "What reaches contains, through any number of calls?", sparql: Q.callers },
-  { id: "written", title: "Where is each function written about?", sparql: Q.written },
+  { id: "growth", title: "How does each function's work grow?", hint: "a class on every path, one at worst, and what each rests on", sparql: Q.growth,
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M3 20V4"/><path d="M5 18c6 0 10-3 14-13"/><circle cx="19" cy="5" r="1.6"/></svg>' },
+  { id: "callers", title: "What reaches contains, through any number of calls?", hint: "code:calls+ for any number of steps, and the step each caller takes next", sparql: Q.reach,
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5l3 1.7v3.6l-3 1.7-3-1.7V6.2zM12 10.5l3 1.7v3.6l-3 1.7-3-1.7v-3.6zM18.5 4.5l3 1.7v3.6l-3 1.7-3-1.7V6.2z"/><path d="M7.8 11.2l1.5 1M16.2 11.2l-1.5 1"/></svg>' },
+  { id: "written", title: "Where is each function written about?", hint: "the README's sections that name a function, and their words", sparql: Q.written,
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 12h8M8 15.5h8M8 19h5"/></svg>' },
 ];
 
 const short = (a) => JSON.parse(JSON.stringify(a)); // answers are already JSON
@@ -57,7 +73,7 @@ export function homeData() {
   ];
   for (const s of steps) { s.sparql = PREFIXES + s.q; s.answer = short(ask("shop", s.sparql)); delete s.q; }
   const shop = builds.find((b) => b.id === "shop");
-  const questions = QUESTIONS.map((q) => ({ ...q, sparql: PREFIXES + q.sparql, answer: ask("shop", PREFIXES + q.sparql) }));
+  const questions = QUESTIONS.map(({ icon, ...q }) => ({ ...q, body: q.sparql, sparql: PREFIXES + q.sparql, answer: ask("shop", PREFIXES + q.sparql) }));
   return { source: shop.sources.find((s) => s.path === "orders.py").text, readme: shop.sources.find((s) => s.path === "README.md").text, steps, questions };
 }
 
@@ -156,15 +172,20 @@ SELECT ?function WHERE {
 <section class="sec" id="ask" aria-labelledby="ask-h">
   <h2 id="ask-h">Ask it, in your browser</h2>
   <p>The same build, ${fmt(shop.triples)} triples, and three questions about it. A Web Worker loads ontosys's WebAssembly from this site, fetches the build, and answers: the questions take turns by themselves until you choose one, and you can change any of them and run it again. Nothing leaves your browser.</p>
-  <div class="ask" id="ask-box">
-    <div>
-      <div class="q-tabs" role="tablist" aria-label="Questions">${QUESTIONS.map((q, i) => `<button type="button" class="chip" role="tab" data-q="${q.id}" aria-pressed="${i === 0}">${esc(q.title)}</button>`).join("")}</div>
-      <textarea class="sparql" id="ask-sparql" spellcheck="false" aria-label="SPARQL"></textarea>
-      <div class="run-row"><button type="button" class="btn small" id="ask-run">Run it in the Worker</button><span id="ask-said" role="status">Runs by itself once the page is ready.</span></div>
+  <div class="ask2" id="ask-box">
+    <div class="ask-qs" role="tablist" aria-label="Questions">
+      ${QUESTIONS.map((q, i) => `<button type="button" role="tab" class="ask-q q-${q.id}" data-q="${q.id}" aria-selected="${i === 0}"><span class="ask-q-ico">${q.icon}</span><span class="ask-q-t"><b>${esc(q.title)}</b><small>${esc(q.hint)}</small></span><i class="ask-q-time" aria-hidden="true"></i></button>`).join("")}
     </div>
-    <div class="answer" id="ask-answer" aria-live="polite"><p class="empty">The answer appears here.</p></div>
+    <div class="ask-main">
+      ${editorHtml({ id: "ask-ed", body: QUESTIONS[0].sparql, prefixes: PREFIXES, on: `on the <b>shop</b> build · ${fmt(shop.triples)} triples` })}
+      <div class="ask-out">
+        <div class="ask-out-bar"><div class="seg" role="tablist" aria-label="How to show the answer" id="ask-views"></div><span class="ask-said" id="ask-said" role="status">Runs by itself once it is in view.</span></div>
+        <div class="ask-fig" id="ask-fig" aria-live="polite"><p class="empty">The answer appears here, drawn.</p></div>
+        <div class="ask-chips pn-chips" id="ask-chips"></div>
+      </div>
+    </div>
   </div>
-  <p class="note">More builds, more questions, and every answer drawn as a graph: <a href="/query/">the query page</a>, which also builds <a href="/query/#qb-own">a folder of your own</a>, in this tab. In Node or a bundler: <code>npm install ontosys</code>, then <code>load(files)</code> once and <code>.query(sparql)</code> as often as you like.</p>
+  <p class="note">More builds, eighteen questions, and every answer drawn by its shape: <a href="/query/">the query page</a>, which also builds <a href="/query/#qb-own">a folder of your own</a>, in this tab. In Node or a bundler: <code>npm install ontosys</code>, then <code>load(files)</code> once and <code>.query(sparql)</code> as often as you like.</p>
 </section>
 
 <section class="sec" id="self" aria-labelledby="self-h">

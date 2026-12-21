@@ -11,13 +11,13 @@ import { SHAPE, pathOf } from "../site/shapes.js";
 const KIND = { xsym: "outside the repository", fn: "functions", file: "files", field: "fields", method: "methods", value: "values", term: "vocabulary terms", other: "other things" };
 // each kind of thing its own shape, as in the home page's field
 const SHAPE_OF = { fn: SHAPE.hexagon, method: SHAPE.pentagon, xsym: SHAPE.triangle, struct: SHAPE.square, class: SHAPE.square, type: SHAPE.square, trait: SHAPE.square, interface: SHAPE.square, enum: SHAPE.square, field: SHAPE.diamond, file: SHAPE.circle, term: SHAPE.circle, value: SHAPE.segment };
-const shapeOf = (n) => SHAPE_OF[n.kind] || SHAPE.circle;
+export const shapeOf = (n) => SHAPE_OF[n.kind] || SHAPE.circle;
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const dec = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 let uid = 0;
 
 // what an IRI names, and where it lives: ontosys writes code as …/file/<path>/<kind>/<name>[/<kind>/<name>]
-function about(t) {
+export function about(t) {
   if (t.type !== "iri") return { name: String(t.value), kind: "value", file: "" };
   const v = t.value;
   let m = /\/project\/[^/]+\/file\/(.+)$/.exec(v);
