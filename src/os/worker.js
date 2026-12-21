@@ -8,8 +8,16 @@
 //                                                                 unpack them as they arrive, build(files), keep the
 //                                                                 outputs in the private file system by digest
 //   out: { id, type: "progress", stage, … } …, then { id, type: "built", as, read, outputs, ms, stored, memory }
+//   in:  { id, op: "own", as, files: [{ path, file }], named, options }   a visitor's own files (File objects, read
+//                                                                 here; `named` by path only), built and held in
+//                                                                 memory only: never written
+//   out: { id, type: "progress", stage, … } …, then { id, type: "built", as, read, outputs, ms, memory }
+//   in:  { id, op: "bytes", build, name }                         one file of a build held here
+//   out: { id, type: "bytes", name, data }
+//   in:  { id, op: "forget", build }                              let a build held here go
+//   out: { id, type: "forgot" }
 //   in:  { id, op: "query", build, sparql, limit }                a read-only SPARQL query over a build held here
-//   out: { id, type: "done", answer, ms, memory }  or  { id, type: "error", message }
+//   out: { id, type: "done", answer, ms, memory }  or  { id, type: "error", message, fatal }
 import { build as buildFiles, query, version } from "ontosys";
 import init from "ontosys-glue";
 
@@ -198,10 +206,60 @@ async function buildHere(data, tell) {
   };
 }
 
+// a visitor's own files: read from the File objects the page chose (nothing is fetched), built, and held under
+// `as` until the page lets them go or is closed. The outputs are digested so the page can show what it holds, and
+// are not written anywhere.
+async function buildOwn(data, tell) {
+  const ms = {};
+  let t = performance.now();
+  const lap = (stage) => { const now = performance.now(); ms[stage] = (ms[stage] || 0) + now - t; t = now; };
+  builds.delete(data.as); // the last folder goes before the next is read
+  const files = new Map();
+  let read = 0, last = 0, n = 0;
+  for (const path of data.named || []) files.set(path, new Uint8Array(0)); // counted as not read, by name only
+  for (const { path, file } of data.files) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    files.set(path, bytes);
+    read += bytes.length;
+    n++;
+    const now = performance.now();
+    if (now - last > 30) { last = now; tell({ stage: "read", files: n, of: data.files.length, bytes: read, name: path }); }
+  }
+  tell({ stage: "read", files: data.files.length, of: data.files.length, bytes: read });
+  lap("read");
+  tell({ stage: "build", files: files.size });
+  await new Promise((ok) => setTimeout(ok, 0));
+  t = performance.now();
+  const out = buildFiles(files, data.options);
+  lap("build");
+  const outputs = [];
+  for (const name of ["graph.nt", "complexity.nt", "build.nt"]) outputs.push({ name, data: out[name], bytes: out[name].length, sha256: await digest(out[name]) });
+  lap("digest");
+  builds.set(data.as, Promise.resolve({ files: new Map(outputs.map((o) => [o.name, o.data])), info: outputs.map(({ name, bytes }) => ({ name, bytes, gz: null })), ms: 0 }));
+  return {
+    as: data.as, options: data.options,
+    read: { files: data.files.length, named: (data.named || []).length, bytes: read },
+    outputs: outputs.map(({ name, bytes, sha256 }) => ({ name, bytes, sha256 })),
+    ms,
+  };
+}
+
 onmessage = async ({ data }) => {
   const { id, op } = data;
   try {
-    if (op === "load") {
+    if (op === "own") {
+      const r = await buildOwn(data, (p) => postMessage({ id, type: "progress", ...p }));
+      postMessage({ id, type: "built", ...r, memory: memory() });
+    } else if (op === "bytes") {
+      const b = await load(data.build);
+      const bytes = b.files.get(data.name);
+      if (!bytes) throw new Error(`no ${data.name} in ${data.build}`);
+      const copy = bytes.slice();
+      postMessage({ id, type: "bytes", name: data.name, data: copy }, [copy.buffer]);
+    } else if (op === "forget") {
+      builds.delete(data.build);
+      postMessage({ id, type: "forgot" });
+    } else if (op === "load") {
       const b = await load(data.build, data.files);
       postMessage({ id, type: "loaded", build: data.build, files: b.info, ms: b.ms });
     } else if (op === "build") {
@@ -214,6 +272,8 @@ onmessage = async ({ data }) => {
       postMessage({ id, type: "done", answer, ms: performance.now() - t, memory: memory() });
     } else throw new Error(`no such op: ${op}`);
   } catch (e) {
-    postMessage({ id, type: "error", message: e?.message || String(e) });
+    // a trap inside the WebAssembly (out of memory, a panic) leaves the instance unfit for another call: the page
+    // starts a fresh Worker for the next one
+    postMessage({ id, type: "error", message: e?.message || String(e), fatal: e instanceof WebAssembly.RuntimeError });
   }
 };

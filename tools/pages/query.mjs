@@ -81,7 +81,7 @@ export default function query(ctx) {
 <header class="page-head">
   <p class="kicker">ontosys ${esc(ctx.pin.version)} · SPARQL 1.1 · WebAssembly in a Web Worker</p>
   <h1>Ask it in SPARQL</h1>
-  <p class="lede">Three real builds, made by ontosys's command line at ${esc(ctx.pin.tag)}, and the npm package's WebAssembly to ask them, here in a Web Worker. Choose a build and a question, or write your own: the answer comes back as a table and as a drawing. Nothing leaves your browser.</p>
+  <p class="lede">Three real builds, made by ontosys's command line at ${esc(ctx.pin.tag)}, and the npm package's WebAssembly to ask them, here in a Web Worker. Or a folder of your own, built by that WebAssembly in this tab. Choose a build and a question, or write your own: the answer comes back as a table and as a drawing. Nothing leaves your browser.</p>
   <p class="wasm">WebAssembly: loads when the first question is asked</p>
 </header>
 <section class="qb" id="qb" aria-label="The workbench">
@@ -89,6 +89,15 @@ export default function query(ctx) {
     <h2 class="qb-h">Build</h2>
     <div class="qb-builds" role="radiogroup" aria-label="Build">
       ${ctx.builds.map((b, i) => `<label class="qb-build"><input type="radio" name="build" value="${b.id}"${i === 0 ? " checked" : ""}><span><b>${esc(b.title)}</b><small>${fmt(b.triples)} triples · ${fmt(b.functions)} function${b.functions === 1 ? "" : "s"} · ${mb(b.files.reduce((a, f) => a + f.gz, 0))} to fetch</small><span class="qb-about">${esc(b.about)}</span></span></label>`).join("")}
+      <div class="qb-own" id="qb-own">
+        <label class="qb-build"><input type="radio" name="build" value="own" disabled><span><b>Your folder</b><small id="qb-own-said">Built here, in this tab, from your disk</small></span></label>
+        <div class="qb-own-do">
+          <button type="button" class="btn small" id="qb-pick">Choose a folder</button>
+          <button type="button" class="btn small ghost" id="qb-forget" hidden>Forget it</button>
+          <input type="file" id="qb-dir" webkitdirectory multiple hidden>
+        </div>
+        <p class="qb-own-note">Or drop one on the workbench. The files go from your disk to this tab's Worker and no further: this page may connect to ontosys.io only, and sends them nowhere. The build is held in memory until you forget it or close the tab.</p>
+      </div>
     </div>
     <h2 class="qb-h">Questions</h2>
     <nav class="qb-presets" aria-label="Questions">
@@ -127,7 +136,7 @@ const r = query({ "graph.nt": graph, "complexity.nt": complexity }, sparql);</co
 </section>`;
   return [{
     path: "query/index.html", priority: 0.9,
-    llms: { title: "Ask it in SPARQL", about: "A SPARQL workbench over three real ontosys builds, answered in the browser by the npm package's WebAssembly." },
-    html: page({ section: "query", head: meta({ title: "Ask ontosys in SPARQL, in your browser", description: "SPARQL 1.1 over three real ontosys builds, answered by ontosys's WebAssembly in a Web Worker: calls, complexity, growth estimates, findings and narratives, as a table and as a drawing.", path: "/query/" }), scripts: ["/src/query/query.js"], body }),
+    llms: { title: "Ask it in SPARQL", about: "A SPARQL workbench over three real ontosys builds, or a folder of the visitor's own built in the tab, answered in the browser by the npm package's WebAssembly." },
+    html: page({ section: "query", head: meta({ title: "Ask ontosys in SPARQL, in your browser", description: "SPARQL 1.1 over three real ontosys builds, or a folder of your own built in your browser, answered by ontosys's WebAssembly in a Web Worker: calls, complexity, growth estimates and findings, as a table and as a drawing.", path: "/query/" }), scripts: ["/src/query/query.js"], body }),
   }];
 }

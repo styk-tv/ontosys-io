@@ -1,8 +1,10 @@
 // The page's side of the ontosys Worker: one Worker per page, started on first use. `ready` resolves to
 // { version, loadMs, memory }; `ask(build, sparql, { limit })` to { answer, ms, memory }; `load(build)` to the build's
 // files as fetched; `build(id, { edits, onProgress })` builds the build's sources in the Worker and resolves to what
-// it read, made and kept, and the build it made is then asked as `tab:<id>`. Every element with class "wasm" on the
-// page says what state it is in.
+// it read, made and kept, and the build it made is then asked as `tab:<id>`. `own(files, options)` builds a visitor's
+// own files (File objects) in the Worker and holds the result as `tab:own`, in memory only; `bytes(build, name)` gives
+// one of a held build's files, `forget(build)` lets it go. Every element with class "wasm" on the page says what state
+// it is in.
 import BUILDS from "../data/builds.json";
 
 export const builds = Object.fromEntries(BUILDS.map((b) => [b.id, b]));
@@ -30,18 +32,28 @@ function start() {
       if (!w) return;
       if (data.type === "progress") { w.progress?.(data); return; }
       waiting.delete(data.id);
-      if (data.type === "error") w.reject(new Error(data.message)); else w.resolve(data);
+      if (data.type === "error") { w.reject(new Error(data.message)); if (data.fatal) restart(); } else w.resolve(data);
     };
     worker.onerror = (e) => { e.preventDefault?.(); status("WebAssembly: could not start (" + (e.message || "this browser cannot run module Workers") + ")", "failed"); reject(new Error(e.message)); };
   });
   return ready;
 }
 
-function send(msg, progress) {
+// after a trap in the WebAssembly, the instance is not asked again: the next call starts a fresh Worker, which holds
+// none of the builds made in this one
+function restart() {
+  worker?.terminate();
+  worker = null; ready = null;
+  for (const [, w] of waiting) w.reject(new Error("the WebAssembly stopped; it starts again on the next question"));
+  waiting.clear();
+  status("WebAssembly: stopped after an error, and starts again on the next question", "failed");
+}
+
+function send(msg, progress, transfer) {
   return start().then(() => new Promise((resolve, reject) => {
     const id = ++seq;
     waiting.set(id, { resolve, reject, progress });
-    worker.postMessage({ id, ...msg });
+    worker.postMessage({ id, ...msg }, transfer || []);
   }));
 }
 
@@ -61,6 +73,9 @@ export const os = {
     const { project, commit, dirty } = b.source;
     return send({ op: "build", build, as: `tab:${build}`, options: { project, commit, dirty }, edits }, onProgress);
   },
+  own: (files, named, options, { onProgress } = {}) => send({ op: "own", as: "tab:own", files, named: named.map((f) => f.path), options }, onProgress),
+  bytes: (build, name) => send({ op: "bytes", build, name }),
+  forget: (build) => (worker ? send({ op: "forget", build }) : Promise.resolve()),
 };
 
 // the prefixes every question on the site starts from

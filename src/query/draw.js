@@ -30,7 +30,9 @@ export function draw(host, answer) {
 }
 
 function bars(host, rows, lab, num) {
-  const W = 900, rowH = 26, top = 10, L = 300;
+  // drawn at the width of its box, so its text keeps its size on a phone as on a desk
+  const W = Math.max(320, Math.min(900, Math.round(host.clientWidth || 900))), rowH = 26, top = 10, L = Math.min(300, Math.round(W * 0.36));
+  const chars = Math.max(12, Math.min(40, Math.floor((L - 14) / 7)));
   const H = top * 2 + rows.length * rowH;
   const s = svg(W, H, `${num} for each ${lab}, as bars`, host);
   const max = Math.max(...rows.map((r) => Number(r[num]?.value || 0)), 1);
@@ -38,7 +40,7 @@ function bars(host, rows, lab, num) {
     const y = top + i * rowH;
     const v = Number(r[num]?.value || 0);
     const g = growthOf(r[lab]);
-    el("text", { x: L - 10, y: y + 17, class: "t m e2", text: fit(g ? GLABEL[g] : name(r[lab]), 40) }, s);
+    el("text", { x: L - 10, y: y + 17, class: "t m e2", text: fit(g ? GLABEL[g] : name(r[lab]), chars) }, s);
     const bar = el("rect", { x: L, y: y + 5, width: 0, height: rowH - 10, rx: 4, class: g ? `gf-${g}` : "qb-bar" }, s);
     el("text", { x: L + 8 + ((W - L - 80) * v) / max, y: y + 17, class: "t s qb-v", text: fmt(v) }, s);
     const w = Math.max(2, ((W - L - 80) * v) / max);

@@ -118,7 +118,7 @@ export default function home({ self, vocab, pin, catalog }) {
     </div>
     <div class="answer" id="ask-answer" aria-live="polite"><p class="empty">The answer appears here.</p></div>
   </div>
-  <p class="note">More builds, more questions, and every answer drawn as a graph: <a href="/query/">the query page</a>. In Node or a bundler: <code>npm install ontosys</code>, then <code>query(files, sparql)</code>.</p>
+  <p class="note">More builds, more questions, and every answer drawn as a graph: <a href="/query/">the query page</a>, which also builds <a href="/query/#qb-own">a folder of your own</a>, in this tab. In Node or a bundler: <code>npm install ontosys</code>, then <code>query(files, sparql)</code>.</p>
 </section>
 
 <section class="sec" id="self" aria-labelledby="self-h">
