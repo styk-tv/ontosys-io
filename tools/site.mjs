@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => JSON.parse(readFileSync(root + p, "utf8"));
 export const PIN = read("src/data/pin.json");
+// this site's own release, tagged v<version> in its repository at each publish
+export const RELEASE = read("package.json").version;
 
 export const SITE = {
   name: "ontosys",
@@ -97,7 +99,7 @@ export const footer = () => `<footer class="site-foot">
       <a href="${SITE.source}" rel="noopener">This site's source</a>
     </nav>
   </div>
-  <p class="foot-small">MIT · © <a href="${SITE.authorUrl}" rel="noopener">${SITE.author}</a> · a sibling of <a href="https://fastwsp.com" rel="noopener">fastwsp.com</a></p>
+  <p class="foot-small">MIT · © <a href="${SITE.authorUrl}" rel="noopener">${SITE.author}</a> · this site <a href="${SITE.source}/releases/tag/v${esc(RELEASE)}" rel="noopener">${esc(RELEASE)}</a> · a sibling of <a href="https://fastwsp.com" rel="noopener">fastwsp.com</a></p>
 </footer>`;
 
 // a page's own head: title, description, canonical address and the cards link previews show

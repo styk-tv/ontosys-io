@@ -58,18 +58,34 @@ export default async function ns(ctx) {
   const fileOf = (t) => onto[t.onto].file;
   const sectionId = (t) => `sec-${t.onto}-${slug(t.section || "terms")}`;
 
-  // the shapes, each with how it picks what it judges (sh:targetClass in vocab.json; sh:targetSubjectsOf read here)
+  // the shapes, each with how it picks what it judges (every SHACL target kind, as vocab.json reads them) and its Turtle
   const shapes = vocab.shapes.map((s) => {
     const file = onto[s.onto].file, text = ttl(root, file), lines = text.split("\n");
     const c = curie(s.iri);
     const i = lines.findIndex((l) => l.startsWith(`${c} `));
     const src = i >= 0 ? statementAt(text, i + 1) : "";
-    const subjectsOf = [...src.matchAll(/sh:targetSubjectsOf\s+([\w:]+)/g)].map((m) => { const [p, l] = m[1].split(":"); return NS[p] + l; });
-    return { ...s, curie: c, local: localOf(s.iri), file, line: i + 1, src, subjectsOf };
+    return { subjectsOf: [], objectsOf: [], targetNode: [], or: [], ...s, curie: c, local: localOf(s.iri), file, line: i + 1, src };
   });
   const count = (p) => (p.min != null && p.max != null ? (p.min === p.max ? `exactly ${p.min}` : `${p.min} to ${p.max}`) : p.min != null ? `at least ${p.min}` : p.max != null ? `at most ${p.max}` : "any number");
-  const valueOf = (p) => [p.datatype && link(p.datatype), p.class && `a ${link(p.class)}`, p.in && `one of ${p.in.map((v) => (v.startsWith("http") ? link(v) : `<code>"${esc(v)}"</code>`)).join(", ")}`, p.pattern && `matching <code>${esc(p.pattern)}</code>`, p.nodeKind && `an ${esc(localOf(p.nodeKind))}`].filter(Boolean).join("; ") || "any value";
-  const judges = (s) => [...s.target.map((c) => `every ${link(c)}`), ...s.subjectsOf.map((p) => `every subject of ${link(p)}`)].join(", ") || "nothing named";
+  // the limits on a value, in words: sh:minInclusive 2 is "2 or more", sh:maxLength 200 is "at most 200 characters"
+  const bound = (lo, loIn, hi, hiIn) => (lo != null && hi != null ? `from ${fmt(lo)}${loIn ? "" : " (not itself)"} to ${fmt(hi)}${hiIn ? "" : " (not itself)"}` : lo != null ? (loIn ? `${fmt(lo)} or more` : `more than ${fmt(lo)}`) : hi != null ? (hiIn ? `${fmt(hi)} or less` : `less than ${fmt(hi)}`) : null);
+  const limits = (p) => {
+    const range = bound(p.minInclusive ?? p.minExclusive, p.minInclusive != null, p.maxInclusive ?? p.maxExclusive, p.maxInclusive != null);
+    const length = p.minLength != null && p.maxLength != null ? `${fmt(p.minLength)} to ${fmt(p.maxLength)} characters` : p.maxLength != null ? `at most ${fmt(p.maxLength)} characters` : p.minLength != null ? `at least ${fmt(p.minLength)} characters` : null;
+    return [range, length].filter(Boolean);
+  };
+  const valueOf = (p) => [p.datatype && link(p.datatype), p.class && `a ${link(p.class)}`, p.in && `one of ${p.in.map((v) => (v.startsWith("http") ? link(v) : `<code>"${esc(v)}"</code>`)).join(", ")}`, p.pattern && `matching <code>${esc(p.pattern)}</code>`, p.nodeKind && `an ${esc(localOf(p.nodeKind))}`, ...limits(p)].filter(Boolean).join("; ") || "any value";
+  const judges = (s) => [...s.target.map((c) => `every ${link(c)}`), ...s.subjectsOf.map((p) => `every subject of ${link(p)}`), ...s.objectsOf.map((p) => `every object of ${link(p)}`), ...s.targetNode.map((n) => link(n))].join(", ") || "nothing named";
+  // sh:or: a node must meet at least one of the alternatives, each said as its properties
+  const cond = (p) => {
+    const only = (k) => Object.entries(p).every(([key, v]) => key === "path" || k.includes(key) || v == null);
+    if (p.in && only(["in"])) return `${link(p.path)} is one of ${p.in.map((v) => (v.startsWith("http") ? link(v) : `<code>"${esc(v)}"</code>`)).join(", ")}`;
+    if (p.min >= 1 && only(["min"])) return `${link(p.path)} is stated`;
+    return `${link(p.path)}: ${count(p)}, ${valueOf(p)}`;
+  };
+  const eitherOf = (alts) => { const said = alts.map((props) => props.map(cond).join(" and ")); return said.length === 2 ? `either ${said[0]}, <em>or</em> ${said[1]}` : `at least one of: ${said.join("; <em>or</em> ")}`; };
+  const orText = (s) => (s.or.length ? ` And ${s.or.map(eitherOf).join("; and ")}.` : "");
+  const either = (s) => (s.or || []).map((alts) => `<li class="shape-or">And ${eitherOf(alts)}.</li>`).join("");
 
   const out = [];
 
@@ -210,12 +226,12 @@ ${vocab.ontologies.map(card).join("\n")}
     const myShapes = shapes.filter((s) => D.files.includes(s.onto));
     const shapeList = myShapes.length ? `<section class="ns-file" id="shapes" aria-labelledby="shapes-h" data-group>
   <h2 id="${id("shapes-h")}">SHACL shapes <small>${myShapes.length}</small></h2>
-  <p class="note">What a build must state, as <code>code.ttl</code> writes it: each shape picks the nodes it judges and says, property by property, how many values each may have and of what kind. A term's page shows each shape that names it, with its Turtle, which also holds the limits not listed here (<code>sh:maxLength</code>, <code>sh:minInclusive</code>).</p>
+  <p class="note">What a build must state, as <code>code.ttl</code> writes it: each shape picks the nodes it judges and says, property by property, how many values each may have and of what kind. A term's page shows each shape that names it, with its Turtle.</p>
   <ul class="terms shapes">
     ${myShapes.map((s) => `<li id="${id(s.local)}" data-find="${esc(`${s.curie} shape ${s.props.map((p) => curie(p.path)).join(" ")} ${s.target.map(curie).join(" ")}`.toLowerCase())}">
       <a class="tn" href="${lineAt(s.file, s.line)}" rel="noopener">${esc(s.curie)}</a><span class="tk">node shape</span>
       <p>Judges ${judges(s)}.</p>
-      <ul class="shape-props">${s.props.map((p) => `<li>${link(p.path)}: ${count(p)}, ${valueOf(p)}</li>`).join("")}</ul>
+      <ul class="shape-props">${s.props.map((p) => `<li>${link(p.path)}: ${count(p)}, ${valueOf(p)}</li>`).join("")}${either(s)}</ul>
     </li>`).join("\n    ")}
   </ul>
 </section>` : "";
@@ -272,6 +288,8 @@ ${shapeList}
     const siblings = t.kind === "individual" ? T.filter((x) => x !== t && x.typeOf.some((c) => t.typeOf.includes(c))) : [];
     const judgedAsTarget = shapes.filter((s) => s.target.includes(t.iri));
     const judgedAsPath = shapes.flatMap((s) => s.props.filter((p) => p.path === t.iri).map((p) => ({ s, p })));
+    // a term named in one side of a shape's sh:or: the whole either/or is the rule, never one side alone
+    const judgedInOr = shapes.flatMap((s) => s.or.filter((alts) => alts.flat().some((p) => p.path === t.iri)).map((alts) => ({ s, alts })));
     const allowedIn = shapes.flatMap((s) => s.props.filter((p) => p.in && p.in.includes(t.iri)).map((p) => ({ s, p })));
     const subjectShapes = shapes.filter((s) => s.subjectsOf.includes(t.iri));
 
@@ -299,12 +317,13 @@ ${shapeList}
     if (siblings.length) rel.push(`<h3>The other members of ${list(t.typeOf)}</h3><ul class="chips">${siblings.map((x) => `<li><a class="chip" href="${termPath(x)}"><code>${esc(x.curie)}</code> ${esc(x.label || "")}</a></li>`).join("")}</ul>`);
 
     const shapeRows = [
-      ...judgedAsTarget.map((s) => `<li><a href="/ns/code/#${esc(s.local)}"><code>${esc(s.curie)}</code></a> judges every ${link(t.iri)}: ${s.props.map((p) => `${link(p.path)} ${count(p)}, ${valueOf(p)}`).join("; ")}.</li>`),
-      ...subjectShapes.map((s) => `<li><a href="/ns/code/#${esc(s.local)}"><code>${esc(s.curie)}</code></a> judges every subject of ${link(t.iri)}: ${s.props.map((p) => `${link(p.path)} ${count(p)}, ${valueOf(p)}`).join("; ")}.</li>`),
+      ...judgedAsTarget.map((s) => `<li><a href="/ns/code/#${esc(s.local)}"><code>${esc(s.curie)}</code></a> judges every ${link(t.iri)}: ${s.props.map((p) => `${link(p.path)} ${count(p)}, ${valueOf(p)}`).join("; ")}.${orText(s)}</li>`),
+      ...subjectShapes.map((s) => `<li><a href="/ns/code/#${esc(s.local)}"><code>${esc(s.curie)}</code></a> judges every subject of ${link(t.iri)}: ${s.props.map((p) => `${link(p.path)} ${count(p)}, ${valueOf(p)}`).join("; ")}.${orText(s)}</li>`),
       ...judgedAsPath.filter(({ s }) => !subjectShapes.includes(s)).map(({ s, p }) => `<li>In <a href="/ns/code/#${esc(s.local)}"><code>${esc(s.curie)}</code></a>, which judges ${judges(s)}: ${count(p)}, ${valueOf(p)}.</li>`),
+      ...judgedInOr.filter(({ s }) => !judgedAsTarget.includes(s) && !subjectShapes.includes(s)).map(({ s, alts }) => `<li>In <a href="/ns/code/#${esc(s.local)}"><code>${esc(s.curie)}</code></a>, which judges ${judges(s)}, as one side of a choice: ${eitherOf(alts)}.</li>`),
       ...allowedIn.map(({ s, p }) => `<li>An allowed value of ${link(p.path)} in <a href="/ns/code/#${esc(s.local)}"><code>${esc(s.curie)}</code></a>, which judges ${judges(s)}.</li>`),
     ];
-    const shapeSrc = [...new Set([...judgedAsTarget, ...subjectShapes, ...judgedAsPath.map((x) => x.s), ...allowedIn.map((x) => x.s)])];
+    const shapeSrc = [...new Set([...judgedAsTarget, ...subjectShapes, ...judgedAsPath.map((x) => x.s), ...judgedInOr.map((x) => x.s), ...allowedIn.map((x) => x.s)])];
 
     // ---- how ontosys's own graph uses it ----
     let selfHtml = "";

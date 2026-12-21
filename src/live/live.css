@@ -27,3 +27,7 @@
 .live-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
 .live-diff { margin-top: .8rem; color: var(--ink2); }
 .live-note { margin-top: 1.2rem; max-width: 52rem; color: var(--ink2); font-size: .95rem; }
+
+/* short commands and options read as one word: never broken at their own hyphens */
+.live-opts p code { white-space: nowrap; }
+.live-opts p code.wrap { white-space: normal; }

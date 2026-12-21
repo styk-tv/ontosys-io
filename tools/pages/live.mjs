@@ -1,7 +1,7 @@
 // /live/: a repository's files, built in the visitor's tab by ontosys's own library in WebAssembly, and checked
-// against the command line's build of the same files, digest by digest. What is still to come (the relay, which
-// would stream any public repository) is drawn, and says so.
-import { esc, fmt, mb, meta, page } from "../site.mjs";
+// against the command line's build of the same files, digest by digest. The archives here were made by git when the
+// site was built; the relay ontosys ships (examples/live, from 0.22.4) streams any commit of your own the same way.
+import { esc, fmt, mb, meta, page, SITE } from "../site.mjs";
 
 // the edits the editor offers on shop's orders.py: each a change whose effect ontosys states (the page builds them
 // in the visitor's browser; nothing is asked here)
@@ -36,7 +36,9 @@ export default function live(ctx) {
     if (text === orders) throw new Error(`live: the edit "${id}" no longer applies to orders.py`);
     return { id, label, about, text };
   });
-  ctx.gen("live", { orders, edits, growth: GROWTH, wasm: ctx.pin.wasm.bytes });
+  const relay = ctx.pin.relay;
+  ctx.gen("live", { orders, edits, growth: GROWTH, wasm: ctx.pin.wasm.bytes, relay: !!relay });
+  const relayAt = relay && `${SITE.repo}/tree/${ctx.pin.tag}/${relay}`;
   const body = `
 <header class="page-head">
   <p class="kicker">The live page · WebAssembly · a Web Worker · the browser's private file system</p>
@@ -45,7 +47,7 @@ export default function live(ctx) {
   <p class="wasm">WebAssembly: loads when you run it</p>
 </header>
 
-<div class="callout"><b>Where this stands.</b> <code>build(files)</code> runs here: it is the npm package <code>ontosys@${esc(ctx.pin.version)}</code>, the same ${mb(ctx.pin.wasm.bytes)} of WebAssembly the rest of this site asks with, with all six grammars in it. The sources are this site's own copies of three small repositories, archived by git at ontosys ${esc(ctx.pin.version)}. Still to come is the relay, which would stream any public repository at any revision in their place.</div>
+<div class="callout"><b>Where this stands.</b> <code>build(files)</code> runs here: it is the npm package <code>ontosys@${esc(ctx.pin.version)}</code>, the same ${mb(ctx.pin.wasm.bytes)} of WebAssembly the rest of this site asks with, with all six grammars in it. The sources are this site's own copies of three small repositories, each archived by git at ontosys ${esc(ctx.pin.version)} when the site was built, since a static site cannot run git. ${relay ? `To build a commit of your own repositories the same way, run the relay ontosys ships, <a href="#relay"><code>${esc(relay)}</code></a>: it streams the commit's archive to a Worker as git writes it.` : "Still to come is the relay, which would stream any repository at any commit in their place."}</div>
 
 <section class="sec" id="pipeline" aria-labelledby="pipe-h">
   <h2 id="pipe-h">The pipeline, running</h2>
@@ -87,12 +89,33 @@ export default function live(ctx) {
   <p class="live-note"><b>Before you try a set.</b> The usual fix, <code>seen = set(b)</code> and then <code>if x in seen</code>, does not lower the bound here: it raises it. ontosys ${esc(ctx.pin.version)} does not yet work out what type a name holds, from its constructor or its annotation, so <code>x in seen</code> is costed as the worst of every built-in type that offers <code>in</code>. That includes a string, whose search for a substring is O(n²), so a loop of such tests is at most O(n³). The bound is sound but loose, and the answer says why: <em>__contains__ on seen: a built-in type or a repository class</em>, the worst case used.</p>
 </section>
 
-<section class="sec" id="kept-apart" aria-labelledby="apart-h">
+${relay ? `<section class="sec live-opts" id="relay" aria-labelledby="relay-h">
+  <h2 id="relay-h">Your own repositories, through the relay</h2>
+  <p>The relay is a small Node server in the ontosys repository, <a href="${relayAt}" rel="noopener"><code>${esc(relay)}</code></a>. It answers <code class="wrap">/src/local/&lt;name&gt;.tar.gz?ref=&lt;commit&gt;&amp;path=&lt;folder&gt;</code> with that commit's <code>git archive</code>, or one folder of it, streamed as git writes it, and names the commit in an <code>X-Commit</code> header. Its page runs the same pipeline as this one, on the npm package, and keeps each build in the browser's private file system under its digests.</p>
+<pre><code>git clone --branch ${esc(ctx.pin.tag)} --depth 1 ${SITE.repo}
+cd ontosys
+npm pack ontosys@${esc(ctx.pin.version)} &amp;&amp; tar xzf ontosys-${esc(ctx.pin.version)}.tgz
+node ${esc(relay)}/server.mjs --package package --repo mine=../your-repository
+# then open http://127.0.0.1:8793/</code></pre>
+  <div class="cols2">
+    <div>
+      <h3>What it reads, and what it refuses</h3>
+      <p>Only committed content leaves: it runs <code>git archive</code> and <code>git rev-parse</code> with git's optional locks and file-system monitor turned off, so the working tree, the index and uncommitted work are never read or changed. It writes nothing to disk, not even a temporary file; if the page goes away, git is stopped. A commit that does not exist, a folder not in it, or a repository it does not offer gets 404; anything that could be read as an option, or climbs out of the tree, gets 400.</p>
+    </div>
+    <div>
+      <h3>Where it listens</h3>
+      <p>On 127.0.0.1, port 8793, unless you say otherwise with <code>--host</code> and <code>--port</code>. Anyone who can reach it can read the committed content of the repositories it offers, so keep it on your machine or inside a container's own network. With no <code>--repo</code> it offers the repository it sits in; <code>--github</code> also relays the archive of a public GitHub repository's commit.</p>
+    </div>
+  </div>
+  <p class="note">Tried as written with ontosys 0.22.4: the relay streamed <code>${esc(relay)}</code> at v0.22.4, and its page built those 11 files in Chrome in 181 ms, with 11.8 MiB of WebAssembly memory, and kept the three outputs.</p>
+</section>
+
+` : ""}<section class="sec" id="kept-apart" aria-labelledby="apart-h">
   <h2 id="apart-h">Kept apart, linked together</h2>
   <ul class="cards">
     <li><a class="card" href="/cli/"><span class="tag">Command line</span><h3>Builds on your machine</h3><p><code>ontosys build</code> reads a repository from disk and writes <code>.ontosys/data/</code>. The live page reads nothing from disk.</p></a></li>
     <li><a class="card" href="/explorer/"><span class="tag">Explorer</span><h3>Shows one built graph</h3><p><code>ontosys serve</code> opens a graph already built, read-only, and never fetches a repository.</p></a></li>
-    <li><div class="card"><span class="tag">Relay · to come</span><h3>Streams, stores nothing</h3><p>The relay will answer a repository and a revision with its <code>git archive</code>, as a stream, in place of this site's copies. It keeps no copy, and the browser keeps its outputs in its own private file system.</p></div></li>
+    ${relay ? `<li><a class="card" href="#relay"><span class="tag">Relay · ontosys ${esc(ctx.pin.version)}</span><h3>Streams, stores nothing</h3><p>It answers a repository and a commit with their <code>git archive</code>, as git writes it. It reads only what is committed, writes nothing to disk, and builds nothing: the browser builds, and keeps the build in its own private file system.</p></a></li>` : `<li><div class="card"><span class="tag">Relay · to come</span><h3>Streams, stores nothing</h3><p>The relay will answer a repository and a commit with its <code>git archive</code>, as a stream, in place of this site's copies. It keeps no copy, and the browser keeps its outputs in its own private file system.</p></div></li>`}
   </ul>
 </section>
 

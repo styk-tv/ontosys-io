@@ -7581,9 +7581,6 @@
   {
    "iri": "https://ontosys.io/ns/code#AnalysedFunctionShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#AnalysedFunction"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#fanIn",
@@ -7593,7 +7590,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#fanOut",
@@ -7603,7 +7606,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#externalCallCount",
@@ -7613,7 +7622,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#inCallCycle",
@@ -7623,7 +7638,13 @@
      "class": "https://ontosys.io/ns/code#CallCycle",
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#transitiveLoopDepth",
@@ -7633,7 +7654,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#definitionCount",
@@ -7643,16 +7670,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": 2,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#AnalysedFunction"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#CallCycleShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#CallCycle"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#memberCount",
@@ -7662,16 +7699,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": 2,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#CallCycle"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#GrowthEstimateShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#GrowthEstimate"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#estimates",
@@ -7681,7 +7728,13 @@
      "class": "https://ontosys.io/ns/code#AnalysedFunction",
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#basis",
@@ -7695,7 +7748,13 @@
       "unknown"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#lowerClass",
@@ -7714,7 +7773,13 @@
       "https://ontosys.io/ns/code#OExp"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#upperClass",
@@ -7733,7 +7798,13 @@
       "https://ontosys.io/ns/code#OExp"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#blockedBy",
@@ -7753,7 +7824,13 @@
       "https://ontosys.io/ns/code#Unparsed"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#assumes",
@@ -7771,7 +7848,13 @@
       "https://ontosys.io/ns/code#MergedDefinitionsAssumption"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#degree",
@@ -7781,7 +7864,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#base",
@@ -7791,7 +7880,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": 2,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#exactForm",
@@ -7801,7 +7896,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#sizeExpression",
@@ -7811,7 +7912,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": 200
     },
     {
      "path": "https://ontosys.io/ns/code#assumptionText",
@@ -7821,7 +7928,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": 200
     },
     {
      "path": "https://ontosys.io/ns/code#hasBlocker",
@@ -7831,7 +7944,13 @@
      "class": "https://ontosys.io/ns/code#Blocker",
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#catalogVersion",
@@ -7841,16 +7960,68 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [
+    [
+     [
+      {
+       "path": "https://ontosys.io/ns/code#basis",
+       "min": null,
+       "max": null,
+       "datatype": null,
+       "class": null,
+       "in": [
+        "partial",
+        "unknown"
+       ],
+       "pattern": null,
+       "nodeKind": null,
+       "minInclusive": null,
+       "maxInclusive": null,
+       "minExclusive": null,
+       "maxExclusive": null,
+       "minLength": null,
+       "maxLength": null
+      }
+     ],
+     [
+      {
+       "path": "https://ontosys.io/ns/code#upperClass",
+       "min": 1,
+       "max": null,
+       "datatype": null,
+       "class": null,
+       "in": null,
+       "pattern": null,
+       "nodeKind": null,
+       "minInclusive": null,
+       "maxInclusive": null,
+       "minExclusive": null,
+       "maxExclusive": null,
+       "minLength": null,
+       "maxLength": null
+      }
+     ]
+    ]
+   ],
+   "target": [
+    "https://ontosys.io/ns/code#GrowthEstimate"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#LoopShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#Loop"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#inFunction",
@@ -7860,7 +8031,13 @@
      "class": "https://ontosys.io/ns/code#AnalysedFunction",
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#startLine",
@@ -7870,7 +8047,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#boundClass",
@@ -7887,7 +8070,13 @@
       "https://ontosys.io/ns/code#UnknownBound"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#loopDepth",
@@ -7897,7 +8086,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": 1,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#boundExpression",
@@ -7907,16 +8102,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": 200
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#Loop"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#BlockerShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#Blocker"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#reason",
@@ -7936,7 +8141,13 @@
       "https://ontosys.io/ns/code#Unparsed"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#blockedCallee",
@@ -7946,7 +8157,13 @@
      "class": "https://ontosys.io/ns/code#AnalysedFunction",
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#blockerText",
@@ -7956,16 +8173,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": 200
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#Blocker"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#FindingShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#Finding"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#findingKind",
@@ -7982,7 +8209,13 @@
       "https://ontosys.io/ns/code#UnmemoizedMultiRecursion"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#inFunction",
@@ -7992,7 +8225,13 @@
      "class": "https://ontosys.io/ns/code#AnalysedFunction",
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#evidenceText",
@@ -8002,14 +8241,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": 200
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#Finding"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#TierAShape",
    "onto": "code",
-   "target": [],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#statementCount",
@@ -8019,7 +8270,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#cyclomatic",
@@ -8029,7 +8286,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": 1,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#cognitive",
@@ -8039,7 +8302,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#maxNesting",
@@ -8049,7 +8318,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#loopCount",
@@ -8059,7 +8334,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#maxLoopNesting",
@@ -8069,7 +8350,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#selfCalls",
@@ -8079,7 +8366,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#definitionSha256",
@@ -8089,14 +8382,26 @@
      "class": null,
      "in": null,
      "pattern": "^[0-9a-f]{64}$",
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [],
+   "subjectsOf": [
+    "https://ontosys.io/ns/code#cyclomatic"
+   ],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#MacroLinkShape",
    "onto": "code",
-   "target": [],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#resolvesTo",
@@ -8106,16 +8411,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": "http://www.w3.org/ns/shacl#IRI"
+     "nodeKind": "http://www.w3.org/ns/shacl#IRI",
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [],
+   "subjectsOf": [
+    "https://ontosys.io/ns/code#resolvesTo"
+   ],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#CostEntryShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#CostEntry"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#language",
@@ -8131,7 +8446,13 @@
       "typescript"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#operation",
@@ -8141,7 +8462,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#receiverType",
@@ -8151,7 +8478,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#worstClass",
@@ -8168,7 +8501,13 @@
       "https://ontosys.io/ns/code#ON3"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#averageClass",
@@ -8185,7 +8524,13 @@
       "https://ontosys.io/ns/code#ON3"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#amortizedClass",
@@ -8202,7 +8547,13 @@
       "https://ontosys.io/ns/code#ON3"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#sizeOf",
@@ -8212,7 +8563,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#iterates",
@@ -8222,7 +8579,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#callbackArg",
@@ -8232,7 +8595,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#growsArg",
@@ -8242,7 +8611,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#source",
@@ -8252,16 +8627,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#CostEntry"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#SizeCapShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#SizeCap"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#sizeName",
@@ -8271,7 +8656,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#cappedBy",
@@ -8281,16 +8672,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#SizeCap"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#GrowthClassShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#GrowthClass"
-   ],
    "props": [
     {
      "path": "http://www.w3.org/2000/01/rdf-schema#label",
@@ -8300,16 +8701,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#GrowthClass"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#BlockReasonShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#BlockReason"
-   ],
    "props": [
     {
      "path": "http://www.w3.org/2000/01/rdf-schema#label",
@@ -8319,16 +8730,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#BlockReason"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#AssumptionKindShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#AssumptionKind"
-   ],
    "props": [
     {
      "path": "http://www.w3.org/2000/01/rdf-schema#label",
@@ -8338,16 +8759,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#AssumptionKind"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#BoundClassShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#BoundClass"
-   ],
    "props": [
     {
      "path": "http://www.w3.org/2000/01/rdf-schema#label",
@@ -8357,16 +8788,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#BoundClass"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#FindingKindShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#FindingKind"
-   ],
    "props": [
     {
      "path": "http://www.w3.org/2000/01/rdf-schema#label",
@@ -8376,16 +8817,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#FindingKind"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#ClaimShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#Claim"
-   ],
    "props": [
     {
      "path": "https://ontosys.io/ns/code#about",
@@ -8395,7 +8846,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": "http://www.w3.org/ns/shacl#IRI"
+     "nodeKind": "http://www.w3.org/ns/shacl#IRI",
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#madeAgainst",
@@ -8405,7 +8862,13 @@
      "class": null,
      "in": null,
      "pattern": "^[0-9a-f]{64}$",
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#claimStatus",
@@ -8418,7 +8881,13 @@
       "https://ontosys.io/ns/code#Stale"
      ],
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#sizeMeaning",
@@ -8428,7 +8897,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#madeBy",
@@ -8438,7 +8913,13 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     },
     {
      "path": "https://ontosys.io/ns/code#madeAt",
@@ -8448,16 +8929,26 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#Claim"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   },
   {
    "iri": "https://ontosys.io/ns/code#ClaimStatusShape",
    "onto": "code",
-   "target": [
-    "https://ontosys.io/ns/code#ClaimStatus"
-   ],
    "props": [
     {
      "path": "http://www.w3.org/2000/01/rdf-schema#label",
@@ -8467,9 +8958,22 @@
      "class": null,
      "in": null,
      "pattern": null,
-     "nodeKind": null
+     "nodeKind": null,
+     "minInclusive": null,
+     "maxInclusive": null,
+     "minExclusive": null,
+     "maxExclusive": null,
+     "minLength": null,
+     "maxLength": null
     }
-   ]
+   ],
+   "or": [],
+   "target": [
+    "https://ontosys.io/ns/code#ClaimStatus"
+   ],
+   "subjectsOf": [],
+   "objectsOf": [],
+   "targetNode": []
   }
  ]
 }

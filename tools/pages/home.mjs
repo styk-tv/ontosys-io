@@ -60,15 +60,6 @@ export function homeData() {
   return { source: shop.sources.find((s) => s.path === "orders.py").text, readme: shop.sources.find((s) => s.path === "README.md").text, steps, questions };
 }
 
-// the areas of ontosys's own code, for the picture on the home page and /graph/
-export function areas(self) {
-  const by = new Map();
-  const fnsPerFile = new Map();
-  for (const i of Object.keys(self.fnBrief)) void i;
-  for (const f of self.files) { if (!by.has(f.area)) by.set(f.area, { area: f.area, files: 0, fns: 0 }); by.get(f.area).files++; }
-  return { by, fnsPerFile };
-}
-
 export default function home({ self, vocab, pin, catalog }) {
   const acc = pin.accuracy;
   const edges = acc.reduce((a, r) => a + r.edges, 0);
@@ -180,7 +171,7 @@ export default function home({ self, vocab, pin, catalog }) {
   <ul class="cards">
     <li><a class="card" href="/cli/"><span class="tag">Command line</span><h3>ontosys build, query, diff, impact</h3><p>Build the graph of any git repository or folder, ask it in SPARQL, compare two versions function by function, and see which callers a change reaches.</p></a></li>
     <li><a class="card" href="/explorer/"><span class="tag">Explorer</span><h3>ontosys serve</h3><p>One built graph in a browser, read-only: start anywhere and follow links, see what changed between two builds, ask it in SPARQL.</p></a></li>
-    <li><a class="card" href="/live/"><span class="tag">Live page</span><h3>A repository, built in your tab</h3><p>A relay streams a repository's git archive into a Worker, which builds its graph in WebAssembly and keeps it in the browser's private file system. Nothing is written to disk on either side.</p></a></li>
+    <li><a class="card" href="/live/"><span class="tag">Live page</span><h3>A repository, built in your tab</h3><p>A Worker unpacks a repository's git archive as it arrives, builds its graph in WebAssembly, byte for byte the command line's, and keeps it in the browser's private file system.${pin.relay ? " The relay ontosys ships does the same for any commit of yours." : ""}</p></a></li>
     <li><a class="card" href="/query/"><span class="tag">Library</span><h3>npm, crates.io</h3><p>The library in Rust, and in JavaScript as WebAssembly for browsers and Node: the same bytes as the command line.</p></a></li>
   </ul>
 </section>

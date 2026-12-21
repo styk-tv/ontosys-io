@@ -300,13 +300,27 @@ for (const o of ONTO) {
   const listOf = (node) => { const outL = []; let n = node; while (n && n.value !== `${RDF}nil`) { const qs = bnodes.get(n.value) || []; const f = qs.find((q) => q.predicate.value === `${RDF}first`); if (!f) break; outL.push(f.object.value); n = (qs.find((q) => q.predicate.value === `${RDF}rest`) || {}).object; } return outL; };
   for (const [s, qs] of bnodes) {
     if (!qs.some((q) => q.predicate.value === `${RDF}type` && q.object.value === `${SH}NodeShape`)) continue;
-    const target = qs.filter((q) => q.predicate.value === `${SH}targetClass`).map((q) => q.object.value);
-    const props = qs.filter((q) => q.predicate.value === `${SH}property`).map((q) => {
-      const pq = bnodes.get(q.object.value) || [];
-      const g = (p) => pq.find((x) => x.predicate.value === `${SH}${p}`)?.object;
-      return { path: g("path")?.value, min: g("minCount") ? Number(g("minCount").value) : null, max: g("maxCount") ? Number(g("maxCount").value) : null, datatype: g("datatype")?.value || null, class: g("class")?.value || null, in: g("in") ? listOf(g("in")) : null, pattern: g("pattern")?.value || null, nodeKind: g("nodeKind")?.value || null };
+    const all = (q2, p) => q2.filter((q) => q.predicate.value === `${SH}${p}`).map((q) => q.object);
+    // a property shape: how many values, of what kind, within which limits
+    const propOf = (node) => {
+      const pq = bnodes.get(node.value) || [];
+      const g = (p) => all(pq, p)[0];
+      const num = (p) => (g(p) ? Number(g(p).value) : null);
+      return {
+        path: g("path")?.value, min: num("minCount"), max: num("maxCount"), datatype: g("datatype")?.value || null, class: g("class")?.value || null,
+        in: g("in") ? listOf(g("in")) : null, pattern: g("pattern")?.value || null, nodeKind: g("nodeKind")?.value || null,
+        minInclusive: num("minInclusive"), maxInclusive: num("maxInclusive"), minExclusive: num("minExclusive"), maxExclusive: num("maxExclusive"),
+        minLength: num("minLength"), maxLength: num("maxLength"),
+      };
+    };
+    const props = all(qs, "property").map(propOf);
+    // sh:or: a list of shapes, of which a node must meet at least one; each alternative here is its property shapes
+    const or = all(qs, "or").map((l) => listOf(l).map((alt) => all(bnodes.get(alt) || [], "property").map(propOf)));
+    shapes.push({
+      iri: s, onto: o.id, props, or,
+      target: all(qs, "targetClass").map((t) => t.value), subjectsOf: all(qs, "targetSubjectsOf").map((t) => t.value),
+      objectsOf: all(qs, "targetObjectsOf").map((t) => t.value), targetNode: all(qs, "targetNode").map((t) => t.value),
     });
-    shapes.push({ iri: s, onto: o.id, target, props });
   }
 }
 out("public/ns/narratives.jsonld", show("lib/rust/ontology/narratives.context.jsonld"));
@@ -354,5 +368,7 @@ for (const f of git("ls-tree", "--name-only", TAG, "web/screenshots/").trim().sp
   const bytes = execFileSync("git", ["-C", REPO, "show", `${TAG}:${f}`], { maxBuffer: 1 << 28 });
   out(`public/explorer/${f.split("/").pop()}`, bytes);
 }
-out("src/data/pin.json", { version: PIN, tag: TAG, commit, date: tagDate, wasm: { bytes: readFileSync(join(root, "node_modules/ontosys/pkg/ontosys_bg.wasm")).length, sha256: sha256(readFileSync(join(root, "node_modules/ontosys/pkg/ontosys_bg.wasm"))) }, accuracy: acc, accuracyNote: accNote, catalogVersion: (/owl:versionInfo\s+"([^"]+)"/.exec(catText) || [])[1], cliVersion: binVersion });
+// the relay (examples/live, from ontosys 0.22.4): /live/ points to it only when the tag carries it
+const relay = (() => { try { run("git", ["-C", REPO, "cat-file", "-e", `${TAG}:examples/live/server.mjs`], { stdio: ["ignore", "pipe", "ignore"] }); return "examples/live"; } catch { return null; } })();
+out("src/data/pin.json", { version: PIN, tag: TAG, relay, commit, date: tagDate, wasm: { bytes: readFileSync(join(root, "node_modules/ontosys/pkg/ontosys_bg.wasm")).length, sha256: sha256(readFileSync(join(root, "node_modules/ontosys/pkg/ontosys_bg.wasm"))) }, accuracy: acc, accuracyNote: accNote, catalogVersion: (/owl:versionInfo\s+"([^"]+)"/.exec(catText) || [])[1], cliVersion: binVersion });
 say("done:", work);

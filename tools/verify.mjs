@@ -5,6 +5,7 @@
 //   - every page has the Content-Security-Policy, runs no inline script and sets no inline style, loads no
 //     script or stylesheet from another origin, and offers no mailto: link;
 //   - every address a page links to on this site is built, and the sitemap names every page and only those;
+//   - the site names itself one way only, https://ontosys.io: no other host under ontosys.io, and never plain http;
 //   - nothing private went out: no local path or private working note, in any file, gzipped or not.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -105,6 +106,9 @@ for (const f of files) {
   else if (TEXT.test(f)) body = readFileSync(join(dist, f), "utf8");
   else continue;
   scanned++;
+  const other = body.match(/(?<![\w.-])(?:[a-z0-9-]+\.)+ontosys\.io\b/i);
+  if (other) fail(`${f}: names ${other[0]}; the site is https://ontosys.io and nothing under it`);
+  if (/http:\/\/ontosys\.io\b/i.test(body)) fail(`${f}: names http://ontosys.io; the site is served over https only`);
   for (const re of PRIVATE) { const m = body.match(re); if (m) fail(`${f}: carries ${JSON.stringify(m[0])}, which is private`); }
 }
 

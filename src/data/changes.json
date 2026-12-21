@@ -1,6 +1,12 @@
 {
  "releases": [
   {
+   "version": "0.22.4",
+   "title": "a repository built in a browser Worker",
+   "date": "2026-12-21T07:59:44Z",
+   "body": "- `examples/live`: a page and a small relay. The relay streams a commit's\n  `git archive` as git writes it, writing nothing to disk and never touching a\n  checkout; a Worker runs the npm package on the stream and keeps the build in\n  the browser's private storage, each file named by its SHA-256. CI checks\n  that the streamed build is the package's build of the same files."
+  },
+  {
    "version": "0.22.3",
    "title": "ontosys in Python",
    "date": "2026-12-21T06:02:28Z",
@@ -504,6 +510,11 @@
    "tag": "v0.22.3",
    "date": "2026-12-21T06:02:28Z",
    "commits": 157
+  },
+  {
+   "tag": "v0.22.4",
+   "date": "2026-12-21T07:59:44Z",
+   "commits": 158
   }
  ]
 }

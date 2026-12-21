@@ -8,8 +8,10 @@ import { os, builds } from "../os/client.js";
 import { renderAnswer } from "../os/answer.js";
 import LIVE from "../data/gen/live.json";
 
+// the first stage did not run in this tab: here git made the archive when the site was built; on your machine the
+// relay ontosys ships streams it from a commit as git writes it
 const STAGES = [
-  { id: "relay", t: "relay", s: "any repository, streamed", planned: true },
+  LIVE.relay ? { id: "relay", t: "git archive", s: "a commit, as git writes it", planned: true, note: "at site build" } : { id: "relay", t: "relay", s: "any repository, streamed", planned: true, note: "to come", hot: true },
   { id: "fetch", t: "fetch", s: "bytes as they arrive" },
   { id: "gunzip", t: "DecompressionStream", s: "gzip, the browser's own" },
   { id: "tar", t: "tar reader", s: "a file at a time" },
@@ -37,7 +39,7 @@ let busy = false;
 function drawPipe(host) {
   const W = 1100, H = 236, n = STAGES.length, pad = 20, gap = 16;
   const w = (W - pad * 2 - gap * (n - 1)) / n, y = 56, h = 96;
-  const s = svg(W, H, "The live page's pipeline: relay (to come), fetch, gunzip, tar, build, private file system, query, each with this run's numbers", host);
+  const s = svg(W, H, `The live page's pipeline: ${LIVE.relay ? "git archive (made when the site was built)" : "relay (to come)"}, fetch, gunzip, tar, build, private file system, query, each with this run's numbers`, host);
   const lineY = y + h / 2;
   el("line", { x1: pad + w, x2: W - pad, y1: lineY, y2: lineY, class: "e flow live-wire" }, s);
   el("text", { x: pad, y: 28, class: "t s", text: "a repository's files at a commit → their graph, built in this tab" }, s);
@@ -48,7 +50,7 @@ function drawPipe(host) {
     el("rect", { x, y, width: w, height: h, rx: 12, class: `n ${st.id === "build" ? "fn" : st.id === "query" ? "lit" : ""}` }, g);
     el("text", { x: x + w / 2, y: y + 40, class: "t b c", text: st.t }, g);
     el("text", { x: x + w / 2, y: y + 60, class: "t s c", text: st.s }, g);
-    const num = el("text", { x: x + w / 2, y: y + h + 24, class: `t s c ${st.planned ? "hot" : "live-num"}`, text: st.planned ? "to come" : "·" }, g);
+    const num = el("text", { x: x + w / 2, y: y + h + 24, class: `t s c ${st.hot ? "hot" : st.planned ? "" : "live-num"}`, text: st.planned ? st.note : "·" }, g);
     parts[st.id] = { g, num, x: x + w / 2 };
   });
   const chunks = el("g", {}, s);
