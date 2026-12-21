@@ -1,0 +1,509 @@
+{
+ "releases": [
+  {
+   "version": "0.22.3",
+   "title": "ontosys in Python",
+   "date": "2026-12-21T06:02:28Z",
+   "body": "- The PyPI package `ontosys` (from `lib/python`): `build(files)` and\n  `query(build, sparql)` from Python 3.11 and later, with wheels for Linux and\n  macOS. Like the npm package, every release checks that it builds the same\n  bytes as the command line and gives the same answers.\n- A query over a build held in memory no longer reserves room for a million\n  triples: in WebAssembly, a one-triple query took 167 MiB and now takes\n  8 MiB. Answers are unchanged."
+  },
+  {
+   "version": "0.22.2",
+   "title": "a build in memory, in browsers and Node",
+   "date": "2026-12-21T05:36:38Z",
+   "body": "- The npm package builds: `build(files)` takes a repository's files held in\n  memory and gives `graph.nt`, `complexity.nt` and `build.nt`, the bytes\n  `ontosys build` writes for the same files; every release checks that on the\n  same repository. Its page now says what the graph holds and the questions it\n  answers.\n- Library: `build::from_files` builds files held in memory, with no folder,\n  no git and no clock; `build::run` is the same code over a folder."
+  },
+  {
+   "version": "0.22.1",
+   "title": "ontosys in JavaScript: SPARQL over a build, in browsers and Node",
+   "date": "2026-12-21T04:47:35Z",
+   "body": "- The npm package `ontosys` (from `lib/js`): the library compiled to\n  WebAssembly. `query(files, sparql)` answers a read-only SPARQL query over a\n  build's files held in memory, with the same bytes `ontosys query --format\n  json` gives (its `elapsed_ms` aside); every release checks that on the same\n  build.\n- Library: `Loaded::from_bytes` loads a build's files given as bytes, with no\n  thread and no clock; `Loaded::answer` is a query's answer without its time."
+  },
+  {
+   "version": "0.22.0",
+   "title": "narratives: documents and the code they name",
+   "date": "2026-12-21T03:40:45Z",
+   "body": "- With `--narratives`, the built commit's documents are read by section,\n  and the names and paths that comments, documents and commit messages\n  write are mentions: linked when exactly one thing in scope has the name\n  or the path, never a guess, and found and resolved again by a separate\n  reading before they are written. This sums up 0.21.1 to 0.21.4; nothing\n  behaves differently since 0.21.4."
+  },
+  {
+   "version": "0.21.4",
+   "title": "narratives: documents and commits name the code",
+   "date": "2026-12-21T02:50:03Z",
+   "body": "- Documents and commit messages have mentions too. A document's bare names\n  have no scope; its qualified names link as a comment's do, and its paths\n  are read from the root and from the document's folder. A commit's names\n  and paths are looked up among the files it touched that the built commit\n  still holds, and each mention says it was resolved at the built commit.\n- A name joined by `::` is no longer read as a Python module path:\n  `torch::nn` names the C++ namespace, not `torch/nn/__init__.py`."
+  },
+  {
+   "version": "0.21.3",
+   "title": "narratives: comments name files",
+   "date": "2026-12-21T02:09:25Z",
+   "body": "- A path a comment writes, in backticks or in plain text, is a mention too:\n  linked to the built commit's file with that path, and a line or a range\n  of lines after it is recorded. A URL is no path. Paths are found and\n  resolved again by a separate reading before they are written."
+  },
+  {
+   "version": "0.21.2",
+   "title": "narratives: comments name the code",
+   "date": "2026-12-21T01:49:08Z",
+   "body": "- A name a comment writes in backticks is a mention: linked to what it\n  names when exactly one thing in scope has the name, never a guess. A bare\n  name is looked up in the comment's own file, or, in a function's doc or\n  body, first among its parameters; `Owner.member` and a Python module path\n  from the root anywhere. A mention with several candidates says\n  how many; one with none says so. Each is found and resolved again by a\n  separate reading before it is written."
+  },
+  {
+   "version": "0.21.1",
+   "title": "narratives: documents, by section",
+   "date": "2026-12-21T00:58:42Z",
+   "body": "- With `--narratives`, the built commit's documents are read too, whatever\n  languages the build reads: markdown, reStructuredText, AsciiDoc, plain\n  text, and README, LICENSE and the like. Each is cut into sections at its\n  headings, and the sections hold every byte but a blank prefix. A\n  section's heading, level, lines and text are found again by a separate\n  reading before it is written. Markdown's HTML blocks hold no headings, as\n  CommonMark reads them; MDX's tags are JSX and open none."
+  },
+  {
+   "version": "0.21.0",
+   "title": "narratives: the repository's history",
+   "date": "2026-12-20T22:53:04Z",
+   "body": "- With `--narratives`, the history the local repository holds is read with\n  the built commit's texts: every commit on HEAD, the branches and the tags,\n  with its whole message, its parents and its hashed people; the people its\n  trailers name; the merge requests its message names; annotated tags'\n  messages; notes; and the files it touched. Every link is checked against\n  git's own answer before it is written. Nothing is fetched, and nothing in\n  `.git` is written. 0.20.3 to 0.20.8 added these one at a time.\n- A gitlink's changes are checked as git lists them even where the\n  repository's settings tell git to ignore submodules; they were counted as\n  failed links there."
+  },
+  {
+   "version": "0.20.8",
+   "title": "narratives: the files each commit touched",
+   "date": "2026-12-20T22:11:20Z",
+   "body": "- A commit links each file it changed that the built commit still holds:\n  the graph's File node, or a text file node for a file the graph does not\n  hold. The paths are its tree against its first parent's (a root's\n  against nothing), read from the trees and checked against git's own\n  `log --name-status`. A shallow boundary reads none, and a partial clone\n  that lacks trees reads none, counted; nothing is fetched."
+  },
+  {
+   "version": "0.20.7",
+   "title": "narratives: tag messages and notes",
+   "date": "2026-12-20T21:33:54Z",
+   "body": "- An annotated tag is a node of its own, with its whole message, its\n  tagger and the commit it tags; its ref links to it. Each note a notes\n  ref holds is a node with its text and the commit it is about, or the\n  reason it links to none (a commit not read). Notes refs are listed,\n  their own commits are not walked. Tags and notes are checked against\n  git's own `for-each-ref` and `notes list`. A partial clone that lacks a\n  notes ref's trees has that ref's notes counted as unread; nothing is\n  fetched."
+  },
+  {
+   "version": "0.20.6",
+   "title": "narratives: the people a commit's trailers name",
+   "date": "2026-12-20T21:01:00Z",
+   "body": "- A commit links the people its trailers name, read by git's own rule for\n  where trailers are: `Signed-off-by`, `Co-authored-by`, `Reviewed-by`,\n  `Acked-by`, `Tested-by`, `Reported-by`, `Suggested-by`, `Helped-by` and\n  `Cc` each have their own link; any other key ending `-by` (as\n  `Assisted-by`) keeps its key on a node of its own. People are hashed as\n  everywhere else. Each commit's trailers are checked against git's."
+  },
+  {
+   "version": "0.20.5",
+   "title": "narratives: merge requests in the forms git holds",
+   "date": "2026-12-20T20:35:08Z",
+   "body": "0.20.4 was not released.\n\n- Narratives also hold the merge requests that commit messages name: a\n  subject ending `(#N)`, a merge commit `Merge pull request #N from …`, or\n  a line `See merge request <path>!N`. Each request is one node by its\n  number, with its titles, the commits it was merged as and, for a merge\n  commit, the commits it brought in. Every fact is read again from git's\n  own messages and ranges before it is written. Nothing is asked of a\n  forge."
+  },
+  {
+   "version": "0.20.3",
+   "title": "narratives: the repository's commits",
+   "date": "2026-12-20T19:59:08Z",
+   "body": "- Narratives also hold every commit that HEAD, the local and remote\n  branches and the tags reach, each with its whole message, its parents,\n  its committer date and its author and committer (hashed, like every\n  person), and the refs that name them. Each fact is checked against git's\n  own answer before it is written. Stashes, backups and replaced objects\n  are not read."
+  },
+  {
+   "version": "0.20.2",
+   "title": "narratives: a decorator the code applies is no person",
+   "date": "2026-12-20T19:04:13Z",
+   "body": "- In narratives, an `@` word naming a decorator the repository's own code\n  applies (as the graph states it, `code:hasAttribute`) stays as written,\n  as `@onlyCUDA` or `@dtypes` in a test suite that defines them."
+  },
+  {
+   "version": "0.20.1",
+   "title": "narratives: an `@` word is a person only where one is meant",
+   "date": "2026-12-20T18:45:13Z",
+   "body": "- In narratives, an `@` word is hashed as a person only when it follows a\n  space, an opening bracket, a comma or an opening quote. Doc commands and\n  tags written mid-line (`@ref`, `@param`, `@minLength`), decorators named\n  in prose (`@staticmethod`), operators and directives (`+@all`,\n  `(a@b)@c`, `:@YES`), paths and members (`@types/node`,\n  `@torch._dynamo`) and numbers (`@1`) now stay as written."
+  },
+  {
+   "version": "0.20.0",
+   "title": "narratives: every doc reaches its declaration",
+   "date": "2026-12-20T18:24:46Z",
+   "body": "- Narratives (`ontosys build --narratives`, not yet a stable API): on the\n  C, Go, Python, Rust and TypeScript repositories measured, no link fails\n  its checks and every comment found is kept. The build reports how many\n  links it checked.\n- More docs reach their declaration, in the graph and in narratives alike:\n  - Python: class attribute docstrings;\n  - C: macros, prototypes, globals and typedefs; each name of a declaration\n    of several; a comment trailing an enumerator past its comma, or a\n    variable declared on one line; an include guard's `#define` documents\n    nothing;\n  - Rust: impls, statics, `use` items, associated types and tuple fields;\n    a doc in a macro body past an attribute written as tokens;\n  - TypeScript and JavaScript: a JSDoc above an import, a destructured\n    `require`, an exported or several-name declaration and `this.x = …` in\n    a constructor; `@typedef` and `@property` stay inside their JSDoc.\n- `narratives.ttl`, the vocabulary of narratives, is written beside the\n  graph with the other ontology files.\n- Fixes: a C prototype named in parentheses after an unknown macro\n  (`API int (f) (void);`) is named `f`, no longer by its return type, so\n  such prototypes no longer share one IRI; a Python docstring indented with\n  a non-ASCII space keeps its text; `\"hello\"@en` is no person handle."
+  },
+  {
+   "version": "0.19.33",
+   "title": "`ontosys build --narratives`",
+   "date": "2026-12-20T13:51:58Z",
+   "body": "- `ontosys build --narratives` writes `narratives.jsonl` and its context\n  beside the graph, read from the local repository only, and records their\n  sha256 and what was read and proved in `build-meta.json`. `graph.nt`,\n  `complexity.nt` and `build.nt` are the same bytes with the flag or\n  without, and nothing in `.git` changes. A build without the flag, or of a\n  repository with no commit yet, removes an earlier `narratives.jsonl`.\n  Submodules are listed, never read.\n- `ontosys query` and the explorer load `narratives.jsonl` beside the graph\n  into the one store: verified by its recorded sha256, else read checked\n  with the lines that do not parse left out and counted.\n- Library: `commands::build::run_with` and `BuildOptions`."
+  },
+  {
+   "version": "0.19.32",
+   "title": "narratives checked before they are written",
+   "date": "2026-12-20T13:24:48Z",
+   "body": "- Narratives (not yet a stable API): `narratives::read` checks every run\n  against git and the graph before writing its lines. An independent count\n  of the file's comments must give the same runs and positions; each text\n  must be the one at its span; each link and reason must follow from its\n  rule, and a `documents` link must be held by the doc the graph attached.\n  Each doc the graph holds must be exactly the docs that document it. A\n  link that fails is not written; the totals, per method tallies and the\n  first failures are reported, and the lines must join the project.\n- Fixes: a Go method's doc names the method, never the `impl` that holds\n  it; a C comment that ends on the row its declaration starts on is that\n  code's trailing comment."
+  },
+  {
+   "version": "0.19.31",
+   "title": "narratives as JSON-LD lines",
+   "date": "2026-12-20T12:12:38Z",
+   "body": "- Narratives (not yet a stable API): written one JSON-LD object per line,\n  each naming the shipped context. First come the text files the graph holds\n  no node for, then each file's comments in their order in the file, then\n  the people they name, the submodules not read, and what the build read.\n  Every comment keeps its blob, bytes, lines and position, linked or not.\n  Keys come in one fixed order, starting with `@context`, `type` and `id`.\n- `narratives::to_ntriples` reads the lines in parallel and joins them in\n  line order; of several bad lines it names the first."
+  },
+  {
+   "version": "0.19.30",
+   "title": "narratives linked by fixed rules",
+   "date": "2026-12-20T11:57:49Z",
+   "body": "- Narratives (not yet a stable API): each comment run becomes a narrative\n  with a content-addressed IRI (its file and the hash of its text, so it\n  stays put when lines move) and at most one primary link, chosen by its\n  position: a doc `documents` its declaration, a comment above one\n  `precedes` it, a comment in a body is `commentsInside` the innermost\n  entity whose span holds it, and a C field's or member's same-line comment\n  documents it when nothing else does. Any run may also be\n  `commentsInside` its enclosing entity.\n- A run in a syntax error, in a file whose working lines differ from the\n  commit's, or pointing at something the graph does not hold, gets no\n  link and says why. Line endings alone do not make a file changed."
+  },
+  {
+   "version": "0.19.29",
+   "title": "facts read back from the graph",
+   "date": "2026-12-20T11:41:21Z",
+   "body": "- Narratives (not yet a stable API): one pass over `graph.nt` reads what\n  narratives link to: each file the project holds, by path, with its doc,\n  and each entity placed in a file, with its start and end line, label and\n  doc (`ex:documentation`, or a C entity's `rdfs:comment`). C fields and\n  enum members take their parent's file; Go comment groups and Go `impl`\n  holders are told apart. Only the predicates it needs are read, and no\n  store is loaded."
+  },
+  {
+   "version": "0.19.28",
+   "title": "comment runs and where they sit",
+   "date": "2026-12-20T11:28:20Z",
+   "body": "- Narratives (not yet a stable API): one tree-sitter parse of each file gives\n  its comment runs. A run is consecutive comments of one family, each on its\n  own line and on the line after the one before; a trailing comment, a\n  docstring and (except in Go and C) a block comment are runs of one. The\n  families are plain, outer doc, inner doc and docstring.\n- Each run has one position, the first that holds: Doc, Trailing,\n  InsideBody, AboveDeclaration, FileHeader or Elsewhere, and for Doc,\n  AboveDeclaration and a C field's or member's trailing comment, the\n  declaration it points at, by its start line and name. Rust docs reach\n  their item across plain comments and attributes; Python docstrings follow\n  Python's rule; C docs allow one blank line and look through opening\n  `#if` lines.\n- Spans are the blob's bytes and lines; a byte order mark shifts no line,\n  and a file that is not UTF-8 is read lossily and said to be."
+  },
+  {
+   "version": "0.19.27",
+   "title": "people as hashes",
+   "date": "2026-12-20T11:02:14Z",
+   "body": "- Narratives (not yet a stable API): every identity in a text becomes\n  `[person:<id>]`, the id the first 16 hex digits of a SHA-256 of the\n  repository's salt (its lowest root commit), the name and the address.\n  Identities are a `Name <address>` pair after the repository's `.mailmap`, a\n  bare address, an `@author` argument, and an @handle where a person is meant\n  (not a decorator, a doc tag, code or part of an identifier). The same pair\n  gives the same id; no name or address is kept.\n- On a copyright line the holders stay as written; an address there becomes\n  `<email>` and is joined to no id."
+  },
+  {
+   "version": "0.19.26",
+   "title": "a text without its comment syntax",
+   "date": "2026-12-20T10:48:18Z",
+   "body": "- Narratives (not yet a stable API): a comment's or docstring's text drops\n  only its comment syntax. A line comment loses `///`, `//!`, `//` or `#` and\n  one space; a block comment its opener, `*/` and the leading `*` of each line;\n  a docstring its prefix and quotes, its content kept raw. Every word stays,\n  and a final `\\r` is part of the line ending.\n- A text's kinds come from fixed markers only, case-sensitive, at word\n  boundaries: Caution (`SAFETY:`, `WARNING:`, `Do not`, a line `# Safety` or\n  `# Panics`), Task (`TODO`, `FIXME`, `HACK`, `XXX`), Deprecated, Licence\n  (`SPDX-License-Identifier`, `Copyright`) and Generated (a line\n  `Code generated … DO NOT EDIT`)."
+  },
+  {
+   "version": "0.19.25",
+   "title": "a reader that cannot fetch",
+   "date": "2026-12-20T10:41:18Z",
+   "body": "- **The narratives git reader reads partial clones without fetching.** In a\n  blobless or treeless clone it asks git only for the objects the clone holds:\n  a blob it lacks reads as missing, and a tree it lacks is listed itself.\n  Before, a blobless clone's tree could not be read. No transport is allowed\n  either, so no git command it runs can reach a remote.\n- **No inherited `GIT_*` variable reaches git.** One that names another\n  repository, object store, namespace or configuration changes nothing read.\n- The reader runs four git commands and no other: `rev-parse`, `rev-list`,\n  `cat-file --batch`, and in a partial clone `cat-file --batch-check\n  --batch-all-objects`. Trees are read from their objects, not `ls-tree`."
+  },
+  {
+   "version": "0.19.24",
+   "title": "a doc block links as one",
+   "date": "2026-12-20T10:25:26Z",
+   "body": "- **docs.json: every line of a long doc comment names its definition.** A\n  line more than ten lines above the definition (a long `///` block, or\n  attributes between) is linked when its whole block, the doc lines on\n  consecutive lines around it, is that definition's documentation in the\n  graph, line for line, and ends at most ten lines above it. Before, it was\n  linked to nothing. A doc line with a marker word (kind `todo`) is a line of\n  its block and is linked with it. Doc lines inside a macro call stay\n  unlinked, even when a later definition's documentation shares a line with\n  them. Lines within ten lines are linked as before.\n- Library: `DocsBuilder::add_source_file_from` links a file's comments with a\n  graph's documentation, and `GraphEntities::documentation_is` says whether\n  some lines are a definition's documentation."
+  },
+  {
+   "version": "0.19.23",
+   "title": "a steady git test",
+   "date": "2026-12-20T09:40:05Z",
+   "body": "- Tests: the git repositories the tests build turn off git's background\n  maintenance. A commit could start it, and its lock file could come and go\n  while a test checked that reading changes nothing in `.git`."
+  },
+  {
+   "version": "0.19.22",
+   "title": "one node per definition",
+   "date": "2026-12-20T00:04:45Z",
+   "body": "- **A name defined twice in one scope is two nodes.** Two `impl` blocks of\n  one type, a static, a module or an enum variant under two `#[cfg]`s, a macro\n  defined again, a class field assigned twice: each is a node of its own, and\n  the second is named `~2`, as functions already were. Before, they were one\n  node with several start lines, and the associated types of two impls merged\n  too.\n- IRIs change only for the second and later definitions of such a name, and\n  for what those hold."
+  },
+  {
+   "version": "0.19.21",
+   "title": "doc links name graph nodes",
+   "date": "2026-12-19T23:20:06Z",
+   "body": "- **docs.json links to the graph's own nodes.** Each `entity_iri` is the IRI\n  `graph.nt` gives the definition. Before, it followed an older scheme that named\n  no node of the graph, so every `entity_iri` value changes.\n- **A doc comment inside a struct, an `impl` or a class names that\n  definition.** A field's, a method's or a variant's doc was linked to the\n  next top-level item below it, or to nothing.\n- An `entity_iri` is not email-redacted, as in the graph.\n- Library: `DocsBuilder::add_source_file_at` and `GraphEntities` link a file's\n  comments to a graph already built."
+  },
+  {
+   "version": "0.19.20",
+   "title": "whole comments, exact lines",
+   "date": "2026-12-19T22:32:51Z",
+   "body": "- **Comments reach the graph whole.** A C comment run is no longer cut. One\n  blank line, and opening `#if`, `#ifdef` or `#ifndef` lines, may stand between\n  a comment and the declaration it documents. Rust `//!` docs and Python module\n  docstrings are stated on the file.\n- **Python docstrings follow Python's rule.** Comments before one are skipped;\n  f-strings, bytes literals and tuples of strings are not docstrings.\n- **Every C entity and Rust enum variant states its lines.** A C macro ends at\n  its last continuation line and keeps its full value, so `complexity.nt`\n  changes for functions that use such a macro.\n- **docs.json:** headings inside fenced code are not headings.\n- `ontosys::narratives` is new and hidden: not a stable API until 0.20."
+  },
+  {
+   "version": "0.19",
+   "title": "one connected graph",
+   "date": "2026-12-19T12:14:15Z",
+   "body": "- **Every node of a build's graph reaches the project.** Declarations link to\n  their file, blockers to their estimate, C files to the project, and a Rust\n  trait's methods and associated types to the trait. The build checks this and\n  records it in `build-meta.json`; `ontosys stats` prints it.\n- **The build is a node of the graph**, in `build.nt`: its commit, the ontosys\n  that built it, the files it read, and the checksums of its outputs.\n- **`query` and `serve` load the complexity data and the build with the\n  graph**, so one query can join them. Loading takes more memory: 6.4 GB\n  instead of 4.7 GB on a 7,274-file repository.\n- **Every term a build uses is declared**, in `code.ttl`, `c.ttl` and\n  `structure.ttl` beside the graph.\n- **Breaking:** a Rust trait's methods are named under the trait, each function\n  states only its own language's flags, and `ontosys::grounding` is removed."
+  },
+  {
+   "version": "0.18",
+   "title": "the explorer names what it compares",
+   "date": "2026-12-19T10:01:20Z",
+   "body": "- **The explorer names the two builds it compares** by the commits they were\n  built from, in the Delta tab and in a change's heading: `258c4d00 →\n  8c0f0c59`. A build without a record is named \"baseline\" or \"current\".\n  Before, the Delta tab showed only the arrow.\n- **The explorer's header counts the functions of every language.** It\n  counted only C's, as \"C functions\".\n- **Three pages document ontosys:** the command line (every command, with\n  examples from real builds, and every flag), the library, and the explorer,\n  with screenshots. The README ends with a list of features that links into\n  them.\n- The library itself is unchanged from 0.17."
+  },
+  {
+   "version": "0.17",
+   "title": "a library on crates.io",
+   "date": "2026-12-19T04:24:37Z",
+   "body": "- **ontosys is a library.** Everything the command does is a function in the\n  `ontosys` crate (`ontosys::commands`): build a repository's graph, query it,\n  compare two builds, from your own Rust code. The library pulls in no web\n  server and no async runtime.\n- **Messages go through one place.** Commands report through\n  `ontosys::report`. The command line draws them as before; a program using\n  the library can route them into its own logging or silence them.\n- **`ontosys serve` is optional when building from source.** The release\n  binaries include it; `cargo install` builds it with `--features web`.\n- **`build --incremental` is hidden from the help.** It never changed what a\n  build reads. It is still accepted, so scripts that pass it keep working.\n- **Dependencies are at their current releases**, and `cargo audit` finds no\n  advisories. Dates are handled by jiff, as chrono is no longer maintained."
+  },
+  {
+   "version": "0.15",
+   "title": "builds that say what they are doing",
+   "date": "2026-12-02T01:36:50Z",
+   "body": "- **A build journal.** `.ontosys/cache/build.log` is written line by line as a\n  build runs: each phase's start and end with its time and the peak memory so\n  far, what call resolution is about to do per language, progress every 10\n  seconds, and the name of any function still being resolved after 10 seconds.\n  `build-meta.json` keeps `phases_ms`, `slowest_functions` and\n  `c_error_files`. A build that seems stuck says where.\n- **Rust workspaces whose modules re-export each other build in under a\n  minute.** Looking a name up through `pub use m::*` chains walked the same\n  chains again for every name, exponentially in their depth; a 2,078-file\n  workspace did not finish in 15 minutes. Each lookup is now worked out once.\n  It builds in 49 seconds, and other repositories' graphs are byte-identical.\n- **C++ headers are not read as C.** A `.h` file only C++, CUDA or HIP sources\n  include is counted as not read (`.h (c++)`) instead of being parsed as C\n  into error nodes. A Python and C++ framework went from 304,149 C error nodes\n  to 16,926; a C library's graph is unchanged.\n- **The graph is sorted on every core**, with the same bytes: the sort phase of\n  a 6.8M-statement graph went from 16 to 8 seconds."
+  },
+  {
+   "version": "0.14",
+   "title": "large Python repositories build in a minute",
+   "date": "2026-12-02T00:06:13Z",
+   "body": "- **Finding the module an import names is a lookup, not a scan of every\n  file.** Resolving a Python import walked every file path of the build, for\n  every import a call went through. On a 7,300-file Python repository the\n  build took 9 minutes 13 seconds; it now takes 48 seconds, and its\n  `graph.nt` and `complexity.nt` are byte-identical to before: nothing the\n  graph states changes, only how long it takes to state it."
+  },
+  {
+   "version": "0.13",
+   "title": "Go types on one line",
+   "date": "2026-11-30T21:10:33Z",
+   "body": "- **Go types written over several lines are stated on one line, as Go writes\n  them.** An interface or struct type, wherever it is written (an interface's\n  `code:aliasedType`, a field's or parameter's `code:typeAnnotation`, an\n  alias), is its keyword and its members separated by `; `:\n  `interface{runtime.Object; GetDependencies() []Dependency}`. A parameter\n  list is its declarations separated by `, `. Comments inside the type are\n  left out; an interface method's doc is already that method's. Before, the\n  members were joined by spaces, so where one ended and the next began was\n  lost. On six Go repositories only these values change, and the text of 34\n  API interfaces matches an independent extractor's exactly."
+  },
+  {
+   "version": "0.12",
+   "title": "every language's record types, and their links",
+   "date": "2026-11-29T20:27:08Z",
+   "body": "- **Python class attributes are members.** A class body's `name: T = value`,\n  `name: T` and `name = value` become fields (`co:Field`). Each field has its\n  annotation as written, its value as written (`oc:initializer`, e.g. a\n  pydantic `Field(...)`), the string after it as its doc, and its place.\n  Annotations state their wrappers and the class inside (`oc:typeShape`:\n  `optional` for `Optional[T]` and `T | None`, `list`, `map`; `oc:baseType`).\n  A class of the repository is linked (`oc:typeRef`) through imports, aliases\n  and re-exports, and through the import it is written with (`oc:typeVia`).\n  Measured against jedi on requests, flask, click and opentelemetry-python:\n  - 331 links, none wrong;\n  - every class jedi finds in a `.py` file is linked;\n  - 59 links are forward references in the same module, which jedi cannot\n    resolve and the source confirms;\n  - 9 classes declared only in protobuf `.pyi` stubs are not linked, since\n    ontosys reads `.py`.\n- **TypeScript and JavaScript members.** Members are an interface's\n  properties, a class's fields, and a constructor's `this.x = value` (typed\n  by a JSDoc `@type`). Each has its declared type, JSDoc, decorators,\n  modifiers, value and place; `name?:` is `oc:isOptional`. Types state\n  their shape (`T[]`, `Array`, `Set` are list; `Record`, `Map`, index\n  signatures are map; `| undefined`, `| null` are optional) and the name\n  inside. A class, interface, type alias or enum of the repository is linked\n  (`oc:typeRef`) through imports, re-exports and `export *`, and the import\n  it is written through too (`oc:typeVia`). Measured against the TypeScript\n  compiler on opentelemetry-js: 673 links, all right, and every repository\n  type it names is linked.\n- **Go package clauses and interfaces state what a reader of the API needs.**\n  A package clause keeps the comment groups above it (`oc:precededBy`), such\n  as a `+groupName=` block separated from the package doc by a blank line,\n  and states where its doc sits (`oc:docStartLine`, `oc:docEndLine`). A Go\n  interface states its declared type text (`code:aliasedType`).\n- **JSDoc `@typedef`s are types.** In a JavaScript file, a\n  `@typedef {Object} Name` with its `@property` lines is a type alias with\n  members: each property's type, `[optional]`, `[name=default]` (as\n  `oc:initializer`) and description. A typedef is importable, so\n  `const { Address: Addr } = require(\"./common\")` links to it.\n- **One import node per imported name.**\n  - `import Def, { A, B as C } from \"m\"` is three imports: `default`, `A`,\n    and `B` aliased `C`. `const { A, B: C } = require(\"m\")` is two.\n  - Each import states the name it takes from its module (`oc:importedName`);\n    Python's and Rust's imports state it too.\n  - TypeScript and JavaScript import IRIs change accordingly.\n- **Rust fields state what their type names.**\n  - Each field gets its wrappers outer to inner (`Option` is optional;\n    `Vec`, the sets, arrays and slices are list; `HashMap` and `BTreeMap`\n    are map; `&`, `Box`, `Rc` and `Arc` are pointer) and the path inside\n    them.\n  - A struct, enum, trait or type alias of the repository is linked by the\n    call resolver's own `use` and module resolution, read in the module the\n    struct is declared in (inline `mod`s included). The `use` the path is\n    written through is linked too.\n  - A `cfg` choice links to neither alternative: two declarations of one\n    name, or a repository type against an outside one.\n  - Type aliases of one name in one file (`cfg` alternatives) are now two\n    nodes, not one with merged facts.\n  - Measured against rust-analyzer on fd, ripgrep, bat and tokio: 907 links,\n    none wrong."
+  },
+  {
+   "version": "0.11",
+   "title": "record types read whole, identities that survive edits",
+   "date": "2026-11-29T17:26:41Z",
+   "body": "- **Every named type keeps its doc comment as written**, marker lines\n  included. Type aliases had lost theirs in every language: a Go\n  `type Mode string` above `+kubebuilder:validation:Enum=a;b` had no\n  documentation.\n- **Members carry their place** (`code:filePath`, `code:startLine`,\n  `code:endLine`), and **values keep their initializer as written**\n  (`oc:initializer`, up to 4096 bytes, `oc:initializerTruncated` beyond).\n  The Python, TypeScript and Rust parsers no longer clip or flatten values.\n  `diff` now sees a changed value: requests 2.33.1's header-validation fix\n  (`$` → `\\Z`) shows as four changed constants.\n- **Go fields state what their type names.**\n  - Each field gets the wrappers its declared type carries, outer to inner\n    (`oc:typeShape`: pointer, list, map), and the name inside (`oc:baseType`).\n  - When the scanned tree declares that name, the field links to the\n    declaration (`oc:typeRef`), and to the import it is written through\n    (`oc:typeVia`).\n  - Names resolve by Go's rules: the field's package, its imports, dot\n    imports, and the `go.mod` owning an import path, nested modules included.\n    A struct's type parameter is never a package type.\n  - Every Go file links to its `go.mod` (`oc:inModule`, `oc:modulePath`).\n  - Measured against `go/types` on six repositories: of 5,420 fields naming a\n    type the repository declares, every one links to that declaration and none\n    is missed. The shapes of 14,530 fields agree.\n- **Go declarations keep what controller-gen reads.**\n  - Each declaration keeps the comment groups above its doc (`oc:precededBy`\n    → `oc:Comment`, with their lines), such as the `+genclient` and\n    `+kubebuilder:resource` block above a CRD type.\n  - Each declaration states where its doc sits (`oc:docStartLine`,\n    `oc:docEndLine`).\n  - A spec in a `type ( … )` or `const ( … )` group without its own doc takes\n    the group's.\n  - A dot import keeps its alias `.`.\n  - Files say whether they are tests (`oc:isTest`) or generated\n    (`oc:isGenerated`).\n- **One import node per import.** A path imported twice in one file (two\n  aliases, two `cfg` branches, two TypeScript statements) was one node with\n  merged facts. It is now one node per import.\n- **No line in any identity.** Two definitions of one name in one file were\n  told apart by their start line (`send~L634`), so any edit above them changed\n  their IRI, their parameters' IRIs and the IRIs of the outside symbols that\n  listed them, and `diff` and `impact` reported them as removed and added.\n  Every language but C was affected; Python most (methods of one name in\n  several classes, functions nested in tests). Now:\n  - a name used once in its file keeps its plain IRI;\n  - when several definitions share a name, each is named by what holds it\n    (`send~HTTPAdapter`, `cli~test_basic`, `new~inherent-for-Point`);\n  - a name still shared after that gets an ordinal in order of appearance\n    (`x~C~2`).\n\n  On 14 repositories in five languages, the new graph is the old one with\n  only those IRIs renamed: the same triples and the same call edges. Go and C\n  graphs without such names are byte-identical.\n- **`diff` compares a call to an outside symbol by the name it calls.** A\n  symbol's IRI also says which functions it may be, so a new method of that\n  name anywhere re-keyed it, and every caller showed as changed. Those callers\n  are no longer listed; the new method is, and `impact` lists them as its\n  possible callers.\n\n  Together, the two changes shrink the diffs of consecutive releases. Each\n  line shows the entities reported before → after; the rest is real change:\n\n  - requests 2.33.0→2.33.1: 130 → 5\n  - flask 3.1.2→3.1.3: 501 → 52\n  - click 8.5.0→8.5.1: 3,006 → 489\n  - fd 10.5.1→10.5.2: 26 → 13\n- **Explorer: what the panel's *draw* button puts on the canvas keeps its\n  change.** In a comparison (`serve --compare`), entities drawn from a panel\n  group were coloured unchanged until selected; now they are ringed as\n  changed, added or removed from the start. An end-to-end test covers it.\n- **Documentation**: a short README for newcomers, and `docs/` with\n  install, usage (every command run on a real project, with its output and\n  screenshots of the explorer), output (what the graph holds, and how accurate\n  it is), reference (the former README's detail) and development. The\n  Ontology Mappings and Namespace Prefixes sections now match the graphs\n  ontosys writes.\n- **`serve --port` has no short form.** `-p` was both `--port` and the global\n  `--path`: a debug build panicked on `ontosys serve`, and in a release build\n  `serve -p` meant the port. `-p` is now `--path` in every command. A test\n  checks the whole command-line definition.\n- `build --help` lists every language (`c`, `go` were missing)."
+  },
+  {
+   "version": "0.10",
+   "title": "every language read with tree-sitter, and its calls",
+   "date": "2026-11-29T14:58:21Z",
+   "body": "- **Go** (`.go`) is read with tree-sitter: package clause, imports, functions,\n  methods (grouped per file and receiver type), structs with fields, embedded\n  fields and tags, interfaces and embedded interfaces, defined types and\n  aliases, constants and variables, generics — each with its real span. New\n  predicate `code:isEmbedded` (on a `Field`); struct tags are `code:hasAttribute`\n  on the field. The Go commit changed no other language's graph; the changes to\n  Rust, Python, TypeScript and JavaScript are listed below.\n- **Go complexity**: a Go profile for the engine (cyclomatic, cognitive,\n  loops with their header parts, calls, exits, closures), loop bounds for\n  `for` and `range` forms, fan-in, fan-out and call cycles. A method recurses\n  through its receiver, not by bare name.\n- **Go call edges** (`code:calls`, new in graph.nt): a call the source settles\n  (a function of the same package, a function of an imported package that lives\n  in the repository, a method on the method's own receiver) is an edge to that\n  function; a call it does not settle points at a `code:ExternalSymbol`, which\n  lists the repository methods it may be as `code:candidates` and links to none.\n  The source writes the type of a method's receiver as a parameter, `var`,\n  literal, `new`, assertion, struct field (embedded fields too), the declared\n  result of a function or method, or the element of what a `range` or an\n  index reads: that settles the method, a promoted one, a field that holds a\n  function, a type outside the repository, or the implementers of an\n  interface (candidates, never linked). `go.mod` files are read and are\n  inputs of the build. New terms\n  `code:calls`, `code:ExternalSymbol`, `code:candidates` in `ontology/code.ttl`.\n  Rust, JS/TS and C state no `code:calls` yet.\n- **`ontosys diff` for every language.** An entity of any class has its own\n  section (functions, structs and classes, enums, traits and interfaces, type\n  aliases, constants, variables, imports, fields, parameters, modules, files)\n  instead of \"other (count only)\"; the line and column facts of the non-C\n  graph are ignored, so a comment added above a function no longer changes it;\n  a function that changed file with the same name and `oc:definitionSha256` is\n  a move; `--json` gains `file`, `parent` and a `moves` list. The terms\n  ontosys owns print with prefixes (`co:`, `code:`, `oc:`): a C report shows\n  `code changed` for `oc:definitionSha256` and `oc:statementCount` for the\n  full IRI it used to print. Nothing else in a C report moves.\n- **Python is read with tree-sitter** (it was line-based). Classes, functions\n  and methods now have real end lines (to the last statement, as `ast` says)\n  and the docstring they contain (the line reader gave a docstring to the\n  *next* definition); parameters, return types and multi-line decorators are\n  whole; every name an import binds is its own import (`import a, b`,\n  `from m import (p, q)`, `from __future__ import …`); a keyword argument of a\n  class (`metaclass=M`) is no longer a base. Names, kinds and IRIs of\n  definitions and module-level bindings are unchanged: on four repositories\n  (21,000 functions in one) no function, class, constant or variable is lost,\n  and the entities lost are imports and parameters the line reader got\n  wrong (`import x  # comment`, `t.Any]`, `*`). Measured against Python's own\n  `ast`: every definition, span, import and binding matches on three\n  repositories.\n- **TypeScript and JavaScript are read with tree-sitter** (they were line-based,\n  and never saw a class method). Methods, accessors, constructors and the functions\n  that variables, object properties and class fields hold are declared, with real\n  end lines and JSDoc; every import form is an import (a multi-line\n  `import {\\n  a,\\n} from 'x'` was one named `{`), and `export … from` and\n  `require` are too; a function-local `const` is no longer a module constant,\n  `export type { … }` is no longer a type alias named `{`. Names, kinds and IRIs of\n  classes, interfaces, type aliases, enums, functions and module constants are\n  unchanged: nothing of those is lost; what is lost is the line reader's mistakes\n  (7,939 function-local constants on opentelemetry-js, 229 non-functions read as\n  functions). Measured against TypeScript's own parser: every declaration, span,\n  import and binding matches on four repositories, and the complexity scan's\n  functions that found no declaration (60% of TypeScript functions on\n  opentelemetry-js, 17% on a mixed repository) now all have one.\n- **Rust is read with tree-sitter** (it was line-based, and never saw a field, a\n  variant, a `static`, a type alias, a macro, or where anything ends). Structs with\n  their fields (a tuple's by position), enums with their variants, traits (their\n  associated types), impl blocks, functions and methods with real spans, generics,\n  parameters, return type and modifiers, every `use` as one statement (a multi-line\n  `use a::{\\n    b,\\n}` was one named `a::{`), `mod`, `const`, `static`, type aliases,\n  `macro_rules!` (now with a location and its doc), doc comments and attributes.\n  Items a macro declares are read: `cfg_net! { pub fn f() {} }`,\n  `thread_local! { … }`, a closure given to a macro call, and what a\n  `macro_rules!` template declares without naming it by a fragment. Names, kinds and\n  IRIs of functions, structs, enums, traits, constants, modules and imports are\n  unchanged; what changes is the line reader's mistakes: an impl with generics\n  (`impl<T> Foo<T>`) was named `inherent-for-` and is `inherent-for-Foo`. Measured\n  against `syn` on five repositories: every declaration, span, field, variant and\n  macro `syn` sees agrees, and what it cannot open (a closure given to a macro call,\n  a template) is declared besides. Kept / fixed / lost on those: 79 declarations the old reader had are\n  gone: 45 are `fn $name()` of a template (no function), 28 are in a comment or a\n  string, 3 are in a DSL (`quote!`, `proptest!`), 3 are methods of a type a template\n  names by a fragment. New: fields, variants, statics, type aliases, macros,\n  associated types, and every declaration in a multi-line construct.\n- **C states `code:calls`** beside `cx:calls` (which is unchanged), so one query\n  traces calls across every language. A call links only where C's linking makes\n  the definition certain: the caller's translation unit (the file, a `.c` file it\n  includes, a header's `static inline` it includes through its headers, unless\n  under `#if` while another definition could be linked), else the one definition\n  with external linkage; two or more are candidates (`cx:calls` keeps its\n  nearest-directory guess). `impact` and `claims` read `code:calls` on a C graph\n  that states them, and so does the complexity model: fan-in, fan-out, cycles and\n  growth estimates of C now rest on `code:calls`'s answer (a call `cx:calls`\n  guesses is ambiguous; a macro is the call only where the file sees it, object-like\n  aliases included; a call in a macro body is read from the macro's file). On Lua\n  16 more functions have exact bounds; on Redis 122 more and 65 fewer, and 8 bounds\n  move from O(1) to O(n) that a macro of an unincluded header had stood for.\n  Measured against clang on Lua and Redis: of 14,206 edges within a translation\n  unit none is wrong.\n- **Rust call edges** (`code:calls`, as for Go): a call the source settles (a\n  function of the module or nested in the caller, a name `use` brings through the\n  module tree, globs, re-exports and workspace crates, `Type::f()` and `Self::f()`\n  found the way Rust finds them, and `x.m()` where the source writes the type of\n  `x`: `self`, a parameter, a `let`, a field, a return type, through `?`, `Box`,\n  `Rc`, `Arc`) is an edge; a call on a generic, `impl Trait` or `dyn Trait` lists\n  the impls as candidates and links to none. Code inside macros is read where it\n  reads as code: the complexity scan now gives facts to functions an item macro\n  declares (`cfg_rt! { pub fn spawn() }`), with the file's lines. Measured against\n  rust-analyzer on five repositories: of 19,218 judged edges none is wrong (one\n  disagreement is a file rust-analyzer reads as cfg-disabled); 73% to 96% of\n  rust-analyzer's edges are ours.\n- **Python call edges** (`code:calls`, as for Go): a call the source settles\n  (a function of the module, a nested function, an imported name, a class\n  constructor through its bases, `self.m()`, `super().m()`, `Class.m()`, and\n  `obj.m()` where the source writes the type of `obj`) is an edge; a call it\n  does not settle points at an external symbol listing the candidates. Fan-in,\n  fan-out, cycles and the growth estimates read the same answer. Measured\n  against `jedi`: of 5,731 judged edges on four repositories none is wrong.\n  A method on a value of unwritten type used to be linked when the method's\n  name was unique in the repository; it is now a candidate.\n- **JavaScript and TypeScript call edges** (`code:calls`, as for Go and Python):\n  a call the source settles (a function of the module, a nested function, an\n  imported name through `import`, `require` and any chain of re-exports, a\n  package of the repository through its `package.json`, a constructor through\n  `extends`, `this.m()`, `super.m()`, `Class.m()`, and `obj.m()` where the source\n  writes the type of `obj`) is an edge; a call it does not settle points at an\n  external symbol listing the candidates, and a call on an interface lists its\n  implementers and links to none. Measured against the TypeScript compiler on\n  three repositories: all 2,316 edges are functions the compiler names; 95.7% of\n  the compiler's edges on the largest are ours. A method on a value of unwritten\n  type used to be linked when the method's name was unique in the repository; it\n  is now a candidate.\n- **`ontosys claims`**: the claims doc comments make (complexity, recursion,\n  deprecation; for Go, `returns an error` and `panics`), each checked against\n  the graph: confirmed, contradicted (only when the facts prove the opposite),\n  or unknown with the reason. **`impact --meaning`** says which claims a change\n  breaks or fixes and which documents name each changed function (by issue\n  number, code-formatted name or path).\n- **`ontosys impact OLD NEW`**: for every function two builds differ in, the\n  functions that call it, nearest first (`--hops`, `--max`), each marked when\n  the change touched it too, and the functions that may call it through a\n  value of unwritten type. Stated for every language ontosys reads.\n  `--history` adds the commits behind each changed function's lines (git\n  blame in the old repository: date, subject, body without trailers or\n  addresses, `#123` references, line count; no author is read).\n- `diff`: a function whose IRI moved only because its line did (two of one\n  name in a file) is a shift, not a move and not a change.\n- A `vendor/` directory holding `modules.txt` is skipped.\n- tree-sitter-go 0.25 does not know Go 1.26's `new(value)`; such a file is\n  read a second time with the call renamed (see Known Limitations).\n- Loop classification and the cognitive-nesting rule take new, optional\n  per-grammar hooks; the other grammars' results are unchanged.\n- `ontosys init` lists `go` among the default languages. An existing\n  `config.json` keeps the languages it names: add `\"go\"` to read Go."
+  },
+  {
+   "version": "0.9",
+   "title": "generic, with function complexity",
+   "date": "2026-11-09T14:21:50Z",
+   "body": "- **No project-specific code.** The PostgreSQL grounding layer is removed\n  (`pg:`/`pgcat:` terms, its views in serve, diff and the explorer). The C\n  prepass derives loop and erased macros from the scanned tree's own\n  `#define`s; C call resolution uses paths only. Any repository, or a\n  carved-out part of one, builds the same way.\n- **Complexity** for C, Rust, Python, JavaScript, TypeScript and TSX:\n  structure per function in graph.nt; call graph, growth estimates (upper\n  and lower classes read from the syntax, each with the assumptions it rests\n  on and every unknown with its reason; see Known Limitations), loops,\n  blockers, findings and claims in the new `data/complexity.nt`; the\n  vocabulary and SHACL shapes in `ontology/code.ttl`; a cost catalog\n  (callbacks and growing arguments included) with a per-repository overlay\n  that may state the repository's own functions and macros; an unlock list,\n  the overlay's and claims' sha256 and per-phase timings in build-meta.\n- **`ontosys survey`**: read every `.ontosys/` on a machine into a private\n  ledger; progression report; rebuild in a temporary clone.\n- build-meta names the ontosys commit that wrote it.\n- C: `#define`s are extracted from `.c` files too; function-pointer\n  parameters keep their names."
+  },
+  {
+   "version": "0.8",
+   "title": null,
+   "date": "2026-11-09T10:35:52Z",
+   "body": "- Line-based parsers no longer claim an end line they do not know.\n- build-meta records `git_head`, `git_dirty`, `graph_sha256`,\n  `inputs_sha256` and `unparsed_by_extension`; `data/inputs.sha256` lists\n  every file the build read."
+  },
+  {
+   "version": "0.7",
+   "title": null,
+   "date": "2026-11-09T10:35:52Z",
+   "body": "- Non-C IRIs are file-scoped and percent-encoded; a build refuses to write a\n  graph a strict N-Triples loader would refuse.\n- Email addresses in literals can be redacted."
+  }
+ ],
+ "tags": [
+  {
+   "tag": "v0.1.0",
+   "date": "2026-08-17T16:12:09+01:00",
+   "commits": 3
+  },
+  {
+   "tag": "v0.2.0",
+   "date": "2026-10-02T12:37:33+01:00",
+   "commits": 9
+  },
+  {
+   "tag": "v0.3.0",
+   "date": "2026-10-02T14:42:28+01:00",
+   "commits": 11
+  },
+  {
+   "tag": "v0.4.0",
+   "date": "2026-10-02T15:05:44+01:00",
+   "commits": 12
+  },
+  {
+   "tag": "v0.5.0",
+   "date": "2026-10-05T07:17:16+01:00",
+   "commits": 13
+  },
+  {
+   "tag": "v0.6.0",
+   "date": "2026-10-05T07:52:47+01:00",
+   "commits": 15
+  },
+  {
+   "tag": "v0.7",
+   "date": "2026-11-09T10:35:52Z",
+   "commits": 17
+  },
+  {
+   "tag": "v0.8",
+   "date": "2026-11-09T10:35:52Z",
+   "commits": 18
+  },
+  {
+   "tag": "v0.9",
+   "date": "2026-11-09T14:21:50Z",
+   "commits": 38
+  },
+  {
+   "tag": "v0.10",
+   "date": "2026-11-29T14:58:21Z",
+   "commits": 54
+  },
+  {
+   "tag": "v0.11",
+   "date": "2026-11-29T17:26:41Z",
+   "commits": 65
+  },
+  {
+   "tag": "v0.12",
+   "date": "2026-11-29T20:27:08Z",
+   "commits": 74
+  },
+  {
+   "tag": "v0.13",
+   "date": "2026-11-30T21:10:33Z",
+   "commits": 77
+  },
+  {
+   "tag": "v0.14",
+   "date": "2026-12-02T00:06:13Z",
+   "commits": 80
+  },
+  {
+   "tag": "v0.15",
+   "date": "2026-12-02T01:36:50Z",
+   "commits": 87
+  },
+  {
+   "tag": "v0.17",
+   "date": "2026-12-19T04:24:37Z",
+   "commits": 89
+  },
+  {
+   "tag": "v0.18",
+   "date": "2026-12-19T10:01:20Z",
+   "commits": 92
+  },
+  {
+   "tag": "v0.19",
+   "date": "2026-12-19T12:14:15Z",
+   "commits": 106
+  },
+  {
+   "tag": "v0.19.20",
+   "date": "2026-12-19T22:32:51Z",
+   "commits": 126
+  },
+  {
+   "tag": "v0.19.21",
+   "date": "2026-12-19T23:20:06Z",
+   "commits": 127
+  },
+  {
+   "tag": "v0.19.22",
+   "date": "2026-12-20T00:04:45Z",
+   "commits": 128
+  },
+  {
+   "tag": "v0.19.23",
+   "date": "2026-12-20T09:40:05Z",
+   "commits": 129
+  },
+  {
+   "tag": "v0.19.24",
+   "date": "2026-12-20T10:25:26Z",
+   "commits": 130
+  },
+  {
+   "tag": "v0.19.25",
+   "date": "2026-12-20T10:41:18Z",
+   "commits": 131
+  },
+  {
+   "tag": "v0.19.26",
+   "date": "2026-12-20T10:48:18Z",
+   "commits": 132
+  },
+  {
+   "tag": "v0.19.27",
+   "date": "2026-12-20T11:02:14Z",
+   "commits": 133
+  },
+  {
+   "tag": "v0.19.28",
+   "date": "2026-12-20T11:28:20Z",
+   "commits": 134
+  },
+  {
+   "tag": "v0.19.29",
+   "date": "2026-12-20T11:41:21Z",
+   "commits": 135
+  },
+  {
+   "tag": "v0.19.30",
+   "date": "2026-12-20T11:57:49Z",
+   "commits": 136
+  },
+  {
+   "tag": "v0.19.31",
+   "date": "2026-12-20T12:12:38Z",
+   "commits": 137
+  },
+  {
+   "tag": "v0.19.32",
+   "date": "2026-12-20T13:24:48Z",
+   "commits": 138
+  },
+  {
+   "tag": "v0.19.33",
+   "date": "2026-12-20T13:51:58Z",
+   "commits": 139
+  },
+  {
+   "tag": "v0.20",
+   "date": "2026-12-20T18:24:46Z",
+   "commits": 140
+  },
+  {
+   "tag": "v0.20.1",
+   "date": "2026-12-20T18:45:13Z",
+   "commits": 141
+  },
+  {
+   "tag": "v0.20.2",
+   "date": "2026-12-20T19:04:13Z",
+   "commits": 142
+  },
+  {
+   "tag": "v0.20.3",
+   "date": "2026-12-20T19:59:08Z",
+   "commits": 143
+  },
+  {
+   "tag": "v0.20.5",
+   "date": "2026-12-20T20:35:08Z",
+   "commits": 145
+  },
+  {
+   "tag": "v0.20.6",
+   "date": "2026-12-20T21:01:00Z",
+   "commits": 146
+  },
+  {
+   "tag": "v0.20.7",
+   "date": "2026-12-20T21:33:54Z",
+   "commits": 147
+  },
+  {
+   "tag": "v0.20.8",
+   "date": "2026-12-20T22:11:20Z",
+   "commits": 148
+  },
+  {
+   "tag": "v0.21",
+   "date": "2026-12-20T22:53:04Z",
+   "commits": 149
+  },
+  {
+   "tag": "v0.21.1",
+   "date": "2026-12-21T00:58:42Z",
+   "commits": 150
+  },
+  {
+   "tag": "v0.21.2",
+   "date": "2026-12-21T01:49:08Z",
+   "commits": 151
+  },
+  {
+   "tag": "v0.21.3",
+   "date": "2026-12-21T02:09:25Z",
+   "commits": 152
+  },
+  {
+   "tag": "v0.21.4",
+   "date": "2026-12-21T02:50:03Z",
+   "commits": 153
+  },
+  {
+   "tag": "v0.22",
+   "date": "2026-12-21T03:40:45Z",
+   "commits": 154
+  },
+  {
+   "tag": "v0.22.1",
+   "date": "2026-12-21T04:47:35Z",
+   "commits": 155
+  },
+  {
+   "tag": "v0.22.2",
+   "date": "2026-12-21T05:36:38Z",
+   "commits": 156
+  },
+  {
+   "tag": "v0.22.3",
+   "date": "2026-12-21T06:02:28Z",
+   "commits": 157
+  }
+ ]
+}

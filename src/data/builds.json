@@ -1,0 +1,218 @@
+[
+ {
+  "id": "shop",
+  "title": "shop",
+  "about": "One Python file, three functions that call each other, a README with one section and one commit: the example from the npm package's README.",
+  "files": [
+   {
+    "name": "graph.nt",
+    "bytes": 12714,
+    "gz": 1064,
+    "sha256": "a67ec80c4b40d8bfd3c3c7a4d50f16ad559efb6b1807ac3ffe460fea90bb5e85"
+   },
+   {
+    "name": "complexity.nt",
+    "bytes": 10428,
+    "gz": 808,
+    "sha256": "b7a7505420236b0cbf64da2e2e961f366ddf87ee8ffb344ed3e3d9eb20a7ac43"
+   },
+   {
+    "name": "build.nt",
+    "bytes": 2659,
+    "gz": 569,
+    "sha256": "67573f6111e5359a0164a275d50f7b7dd9de74600d22b664731b23ca1a753a9c"
+   },
+   {
+    "name": "narratives.jsonl",
+    "bytes": 4424,
+    "gz": 1040,
+    "sha256": "235f8013e74ac9103029e4b327555215bc4d2b1c32b3847b6417297f7ce5ef6d"
+   }
+  ],
+  "triples": 268,
+  "functions": 3,
+  "sourceFiles": 1,
+  "languages": [
+   "Rust",
+   "Python",
+   "TypeScript",
+   "JavaScript",
+   "Go"
+  ],
+  "built": "2026-12-21T06:14:19.001825+00:00",
+  "graphSha256": "a67ec80c4b40d8bfd3c3c7a4d50f16ad559efb6b1807ac3ffe460fea90bb5e85",
+  "sources": [
+   {
+    "path": "orders.py",
+    "text": "def contains(items, value):\n    for item in items:\n        if item == value:\n            return True\n    return False\n\n\ndef common(a, b):\n    found = []\n    for x in a:\n        if contains(b, x):\n            found.append(x)\n    return found\n\n\ndef restock(orders, stock):\n    \"\"\"Return the ordered items that are in stock.\"\"\"\n    return common(orders, stock)\n"
+   },
+   {
+    "path": "README.md",
+    "text": "# shop\n\n## Matching orders\n\n`orders.restock` lists the ordered items that are in stock. It calls\n`orders.common`, which checks each order with `orders.contains`.\n"
+   }
+  ],
+  "source": {
+   "files": 2,
+   "bytes": 520,
+   "tar": 10240,
+   "gz": 472,
+   "project": "shop",
+   "commit": "b40c214674e9dfee5d09f4faec659d71b72cc340",
+   "dirty": false,
+   "inMemoryMs": 59
+  }
+ },
+ {
+  "id": "members",
+  "title": "five languages",
+  "about": "The record types and their members in Go, Rust, Python, TypeScript and JavaScript, as ontosys's own tests hold them (cli/tests/fixtures/members).",
+  "files": [
+   {
+    "name": "graph.nt",
+    "bytes": 122706,
+    "gz": 5827,
+    "sha256": "46c28c25596437aedfea9091d49fa17980178c259705c64dd0f5d882a34e9964"
+   },
+   {
+    "name": "complexity.nt",
+    "bytes": 1961,
+    "gz": 338,
+    "sha256": "530e4605010cdb5975a9aa354d67954cd5671c80c5326b97b3afadaf4272fead"
+   },
+   {
+    "name": "build.nt",
+    "bytes": 3937,
+    "gz": 660,
+    "sha256": "41c790cf2a6f23c027cb53e7e90bc6f829720ab01e0e586e6735de160b95b9aa"
+   }
+  ],
+  "triples": 829,
+  "functions": 1,
+  "sourceFiles": 11,
+  "languages": [
+   "Rust",
+   "Python",
+   "TypeScript",
+   "JavaScript",
+   "Go"
+  ],
+  "built": "2026-12-21T06:14:19.383747+00:00",
+  "graphSha256": "46c28c25596437aedfea9091d49fa17980178c259705c64dd0f5d882a34e9964",
+  "sources": [
+   {
+    "path": "go/go.mod",
+    "text": "module example.com/x\n\ngo 1.22\n"
+   },
+   {
+    "path": "go/v1/common.go",
+    "text": "package v1\n\n// Address is a postal address.\ntype Address struct {\n\t// The street.\n\tStreet string `json:\"street\"`\n}\n"
+   },
+   {
+    "path": "go/v1/spec.go",
+    "text": "package v1\n\nimport common \"example.com/x/common\"\n\n// Mode is a mode.\n// +kubebuilder:validation:Enum=a;b\ntype Mode string\n\n// Spec is a spec.\ntype Spec struct {\n\t// The name of the thing.\n\t// +kubebuilder:validation:MinLength=1\n\tName string `json:\"name\"`\n\t// How many replicas.\n\t// +kubebuilder:validation:Minimum=0\n\t// +optional\n\tReplicas *int32 `json:\"replicas,omitempty\"`\n\tTags []string `json:\"tags\"`\n\tMode Mode `json:\"mode\"`\n\tAddress *Address `json:\"address,omitempty\"`\n\tOther *common.Thing `json:\"other,omitempty\"`\n}\n"
+   },
+   {
+    "path": "js/common.js",
+    "text": "/** @typedef {Object} Address\n * @property {string} street - The street.\n */\nmodule.exports = {};\n"
+   },
+   {
+    "path": "js/spec.js",
+    "text": "const { Address: Addr } = require(\"./common\");\n/** A spec.\n * @typedef {Object} Spec\n * @property {string} name - The name of the thing.\n * @property {number} [replicas=1] - How many replicas.\n * @property {string[]} tags - The tags.\n * @property {Addr} [address] - Where.\n */\nclass Spec {\n  constructor(name) {\n    /** The name of the thing. @type {string} */\n    this.name = name;\n  }\n}\nmodule.exports = { Spec };\n"
+   },
+   {
+    "path": "py/common.py",
+    "text": "class Address:\n    \"\"\"A postal address.\"\"\"\n    street: str\n"
+   },
+   {
+    "path": "py/spec.py",
+    "text": "from typing import Optional, List, Literal\nfrom pydantic import BaseModel, Field\nfrom .common import Address as Addr\n\nclass Spec(BaseModel):\n    \"\"\"A spec.\"\"\"\n\n    name: str = Field(..., min_length=1, description=\"The name of the thing.\")\n    replicas: Optional[int] = Field(None, ge=0, le=10, description=\"How many replicas.\")\n    tags: List[str] = []\n    mode: Literal[\"a\", \"b\"] = \"a\"\n    address: Optional[Addr] = None\n"
+   },
+   {
+    "path": "README.md",
+    "text": "# Record-type fixtures\n\nThe same record type in five languages: `Spec`, with five members (a required\nstring, an optional number, a list of strings, a named type `Mode`, and\n`Address`), and `Address` in a second file, reached through an import alias\nwhere the language has one. Go adds a member of a type from another module\n(`*common.Thing`).\n\n`tests/members.rs` builds each directory as a repository and checks how the\ngraph presents the members, the type docs, the declared types and the links.\n"
+   },
+   {
+    "path": "rs/Cargo.toml",
+    "text": "[package]\nname = \"fixture\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+   },
+   {
+    "path": "rs/src/common.rs",
+    "text": "/// A postal address.\npub struct Address {\n    /// The street.\n    pub street: String,\n}\n"
+   },
+   {
+    "path": "rs/src/lib.rs",
+    "text": "mod common;\nmod spec;\n"
+   },
+   {
+    "path": "rs/src/spec.rs",
+    "text": "use crate::common::Address as Addr;\n/// The allowed modes.\npub enum Mode { A, B }\n/// A spec.\n#[derive(Serialize)]\npub struct Spec {\n    /// The name of the thing.\n    #[serde(rename = \"name\")]\n    pub name: String,\n    /// How many replicas.\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub replicas: Option<u32>,\n    pub tags: Vec<String>,\n    pub mode: Mode,\n    pub address: Option<Addr>,\n}\n"
+   },
+   {
+    "path": "ts/common.ts",
+    "text": "export interface Address {\n  /** The street. */\n  street: string;\n}\n"
+   },
+   {
+    "path": "ts/spec.ts",
+    "text": "import { Address as Addr } from \"./common\";\nexport type Mode = \"a\" | \"b\";\n/** A spec. */\nexport interface Spec {\n  /** The name of the thing. @minLength 1 */\n  name: string;\n  /** How many replicas. @minimum 0 @maximum 10 */\n  replicas?: number;\n  tags: string[];\n  mode: Mode;\n  address?: Addr;\n}\n"
+   }
+  ],
+  "source": {
+   "files": 14,
+   "bytes": 3107,
+   "tar": 20480,
+   "gz": 1975,
+   "project": "members",
+   "commit": "d30cd32fd553fe7566edd6eba1a4760a871d3fb6",
+   "dirty": false,
+   "inMemoryMs": 31
+  }
+ },
+ {
+  "id": "complexity",
+  "title": "the growth estimator",
+  "about": "ontosys's own complexity engine, lib/rust/src/complexity: the code that works out how a function's work grows, read by itself.",
+  "files": [
+   {
+    "name": "graph.nt",
+    "bytes": 7439909,
+    "gz": 364441,
+    "sha256": "4ea914b739b6d584dc1a2f06c615693e66a55f53f28db84e3cafdd9002ae03a6"
+   },
+   {
+    "name": "complexity.nt",
+    "bytes": 7226425,
+    "gz": 273274,
+    "sha256": "0d2204dad983e3dae9a3a85583a324e8c6fac2b135b68d4ccbd9ce4852605ddd"
+   },
+   {
+    "name": "build.nt",
+    "bytes": 2787,
+    "gz": 568,
+    "sha256": "2c0aeb92d9c95fcb160b264d8500ed6b4e77f1eec87666ad084b8bc764fc1722"
+   }
+  ],
+  "triples": 83056,
+  "functions": 773,
+  "sourceFiles": 27,
+  "languages": [
+   "Rust",
+   "Python",
+   "TypeScript",
+   "JavaScript",
+   "Go"
+  ],
+  "built": "2026-12-21T06:14:20.99973+00:00",
+  "graphSha256": "4ea914b739b6d584dc1a2f06c615693e66a55f53f28db84e3cafdd9002ae03a6",
+  "sources": null,
+  "source": {
+   "files": 27,
+   "bytes": 781411,
+   "tar": 808960,
+   "gz": 178332,
+   "project": "complexity",
+   "commit": "5e51a59eaee3a96fa4ed92a8653723bb3b38cfab",
+   "dirty": false,
+   "inMemoryMs": 1462
+  }
+ }
+]

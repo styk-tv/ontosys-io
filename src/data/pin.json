@@ -1,0 +1,45 @@
+{
+ "version": "0.22.3",
+ "tag": "v0.22.3",
+ "commit": "690b0e4cc0f44b524acebca716429a49ae789583",
+ "date": "2026-12-21T05:54:58Z",
+ "wasm": {
+  "bytes": 10152975,
+  "sha256": "0304d2135d2193600b993fba1d9e883d8c54e0fc1d613c4c758f9f6a71c06cf3"
+ },
+ "accuracy": [
+  {
+   "language": "Go",
+   "against": "go/types",
+   "edges": 64579,
+   "disagreements": "0"
+  },
+  {
+   "language": "Rust",
+   "against": "rust-analyzer",
+   "edges": 19218,
+   "disagreements": "1¹"
+  },
+  {
+   "language": "Python",
+   "against": "jedi",
+   "edges": 5731,
+   "disagreements": "0"
+  },
+  {
+   "language": "TypeScript, JavaScript",
+   "against": "the TypeScript compiler",
+   "edges": 2316,
+   "disagreements": "0"
+  },
+  {
+   "language": "C",
+   "against": "clang",
+   "edges": 14206,
+   "disagreements": "0"
+  }
+ ],
+ "accuracyNote": "In a file rust-analyzer treats as compiled out.",
+ "catalogVersion": "v0 2026-11-09",
+ "cliVersion": "0.22.3"
+}

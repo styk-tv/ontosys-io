@@ -1,0 +1,24 @@
+{
+  "name": "ontosys-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node tools/data.mjs",
+    "dev": "node tools/pages.mjs && vite",
+    "build": "node tools/pages.mjs && vite build",
+    "preview": "vite preview",
+    "verify": "node tools/verify.mjs",
+    "served": "node tools/served.mjs",
+    "og": "node tools/og.mjs"
+  },
+  "dependencies": {
+    "ontosys": "0.22.3"
+  },
+  "devDependencies": {
+    "marked": "18.4.2",
+    "n3": "1.26.0",
+    "playwright-core": "1.65.1",
+    "vite": "8.4.2"
+  },
+  "version": "0.1.0"
+}

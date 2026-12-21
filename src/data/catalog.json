@@ -1,0 +1,2662 @@
+{
+ "version": "v0 2026-11-09",
+ "header": "ontosys cost catalog v0: what external operations cost, worst case first.\n\nData, not vocabulary: every term is declared in code.ttl. One entry per\n(language, operation, receiver type). code:sizeOf says which size the cost\ngrows with (\"arg0\", \"arg1\", \"receiver\", or \"output\" for the output written);\ncode:iterates says the call runs a callback once per element of that size;\ncode:callbackArg names the argument holding that function (\"argN\", or a\nkeyword such as \"key\"); code:growsArg names an argument the call appends to,\nso its size grows across a loop. Several code:sizeOf values add up.\nJavaScript entries serve TypeScript and TSX. A repository may add entries and\nsize caps in its own .ontosys/cost-catalog.ttl.",
+ "entries": [
+  {
+   "language": "c",
+   "operation": "strlen",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strnlen",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strchr",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strrchr",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strdup",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strspn",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strcspn",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strpbrk",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strtok",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "atoi",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "atol",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "atoll",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "atof",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strtol",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strtoul",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strtoll",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strtoull",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strtod",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strtof",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "puts",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strcmp",
+   "worstClass": "ON",
+   "sizeOf": "arg1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strcoll",
+   "worstClass": "ON",
+   "sizeOf": "arg1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strcpy",
+   "worstClass": "ON",
+   "sizeOf": "arg1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strcat",
+   "worstClass": "ON",
+   "sizeOf": [
+    "arg0",
+    "arg1"
+   ],
+   "growsArg": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strncmp",
+   "worstClass": "ON",
+   "sizeOf": "arg2",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strncpy",
+   "worstClass": "ON",
+   "sizeOf": "arg2",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strncat",
+   "worstClass": "ON",
+   "sizeOf": [
+    "arg0",
+    "arg2"
+   ],
+   "growsArg": "arg0",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "memcpy",
+   "worstClass": "ON",
+   "sizeOf": "arg2",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "memmove",
+   "worstClass": "ON",
+   "sizeOf": "arg2",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "memset",
+   "worstClass": "ON",
+   "sizeOf": "arg2",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "memcmp",
+   "worstClass": "ON",
+   "sizeOf": "arg2",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "memchr",
+   "worstClass": "ON",
+   "sizeOf": "arg2",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strndup",
+   "worstClass": "ON",
+   "sizeOf": "arg1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "strstr",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ISO C standard library (naive search is O(n*m); two-way search is linear)"
+  },
+  {
+   "language": "c",
+   "operation": "qsort",
+   "worstClass": "ON2",
+   "averageClass": "ONLogN",
+   "sizeOf": "arg1",
+   "callbackArg": "arg3",
+   "source": "ISO C standard library (unspecified algorithm; quicksort is O(n^2) worst)"
+  },
+  {
+   "language": "c",
+   "operation": "bsearch",
+   "worstClass": "OLogN",
+   "sizeOf": "arg2",
+   "callbackArg": "arg4",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "calloc",
+   "worstClass": "ON",
+   "sizeOf": [
+    "arg0",
+    "arg1"
+   ],
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "realloc",
+   "worstClass": "ON",
+   "amortizedClass": "O1",
+   "sizeOf": "arg1",
+   "source": "ISO C standard library (may copy the block)"
+  },
+  {
+   "language": "c",
+   "operation": "malloc",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "free",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "abs",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "labs",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "llabs",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "toupper",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "tolower",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isalpha",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isdigit",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isspace",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isalnum",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isupper",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "islower",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isxdigit",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isprint",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "ispunct",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "iscntrl",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "isgraph",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "rand",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "srand",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "exit",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "abort",
+   "worstClass": "O1",
+   "source": "ISO C standard library"
+  },
+  {
+   "language": "c",
+   "operation": "printf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "c",
+   "operation": "fprintf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "c",
+   "operation": "sprintf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "c",
+   "operation": "snprintf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "c",
+   "operation": "vprintf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "c",
+   "operation": "vfprintf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "c",
+   "operation": "vsprintf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "c",
+   "operation": "vsnprintf",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ISO C standard library (linear in the output written)"
+  },
+  {
+   "language": "python",
+   "operation": "len",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "abs",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "isinstance",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "issubclass",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "id",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "hash",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "type",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "callable",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "chr",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "ord",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "bool",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "range",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "enumerate",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "zip",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "reversed",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "iter",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "next",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "map",
+   "worstClass": "O1",
+   "iterates": "arg1",
+   "callbackArg": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes (lazy; the callback runs when consumed)"
+  },
+  {
+   "language": "python",
+   "operation": "filter",
+   "worstClass": "O1",
+   "iterates": "arg1",
+   "callbackArg": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes (lazy; the callback runs when consumed)"
+  },
+  {
+   "language": "python",
+   "operation": "min",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "callbackArg": "key",
+   "iterates": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "max",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "callbackArg": "key",
+   "iterates": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "sum",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "any",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "all",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "list",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "tuple",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "set",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "frozenset",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "dict",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "str",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "repr",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "bytes",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "bytearray",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "sorted",
+   "worstClass": "ONLogN",
+   "sizeOf": "arg0",
+   "callbackArg": "key",
+   "source": "Python language reference and CPython TimeComplexity notes (Timsort)"
+  },
+  {
+   "language": "python",
+   "operation": "print",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "append",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "amortizedClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "pop",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (O(1) at the end, O(n) elsewhere)"
+  },
+  {
+   "language": "python",
+   "operation": "insert",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "remove",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "index",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "count",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "reverse",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "copy",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "clear",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "extend",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "amortizedClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "sort",
+   "receiverType": "list",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "key",
+   "source": "Python language reference and CPython TimeComplexity notes (Timsort)"
+  },
+  {
+   "language": "python",
+   "operation": "__contains__",
+   "receiverType": "list",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "__contains__",
+   "receiverType": "dict",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "get",
+   "receiverType": "dict",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "setdefault",
+   "receiverType": "dict",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "pop",
+   "receiverType": "dict",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "keys",
+   "receiverType": "dict",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes (views)"
+  },
+  {
+   "language": "python",
+   "operation": "values",
+   "receiverType": "dict",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes (views)"
+  },
+  {
+   "language": "python",
+   "operation": "items",
+   "receiverType": "dict",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes (views)"
+  },
+  {
+   "language": "python",
+   "operation": "update",
+   "receiverType": "dict",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "__contains__",
+   "receiverType": "set",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "add",
+   "receiverType": "set",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "discard",
+   "receiverType": "set",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "remove",
+   "receiverType": "set",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes (hash table: O(1) average)"
+  },
+  {
+   "language": "python",
+   "operation": "union",
+   "receiverType": "set",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "intersection",
+   "receiverType": "set",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "difference",
+   "receiverType": "set",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "__contains__",
+   "receiverType": "str",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "find",
+   "receiverType": "str",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "index",
+   "receiverType": "str",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "count",
+   "receiverType": "str",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "replace",
+   "receiverType": "str",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "split",
+   "receiverType": "str",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "strip",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "lower",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "upper",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "startswith",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "endswith",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "encode",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "join",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "rust",
+   "operation": "len",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "is_empty",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "iter",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "iter_mut",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "into_iter",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "first",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "last",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "get",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "swap",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "capacity",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "push",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "amortizedClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (amortized O(1))"
+  },
+  {
+   "language": "rust",
+   "operation": "pop",
+   "receiverType": "Vec",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "insert",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "remove",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "contains",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "dedup",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "retain",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "clear",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "truncate",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "reverse",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "clone",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "to_vec",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "join",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "concat",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "extend",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "amortizedClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "extend_from_slice",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "amortizedClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "append",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "amortizedClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "sort",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "sort_by",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "sort_by_key",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "sort_unstable",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "sort_unstable_by",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "sort_unstable_by_key",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "binary_search",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "binary_search_by",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "binary_search_by_key",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "contains_key",
+   "receiverType": "HashMap",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (hash map: O(1) average)"
+  },
+  {
+   "language": "rust",
+   "operation": "entry",
+   "receiverType": "HashMap",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (hash map: O(1) average)"
+  },
+  {
+   "language": "rust",
+   "operation": "range",
+   "receiverType": "BTreeMap",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "push_str",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "amortizedClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "to_string",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "to_owned",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "to_lowercase",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "to_uppercase",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "trim",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "split",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "chars",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "bytes",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "lines",
+   "receiverType": "str",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "map",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "filter",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "filter_map",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "flat_map",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "take_while",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "skip_while",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "inspect",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "for_each",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "fold",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg1",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "any",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "all",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "find",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "position",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "find_map",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "map_while",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "scan",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library documentation (the callback runs per element)"
+  },
+  {
+   "language": "rust",
+   "operation": "collect",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "sum",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "product",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "count",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "max",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "min",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "last",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "nth",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (consumes the iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "format",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "javascript",
+   "operation": "pop",
+   "receiverType": "Array",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "at",
+   "receiverType": "Array",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "length",
+   "receiverType": "Array",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "push",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "amortizedClass": "O1",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes (amortized O(1))"
+  },
+  {
+   "language": "javascript",
+   "operation": "shift",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "unshift",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "includes",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "indexOf",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "lastIndexOf",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "slice",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "splice",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "concat",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "join",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "reverse",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "fill",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "copyWithin",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "flat",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "keys",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "values",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "entries",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "forEach",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "map",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "filter",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "reduce",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "reduceRight",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "some",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "every",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "find",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "findIndex",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "findLast",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "findLastIndex",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "flatMap",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (the callback runs per element)"
+  },
+  {
+   "language": "javascript",
+   "operation": "sort",
+   "receiverType": "Array",
+   "worstClass": "ONLogN",
+   "sizeOf": "receiver",
+   "callbackArg": "arg0",
+   "source": "ECMAScript specification and V8 notes (TimSort in V8)"
+  },
+  {
+   "language": "javascript",
+   "operation": "get",
+   "receiverType": "Map",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes (hash table: O(1) average)"
+  },
+  {
+   "language": "javascript",
+   "operation": "set",
+   "receiverType": "Map",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes (hash table: O(1) average)"
+  },
+  {
+   "language": "javascript",
+   "operation": "has",
+   "receiverType": "Map",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes (hash table: O(1) average)"
+  },
+  {
+   "language": "javascript",
+   "operation": "delete",
+   "receiverType": "Map",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes (hash table: O(1) average)"
+  },
+  {
+   "language": "javascript",
+   "operation": "add",
+   "receiverType": "Map",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes (hash table: O(1) average)"
+  },
+  {
+   "language": "javascript",
+   "operation": "includes",
+   "receiverType": "String",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "indexOf",
+   "receiverType": "String",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "split",
+   "receiverType": "String",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "replace",
+   "receiverType": "String",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "replaceAll",
+   "receiverType": "String",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "toLowerCase",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "toUpperCase",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "trim",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "startsWith",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "endsWith",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "padStart",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "padEnd",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "repeat",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "parse",
+   "receiverType": "JSON",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "stringify",
+   "receiverType": "JSON",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "keys",
+   "receiverType": "Object",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "values",
+   "receiverType": "Object",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "entries",
+   "receiverType": "Object",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "assign",
+   "receiverType": "Object",
+   "worstClass": "ON",
+   "sizeOf": "arg1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "log",
+   "receiverType": "console",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "error",
+   "receiverType": "console",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "warn",
+   "receiverType": "console",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "info",
+   "receiverType": "console",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "isArray",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "isInteger",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "isNaN",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "parseInt",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "parseFloat",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "floor",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "ceil",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "round",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "abs",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "sqrt",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "random",
+   "worstClass": "O1",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "rust",
+   "operation": "get",
+   "receiverType": "HashMap",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (hash map: O(1) average)"
+  },
+  {
+   "language": "rust",
+   "operation": "get",
+   "receiverType": "BTreeMap",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "get_mut",
+   "receiverType": "HashMap",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (hash map: O(1) average)"
+  },
+  {
+   "language": "rust",
+   "operation": "get_mut",
+   "receiverType": "BTreeMap",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "insert",
+   "receiverType": "HashMap",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (hash map: O(1) average)"
+  },
+  {
+   "language": "rust",
+   "operation": "insert",
+   "receiverType": "BTreeMap",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "remove",
+   "receiverType": "HashMap",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation (hash map: O(1) average)"
+  },
+  {
+   "language": "rust",
+   "operation": "remove",
+   "receiverType": "BTreeMap",
+   "worstClass": "OLogN",
+   "sizeOf": "receiver",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "assert!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "debug_assert!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "unreachable!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "todo!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "unimplemented!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "matches!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "cfg!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "concat!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "stringify!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "include_str!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "include_bytes!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "env!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "line!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "file!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "column!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "module_path!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "dbg!",
+   "worstClass": "O1",
+   "source": "Rust standard library documentation"
+  },
+  {
+   "language": "rust",
+   "operation": "vec!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "format!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "println!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "print!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "eprintln!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "eprint!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "write!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "writeln!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "panic!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "assert_eq!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "assert_ne!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "debug_assert_eq!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "rust",
+   "operation": "debug_assert_ne!",
+   "worstClass": "ON",
+   "sizeOf": "output",
+   "source": "Rust standard library documentation (linear in what it builds, prints or compares)"
+  },
+  {
+   "language": "python",
+   "operation": "int",
+   "worstClass": "ON2",
+   "averageClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "float",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "round",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "divmod",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "callable",
+   "worstClass": "O1",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "getattr",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "setattr",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "hasattr",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "python",
+   "operation": "delattr",
+   "worstClass": "ON",
+   "averageClass": "O1",
+   "sizeOf": "receiver",
+   "source": "Python language reference and CPython TimeComplexity notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "Number",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "String",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "Boolean",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "javascript",
+   "operation": "from",
+   "receiverType": "Array",
+   "worstClass": "ON",
+   "sizeOf": "arg0",
+   "source": "ECMAScript specification and V8 notes"
+  },
+  {
+   "language": "rust",
+   "operation": "max_by_key",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library (Iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "min_by_key",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library (Iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "max_by",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library (Iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "min_by",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library (Iterator)"
+  },
+  {
+   "language": "rust",
+   "operation": "dedup_by",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library (Vec)"
+  },
+  {
+   "language": "rust",
+   "operation": "dedup_by_key",
+   "receiverType": "Vec",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "iterates": "receiver",
+   "callbackArg": "arg0",
+   "source": "Rust standard library (Vec)"
+  },
+  {
+   "language": "rust",
+   "operation": "cmp",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library (Ord; strings and slices compare element by element)"
+  },
+  {
+   "language": "rust",
+   "operation": "partial_cmp",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "Rust standard library (PartialOrd; strings and slices compare element by element)"
+  },
+  {
+   "language": "rust",
+   "operation": "rev",
+   "worstClass": "O1",
+   "source": "Rust standard library (Iterator adapter; lazy)"
+  },
+  {
+   "language": "javascript",
+   "operation": "localeCompare",
+   "receiverType": "String",
+   "worstClass": "ON",
+   "sizeOf": "receiver",
+   "source": "ECMAScript (String.prototype.localeCompare)"
+  }
+ ]
+}

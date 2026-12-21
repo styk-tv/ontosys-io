@@ -1,0 +1,29 @@
+.live-stage.planned rect { opacity: .45; stroke-dasharray: 5 4; }
+.live-stage.planned .t.b { opacity: .6; }
+.live-stage rect { transition: stroke .2s, stroke-width .2s; }
+.live-stage.on rect { stroke: var(--accent); stroke-width: 3; }
+.live-stage.ok rect { stroke: var(--accent); }
+.live-stage.bad rect { stroke: var(--hot); }
+.live-num { fill: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.live-stage.bad .live-num { fill: var(--hot); }
+.live-wire { stroke-width: 3; opacity: .35; }
+.live-chunk { fill: var(--accent); }
+.live-chunk.idle { opacity: .55; }
+.live-cap { margin: .2rem 0 0; padding: 0 1.2rem 1rem; color: var(--ink2); min-height: 1.6em; }
+.live-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.live-pick .chip[disabled], .live-tools .btn[disabled] { opacity: .55; cursor: progress; }
+.live-run { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+@media (max-width: 960px) { .live-run { grid-template-columns: 1fr; } }
+.live-same code { font-size: .8rem; }
+.live-same td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.live-ok { color: var(--accent-ink); font-weight: 600; }
+.live-no { color: var(--hot); font-weight: 600; }
+.live-facts th { width: 11rem; text-transform: none; letter-spacing: 0; font-size: .85rem; position: static; }
+.live-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; margin-top: 1rem; }
+@media (max-width: 960px) { .live-edit { grid-template-columns: 1fr; } }
+.live-label { display: block; font-size: .85rem; color: var(--muted); margin: 0 0 .4rem; }
+.live-code textarea { width: 100%; box-sizing: border-box; font: .88rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; resize: vertical; tab-size: 4; }
+.live-code textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.live-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.live-diff { margin-top: .8rem; color: var(--ink2); }
+.live-note { margin-top: 1.2rem; max-width: 52rem; color: var(--ink2); font-size: .95rem; }

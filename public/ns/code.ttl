@@ -1,0 +1,478 @@
+# ontosys code vocabulary: language-neutral terms for code structure and complexity.
+#
+# Declares terms of https://ontosys.io/ns/code# only. Properties carry no
+# rdfs:domain, so using one never types its subject as anything.
+
+@prefix code: <https://ontosys.io/ns/code#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ontosys.io/ns/code> a owl:Ontology ;
+    rdfs:label "ontosys code vocabulary" ;
+    owl:versionInfo "0.9.0" .
+
+# ---- Tier A: structure of one function's own text (facts) ------------------
+
+code:statementCount a owl:DatatypeProperty ;
+    rdfs:label "statement count" ;
+    rdfs:comment "Statements in the function body." ;
+    rdfs:range xsd:integer .
+
+code:cyclomatic a owl:DatatypeProperty ;
+    rdfs:label "cyclomatic complexity" ;
+    rdfs:comment "1 + decision points (McCabe). The decision points per language are fixed by ontosys." ;
+    rdfs:range xsd:integer .
+
+code:cognitive a owl:DatatypeProperty ;
+    rdfs:label "cognitive complexity" ;
+    rdfs:comment "Cognitive complexity: +1 per break in linear flow, plus the nesting level for nested structures, +1 per sequence of like boolean operators, +1 for recursion." ;
+    rdfs:range xsd:integer .
+
+code:maxNesting a owl:DatatypeProperty ;
+    rdfs:label "maximum nesting" ;
+    rdfs:comment "Deepest nesting of control structures (anonymous functions not counted)." ;
+    rdfs:range xsd:integer .
+
+code:loopCount a owl:DatatypeProperty ;
+    rdfs:label "loop count" ;
+    rdfs:comment "Loops in the body, of any bound." ;
+    rdfs:range xsd:integer .
+
+code:maxLoopNesting a owl:DatatypeProperty ;
+    rdfs:label "maximum loop nesting" ;
+    rdfs:comment "Deepest nesting of loops inside loops." ;
+    rdfs:range xsd:integer .
+
+code:selfCalls a owl:DatatypeProperty ;
+    rdfs:label "self calls" ;
+    rdfs:comment "Calls the body makes to the function itself (direct recursion)." ;
+    rdfs:range xsd:integer .
+
+code:definitionSha256 a owl:DatatypeProperty ;
+    rdfs:label "definition sha256" ;
+    rdfs:comment "sha256 (lowercase hex) of the definition's bytes exactly as in the file: from its first attached decorator or attribute (else its first byte) to its last byte; leading doc comments excluded; no normalisation. Absent when the file is not valid UTF-8." ;
+    rdfs:range xsd:string .
+
+# ---- Values and members (graph.nt) ------------------------------------------------
+
+code:initializer a owl:DatatypeProperty ;
+    rdfs:label "initializer" ;
+    rdfs:comment "The text a constant, variable or member is initialized with, exactly as written after its `=` (line breaks kept), up to 4096 bytes." ;
+    rdfs:range xsd:string .
+
+code:initializerTruncated a owl:DatatypeProperty ;
+    rdfs:label "initializer truncated" ;
+    rdfs:comment "True when the initializer was longer than 4096 bytes and only its first 4096 bytes (to a character boundary) are kept." ;
+    rdfs:range xsd:boolean .
+
+code:Comment a owl:Class ;
+    rdfs:label "Comment" ;
+    rdfs:comment "A group of comment lines with no blank line between them, above a declaration's doc comment (above the declaration when it has none), back to the code before it. Its startLine and endLine say how far it sits from the declaration; controller-gen reads markers from the group just above the doc." .
+
+code:precededBy a owl:ObjectProperty ;
+    rdfs:label "preceded by" ;
+    rdfs:comment "A comment group above the declaration's doc comment; numbered nearest first." ;
+    rdfs:range code:Comment .
+
+code:docStartLine a owl:DatatypeProperty ;
+    rdfs:label "doc start line" ;
+    rdfs:comment "The first line of the declaration's doc comment (of its group's, when it inherits that). With a comment group's endLine it says whether the group ends one blank line above the doc, as controller-gen requires of a marker block." ;
+    rdfs:range xsd:integer .
+
+code:docEndLine a owl:DatatypeProperty ;
+    rdfs:label "doc end line" ;
+    rdfs:comment "The last line of the declaration's doc comment (of its group's, when it inherits that)." ;
+    rdfs:range xsd:integer .
+
+code:text a owl:DatatypeProperty ;
+    rdfs:label "text" ;
+    rdfs:comment "A comment group's lines without their comment markers, as doc comments are kept." ;
+    rdfs:range xsd:string .
+
+code:isTest a owl:DatatypeProperty ;
+    rdfs:label "is test" ;
+    rdfs:comment "The file is a test by its language's naming (Go: _test.go)." ;
+    rdfs:range xsd:boolean .
+
+code:typeShape a owl:DatatypeProperty ;
+    rdfs:label "type shape" ;
+    rdfs:comment """The wrappers a member's declared type carries, outer to inner, space-separated. A closed list of four words:
+optional — Python Optional[X], X | None, Union[X, None]; TypeScript X | undefined, X | null; JSDoc ?X, X=; Rust Option<X>.
+pointer — Go *X; Rust &X, &mut X, *const X, *mut X, Box<X>, Rc<X>, Arc<X>, Weak<X>.
+list — Go []X, [N]X; Python List[X], list[X], Sequence[X], Set[X], set[X], FrozenSet[X], Iterable[X], tuple[X, ...]; TypeScript X[], Array<X>, ReadonlyArray<X>, Set<X>, Iterable<X>; JSDoc Array.<X>; Rust Vec<X>, VecDeque<X>, the sets, [X; N], [X].
+map (the base is the value) — Go map[K]X; Python Dict[K, X], dict[K, X], Mapping[K, X]; TypeScript Record<K, X>, Map<K, X>, { [k: K]: X }; JSDoc Object.<K, X>; Rust HashMap<K, X>, BTreeMap<K, X>, IndexMap<K, X>.
+So TypeScript Array<X> is list, Record<string, X> is map, X | undefined is optional, and Python Dict[str, X] is map; Optional[List[X]] is "optional list". Annotated, ClassVar, Final, Required, Readonly and readonly wrap nothing and add no word. Absent when there are no wrappers, or when the type is not a name inside them (a union of two types, a Literal, a function or tuple type): then only the raw typeAnnotation is stated.""" ;
+    rdfs:range xsd:string .
+
+code:baseType a owl:DatatypeProperty ;
+    rdfs:label "base type" ;
+    rdfs:comment "The type name inside a member's wrappers, as written, without type arguments: Address, common.Thing, int32." ;
+    rdfs:range xsd:string .
+
+code:typeRef a owl:ObjectProperty ;
+    rdfs:label "type ref" ;
+    rdfs:comment "The declaration in the scanned tree the member's base type names, when exactly one answers to it (none when the source does not settle it: two declarations under build constraints, a type parameter)." .
+
+code:typeVia a owl:ObjectProperty ;
+    rdfs:label "type via" ;
+    rdfs:comment "The import the member's base type is written through: the import its qualifier names, or the dot import that brings the name into scope." ;
+    rdfs:range code:Import .
+
+code:isOptional a owl:DatatypeProperty ;
+    rdfs:label "is optional" ;
+    rdfs:comment "The member's syntax marks it optional, beside its type: TypeScript `name?:`, JSDoc `[name]` and `[name=default]`. Optionality written in the type is in typeShape." ;
+    rdfs:range xsd:boolean .
+
+code:importedName a owl:DatatypeProperty ;
+    rdfs:label "imported name" ;
+    rdfs:comment "The name an import takes from its module: Address in `import { Address as Addr }`, `const { Address: Addr } = require()`, `from m import Address as Addr`, `use m::Address as Addr`; default for a default import. One import node per imported name." ;
+    rdfs:range xsd:string .
+
+code:GoModule a owl:Class ;
+    rdfs:label "Go module" ;
+    rdfs:comment "A go.mod file: the module path it declares for its directory and those below, nested modules apart." .
+
+code:modulePath a owl:DatatypeProperty ;
+    rdfs:label "module path" ;
+    rdfs:comment "The path a go.mod's module statement declares." ;
+    rdfs:range xsd:string .
+
+code:inModule a owl:ObjectProperty ;
+    rdfs:label "in module" ;
+    rdfs:comment "The go.mod that governs a Go file: the nearest one at or above its directory." ;
+    rdfs:range code:GoModule .
+
+code:inFile a owl:ObjectProperty ;
+    rdfs:label "in file" ;
+    rdfs:comment "The file a declaration sits in, for every declaration of every language (its members, comments and C's fields too), whatever else holds it. The node is the one the project's hasFile names." .
+
+code:hasAssociatedType a owl:ObjectProperty ;
+    rdfs:label "has associated type" ;
+    rdfs:comment "From a Rust trait or impl block to one of its associated types." .
+
+code:hasDeclaration a owl:ObjectProperty ;
+    rdfs:label "has declaration" ;
+    owl:inverseOf code:inFile ;
+    rdfs:comment "From a file to a declaration in it: the inverse of code:inFile, declared for queries (^code:inFile walks it), never stated in a graph." .
+
+code:isGenerated a owl:DatatypeProperty ;
+    rdfs:label "is generated" ;
+    rdfs:comment "The file's header says it is generated: a line `// Code generated … DO NOT EDIT.` before its first non-comment text (https://go.dev/s/generatedcode)." ;
+    rdfs:range xsd:boolean .
+
+# ---- The build (build.nt) --------------------------------------------------------
+
+code:Build a owl:Class ;
+    rdfs:label "build" ;
+    rdfs:comment "One build of a repository: what it read and skipped, from which commit, by which ontosys. Its IRI is the project's and the first 16 hex digits of inputsSha256, so two builds of the same inputs are one node. Only what the inputs decide is stated; times and memory stay in build-meta.json." .
+code:build a owl:ObjectProperty ; rdfs:label "build" ; rdfs:comment "From the project to the build that wrote the graph." ; rdfs:range code:Build .
+code:commit a owl:DatatypeProperty ; rdfs:label "commit" ; rdfs:comment "HEAD's commit when the build started; absent outside a repository or before its first commit." ; rdfs:range xsd:string .
+code:workingTreeDirty a owl:DatatypeProperty ; rdfs:label "working tree dirty" ; rdfs:comment "Whether the working tree differed from HEAD (.ontosys/ excluded)." ; rdfs:range xsd:boolean .
+code:ontosysVersion a owl:DatatypeProperty ; rdfs:label "ontosys version" ; rdfs:range xsd:string .
+code:ontosysCommit a owl:DatatypeProperty ; rdfs:label "ontosys commit" ; rdfs:comment "The ontosys commit the binary was built from (unknown outside git)." ; rdfs:range xsd:string .
+code:ontosysDirty a owl:DatatypeProperty ; rdfs:label "ontosys dirty" ; rdfs:comment "Whether that ontosys tree had uncommitted changes when the binary was built." ; rdfs:range xsd:boolean .
+code:readsLanguage a owl:DatatypeProperty ; rdfs:label "reads language" ; rdfs:comment "A language the build read, by name; one per language." ; rdfs:range xsd:string .
+code:filesRead a owl:DatatypeProperty ; rdfs:label "files read" ; rdfs:comment "Every file the build read: the lines of inputs.sha256." ; rdfs:range xsd:integer .
+code:filesParsed a owl:DatatypeProperty ; rdfs:label "files parsed" ; rdfs:comment "Source files parsed, of every language." ; rdfs:range xsd:integer .
+code:filesFailed a owl:DatatypeProperty ; rdfs:label "files failed" ; rdfs:comment "Source files that did not parse at all." ; rdfs:range xsd:integer .
+code:cParseErrorNodes a owl:DatatypeProperty ; rdfs:label "C parse error nodes" ; rdfs:comment "tree-sitter ERROR/MISSING nodes across the C files; stated when there is C." ; rdfs:range xsd:integer .
+code:notRead a owl:ObjectProperty ; rdfs:label "not read" ; rdfs:comment "From a build to an extension of files inside the repository it did not read." ; rdfs:range code:UnreadExtension .
+code:UnreadExtension a owl:Class ; rdfs:label "unread extension" ; rdfs:comment "The files of one extension a build did not read, and how many." .
+code:extension a owl:DatatypeProperty ; rdfs:label "extension" ; rdfs:range xsd:string .
+code:fileCount a owl:DatatypeProperty ; rdfs:label "file count" ; rdfs:range xsd:integer .
+code:inputsSha256 a owl:DatatypeProperty ; rdfs:label "inputs sha256" ; rdfs:comment "sha256 of inputs.sha256's bytes: every file the build read." ; rdfs:range xsd:string .
+code:graphSha256 a owl:DatatypeProperty ; rdfs:label "graph sha256" ; rdfs:comment "sha256 of graph.nt's bytes." ; rdfs:range xsd:string .
+code:complexitySha256 a owl:DatatypeProperty ; rdfs:label "complexity sha256" ; rdfs:comment "sha256 of complexity.nt's bytes." ; rdfs:range xsd:string .
+code:redactEmails a owl:DatatypeProperty ; rdfs:label "redact emails" ; rdfs:comment "Whether e-mail addresses were redacted from the graph." ; rdfs:range xsd:boolean .
+
+# ---- Calls (graph.nt) -----------------------------------------------------------
+
+code:calls a owl:ObjectProperty ;
+    rdfs:label "calls" ;
+    rdfs:comment "From a function to what one of its calls names: the repository function the source settles on, or a code:ExternalSymbol. A call the source does not settle (a method on a value whose type is not written at the call) is not linked to a guess: it goes to a symbol that lists the possibilities as code:candidates. Stated for the languages with a call resolver of their own (Go); a call through a function value is not stated." .
+
+code:ExternalSymbol a owl:Class ;
+    rdfs:label "external symbol" ;
+    rdfs:comment "What a call names when it settles on no single repository function: a name nothing in the repository declares, or a name several repository functions may be (see code:candidates)." .
+
+code:candidates a owl:ObjectProperty ;
+    rdfs:label "candidates" ;
+    rdfs:comment "From an external symbol to each repository function the call may run. Possible, not asserted: nothing links a caller to a candidate." .
+
+# ---- Links (complexity.nt) ----------------------------------------------------
+
+code:resolvesTo a owl:ObjectProperty ;
+    rdfs:label "resolves to" ;
+    rdfs:comment "From a called name that resolves to no function (a cx:ExternalSymbol) to each macro definition of that name. Several definitions of one name all receive a link." .
+
+# ---- Tier B: relationships between functions (complexity.nt) ----------------
+
+code:AnalysedFunction a owl:Class ;
+    rdfs:label "analysed function" ;
+    rdfs:comment "A function complexity.nt describes. Typed in complexity.nt itself, so the file validates without graph.nt." .
+
+code:CallCycle a owl:Class ;
+    rdfs:label "call cycle" ;
+    rdfs:comment "A strongly connected component of the call graph with more than one function (indirect recursion). Its IRI is derived from its sorted member IRIs." .
+
+code:fanIn a owl:DatatypeProperty ;
+    rdfs:label "fan-in" ;
+    rdfs:comment "Distinct repository functions that call this one (itself excluded)." ;
+    rdfs:range xsd:integer .
+
+code:fanOut a owl:DatatypeProperty ;
+    rdfs:label "fan-out" ;
+    rdfs:comment "Distinct repository functions this one calls (itself excluded)." ;
+    rdfs:range xsd:integer .
+
+code:externalCallCount a owl:DatatypeProperty ;
+    rdfs:label "external call count" ;
+    rdfs:comment "Distinct callees that resolve to no single repository function: external names, macros, ambiguous names and indirect calls." ;
+    rdfs:range xsd:integer .
+
+code:transitiveLoopDepth a owl:DatatypeProperty ;
+    rdfs:label "transitive loop depth" ;
+    rdfs:comment "Loop depth through repository calls: the maximum, over the body, of the loops around a call plus the callee's own value. External and macro callees count as 0. Absent for recursion, call cycles and indirect calls." ;
+    rdfs:range xsd:integer .
+
+code:inCallCycle a owl:ObjectProperty ;
+    rdfs:label "in call cycle" ;
+    rdfs:comment "The call cycle this function belongs to." .
+
+code:memberCount a owl:DatatypeProperty ;
+    rdfs:label "member count" ;
+    rdfs:comment "Functions in a call cycle." ;
+    rdfs:range xsd:integer .
+
+code:definitionCount a owl:DatatypeProperty ;
+    rdfs:label "definition count" ;
+    rdfs:comment "Definitions that share this function's IRI (C #ifdef alternatives, until identity carries an ordinal). Stated only when more than 1." ;
+    rdfs:range xsd:integer .
+
+# ---- Cost catalog (ontology/cost-catalog.ttl, and a repository's .ontosys/cost-catalog.ttl)
+
+code:CostEntry a owl:Class ;
+    rdfs:label "cost entry" ;
+    rdfs:comment "What one external operation costs, in one language, for one receiver type." .
+
+code:SizeCap a owl:Class ;
+    rdfs:label "size cap" ;
+    rdfs:comment "A repository's statement that a size never exceeds a constant (npos is capped by MAXNUMPOS)." .
+
+code:GrowthClass a owl:Class ;
+    rdfs:label "growth class" ;
+    rdfs:comment "One class of the closed set an estimate rounds up into." .
+
+code:O1 a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(1)" .
+code:OLogN a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(log n)" .
+code:ON a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(n)" .
+code:ONLogN a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(n log n)" .
+code:ON2 a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(n^2)" .
+code:ON3 a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(n^3)" .
+code:ONK a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(n^k)" ; rdfs:comment "Polynomial of degree 4 or more; code:degree gives k." .
+code:OExp a owl:NamedIndividual, code:GrowthClass ; rdfs:label "O(b^n)" ; rdfs:comment "Exponential; code:base gives b." .
+
+code:language a owl:DatatypeProperty ; rdfs:label "language" ; rdfs:comment "c, rust, python or javascript (which also serves TypeScript and TSX)." ; rdfs:range xsd:string .
+code:operation a owl:DatatypeProperty ; rdfs:label "operation" ; rdfs:comment "The called name (function, method or operator such as __contains__)." ; rdfs:range xsd:string .
+code:receiverType a owl:DatatypeProperty ; rdfs:label "receiver type" ; rdfs:comment "The type a method belongs to, when the cost depends on it." ; rdfs:range xsd:string .
+code:worstClass a owl:ObjectProperty ; rdfs:label "worst class" ; rdfs:comment "Worst-case growth: what estimates use." .
+code:averageClass a owl:ObjectProperty ; rdfs:label "average class" ; rdfs:comment "Average growth, where it differs; recorded as an assumption, never used as a bound." .
+code:amortizedClass a owl:ObjectProperty ; rdfs:label "amortized class" ; rdfs:comment "Amortized growth, where it differs; recorded as an assumption, never used as a bound." .
+code:sizeOf a owl:DatatypeProperty ; rdfs:label "size of" ; rdfs:comment "Which size the cost grows with: arg0, arg1, ..., receiver, or output (the output written). Several values add up." ; rdfs:range xsd:string .
+code:iterates a owl:DatatypeProperty ; rdfs:label "iterates" ; rdfs:comment "The call runs its callback once per element of this size (receiver or argN)." ; rdfs:range xsd:string .
+code:callbackArg a owl:DatatypeProperty ; rdfs:label "callback argument" ; rdfs:comment "The argument holding the function the call invokes: argN, or a keyword such as key." ; rdfs:range xsd:string .
+code:growsArg a owl:DatatypeProperty ; rdfs:label "grows argument" ; rdfs:comment "An argument the call appends to (argN or receiver), so its size grows across a loop." ; rdfs:range xsd:string .
+code:source a owl:DatatypeProperty ; rdfs:label "source" ; rdfs:comment "Where the cost comes from (the language or library documentation, or who read the code)." ; rdfs:range xsd:string .
+code:sizeName a owl:DatatypeProperty ; rdfs:label "size name" ; rdfs:comment "A size expression as written in code." ; rdfs:range xsd:string .
+code:cappedBy a owl:DatatypeProperty ; rdfs:label "capped by" ; rdfs:comment "The constant that caps the named size." ; rdfs:range xsd:string .
+
+# ---- Tier C: growth estimates (complexity.nt) ----------------------------------
+
+code:GrowthEstimate a owl:Class ; rdfs:label "growth estimate" ; rdfs:comment "How a function's cost grows with its input, with its method, basis, assumptions and reasons. An upper class is stated only when nothing in the body is unknown; a lower class counts only work on every path." .
+code:Loop a owl:Class ; rdfs:label "loop" ; rdfs:comment "One loop of a function, with its bound class: evidence for the estimate." .
+code:Blocker a owl:Class ; rdfs:label "blocker" ; rdfs:comment "One construct that keeps a function's upper bound unknown, with its reason." .
+code:Finding a owl:Class ; rdfs:label "finding" ; rdfs:comment "A shape worth attention (a linear call in a loop condition, a sort in a loop, ...), with its evidence." .
+code:BlockReason a owl:Class ; rdfs:label "block reason" ; rdfs:comment "Why an upper bound is missing (closed set)." .
+code:AssumptionKind a owl:Class ; rdfs:label "assumption kind" ; rdfs:comment "What a bound rests on beyond the text (closed set)." .
+code:BoundClass a owl:Class ; rdfs:label "bound class" ; rdfs:comment "How a loop is bounded (closed set)." .
+code:FindingKind a owl:Class ; rdfs:label "finding kind" ; rdfs:comment "Which shape a finding is (closed set)." .
+
+code:UncostedCall a owl:NamedIndividual, code:BlockReason ; rdfs:label "uncosted call" ; rdfs:comment "An external callee with no catalog entry and no macro body to derive a cost from. Removed by a catalog or overlay entry." .
+code:IndirectCall a owl:NamedIndividual, code:BlockReason ; rdfs:label "indirect call" ; rdfs:comment "A call through a pointer, callback or computed callee." .
+code:AmbiguousCall a owl:NamedIndividual, code:BlockReason ; rdfs:label "ambiguous call" ; rdfs:comment "The name matches several repository definitions and the text does not say which runs." .
+code:CyclicCall a owl:NamedIndividual, code:BlockReason ; rdfs:label "cyclic call" ; rdfs:comment "A callee in the same call cycle, or recursion outside the table (including memoised recursion)." .
+code:BlockedCallee a owl:NamedIndividual, code:BlockReason ; rdfs:label "blocked callee" ; rdfs:comment "A repository callee has no upper bound; its own blockers say why." .
+code:DataDependentLoop a owl:NamedIndividual, code:BlockReason ; rdfs:label "data-dependent loop" ; rdfs:comment "A loop whose bound the text does not fix." .
+code:UnboundedLoop a owl:NamedIndividual, code:BlockReason ; rdfs:label "unbounded loop" ; rdfs:comment "A loop with no condition: it runs until an event, so its cost depends on events, not input size." .
+code:UnstructuredFlow a owl:NamedIndividual, code:BlockReason ; rdfs:label "unstructured flow" ; rdfs:comment "A backward goto or a setjmp re-entry point." .
+code:Unparsed a owl:NamedIndividual, code:BlockReason ; rdfs:label "unparsed" ; rdfs:comment "The body has parse errors; no bounds at all." .
+
+code:ConstantNameAssumption a owl:NamedIndividual, code:AssumptionKind ; rdfs:label "ALL_CAPS names are constants" .
+code:LoopShapeAssumption a owl:NamedIndividual, code:AssumptionKind ; rdfs:label "a classified loop runs at most its bound" .
+code:CatalogCaseAssumption a owl:NamedIndividual, code:AssumptionKind ; rdfs:label "a catalog average or amortized cost is cheaper than the worst case used" .
+code:OverlayCapAssumption a owl:NamedIndividual, code:AssumptionKind ; rdfs:label "a repository overlay caps a size" .
+code:OverlayCostAssumption a owl:NamedIndividual, code:AssumptionKind ; rdfs:label "a repository overlay states a function's or macro's cost" .
+code:BuiltinReceiverAssumption a owl:NamedIndividual, code:AssumptionKind ; rdfs:label "a method's receiver is a built-in type or a repository class" .
+code:MergedDefinitionsAssumption a owl:NamedIndividual, code:AssumptionKind ; rdfs:label "several definitions share one IRI; bounds combine over all" .
+
+code:ConstantBound a owl:NamedIndividual, code:BoundClass ; rdfs:label "constant bound" .
+code:SizeBound a owl:NamedIndividual, code:BoundClass ; rdfs:label "size bound" .
+code:SentinelBound a owl:NamedIndividual, code:BoundClass ; rdfs:label "sentinel bound" .
+code:HalvingBound a owl:NamedIndividual, code:BoundClass ; rdfs:label "halving bound" .
+code:Unbounded a owl:NamedIndividual, code:BoundClass ; rdfs:label "unbounded" .
+code:UnknownBound a owl:NamedIndividual, code:BoundClass ; rdfs:label "unknown bound" .
+
+code:LinearCallInLoopCondition a owl:NamedIndividual, code:FindingKind ; rdfs:label "linear call in a loop condition" .
+code:ListMembershipInLoop a owl:NamedIndividual, code:FindingKind ; rdfs:label "list membership inside a loop" .
+code:ConcatInLoop a owl:NamedIndividual, code:FindingKind ; rdfs:label "string concatenation inside a loop" .
+code:SortInLoop a owl:NamedIndividual, code:FindingKind ; rdfs:label "sort inside a loop" .
+code:SameCollectionNestedLoops a owl:NamedIndividual, code:FindingKind ; rdfs:label "nested loops over one collection" .
+code:UnmemoizedMultiRecursion a owl:NamedIndividual, code:FindingKind ; rdfs:label "recursion that recomputes" .
+
+code:estimates a owl:ObjectProperty ; rdfs:label "estimates" ; rdfs:comment "The function an estimate is about." .
+code:hasEstimate a owl:ObjectProperty ; rdfs:label "has estimate" ; owl:inverseOf code:estimates ; rdfs:comment "From a function to its estimate: the inverse of code:estimates, declared for queries (^code:estimates walks it), never stated in a graph." .
+code:upperClass a owl:ObjectProperty ; rdfs:label "upper class" ; rdfs:comment "Worst-case growth, rounded up into the closed set. Absent when anything in the body is unknown." .
+code:lowerClass a owl:ObjectProperty ; rdfs:label "lower class" ; rdfs:comment "Growth of the work that runs on every path. Equal to the upper class means Theta." .
+code:degree a owl:DatatypeProperty ; rdfs:label "degree" ; rdfs:comment "Polynomial degree of the upper bound, before rounding." ; rdfs:range xsd:integer .
+code:base a owl:DatatypeProperty ; rdfs:label "base" ; rdfs:comment "Base of an exponential upper class." ; rdfs:range xsd:integer .
+code:exactForm a owl:DatatypeProperty ; rdfs:label "exact form" ; rdfs:comment "The composed bound when it was rounded up to a class (n^2 log n)." ; rdfs:range xsd:string .
+code:sizeExpression a owl:DatatypeProperty ; rdfs:label "size expression" ; rdfs:comment "A bounding expression as written (separate inputs keep separate variables)." ; rdfs:range xsd:string .
+code:basis a owl:DatatypeProperty ; rdfs:label "basis" ; rdfs:comment "exact-shape (both bounds stated), partial (lower bound only) or unknown (parse errors)." ; rdfs:range xsd:string .
+code:blockedBy a owl:ObjectProperty ; rdfs:label "blocked by" ; rdfs:comment "A reason the upper bound is missing." .
+code:hasBlocker a owl:ObjectProperty ; rdfs:label "has blocker" ; rdfs:comment "One construct, as its own node, that keeps the upper bound unknown." ; rdfs:range code:Blocker .
+code:assumes a owl:ObjectProperty ; rdfs:label "assumes" ; rdfs:comment "An assumption kind the bound rests on, including those of callees." .
+code:assumptionText a owl:DatatypeProperty ; rdfs:label "assumption text" ; rdfs:range xsd:string .
+code:catalogVersion a owl:DatatypeProperty ; rdfs:label "catalog version" ; rdfs:range xsd:string .
+code:inFunction a owl:ObjectProperty ; rdfs:label "in function" ; rdfs:comment "The function a loop or finding belongs to." .
+code:holds a owl:ObjectProperty ; rdfs:label "holds" ; owl:inverseOf code:inFunction ; rdfs:comment "From a function to one of its loops or findings: the inverse of code:inFunction, declared for queries (^code:inFunction walks it), never stated in a graph." .
+code:startLine a owl:DatatypeProperty ; rdfs:label "start line" ; rdfs:comment "1-based line of a loop, blocker or finding." ; rdfs:range xsd:integer .
+code:loopDepth a owl:DatatypeProperty ; rdfs:label "loop depth" ; rdfs:comment "Loops around this one, plus one." ; rdfs:range xsd:integer .
+code:boundClass a owl:ObjectProperty ; rdfs:label "bound class" .
+code:boundExpression a owl:DatatypeProperty ; rdfs:label "bound expression" ; rdfs:comment "The bound as written, at most 200 characters." ; rdfs:range xsd:string .
+code:reason a owl:ObjectProperty ; rdfs:label "reason" .
+code:blockerText a owl:DatatypeProperty ; rdfs:label "blocker text" ; rdfs:range xsd:string .
+code:blockedCallee a owl:ObjectProperty ; rdfs:label "blocked callee" ; rdfs:comment "The repository callee whose own missing bound blocks this one." .
+code:findingKind a owl:ObjectProperty ; rdfs:label "finding kind" .
+code:evidenceText a owl:DatatypeProperty ; rdfs:label "evidence text" ; rdfs:range xsd:string .
+
+# ---- Shapes (SHACL): each targets a class complexity.nt types itself ---------
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+code:AnalysedFunctionShape a sh:NodeShape ;
+    sh:targetClass code:AnalysedFunction ;
+    sh:property [ sh:path code:fanIn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:fanOut ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:externalCallCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:inCallCycle ; sh:maxCount 1 ; sh:class code:CallCycle ] ,
+                [ sh:path code:transitiveLoopDepth ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:definitionCount ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 2 ] .
+
+code:CallCycleShape a sh:NodeShape ;
+    sh:targetClass code:CallCycle ;
+    sh:property [ sh:path code:memberCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 2 ] .
+
+code:GrowthEstimateShape a sh:NodeShape ;
+    sh:targetClass code:GrowthEstimate ;
+    sh:property [ sh:path code:estimates ; sh:minCount 1 ; sh:maxCount 1 ; sh:class code:AnalysedFunction ] ,
+                [ sh:path code:basis ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "exact-shape" "partial" "unknown" ) ] ,
+                [ sh:path code:lowerClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( code:O1 code:OLogN code:ON code:ONLogN code:ON2 code:ON3 code:ONK code:OExp ) ] ,
+                [ sh:path code:upperClass ; sh:maxCount 1 ; sh:in ( code:O1 code:OLogN code:ON code:ONLogN code:ON2 code:ON3 code:ONK code:OExp ) ] ,
+                [ sh:path code:blockedBy ; sh:in ( code:UncostedCall code:IndirectCall code:AmbiguousCall code:CyclicCall code:BlockedCallee code:DataDependentLoop code:UnboundedLoop code:UnstructuredFlow code:Unparsed ) ] ,
+                [ sh:path code:assumes ; sh:in ( code:ConstantNameAssumption code:LoopShapeAssumption code:CatalogCaseAssumption code:OverlayCapAssumption code:OverlayCostAssumption code:BuiltinReceiverAssumption code:MergedDefinitionsAssumption ) ] ,
+                [ sh:path code:degree ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:base ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 2 ] ,
+                [ sh:path code:exactForm ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path code:sizeExpression ; sh:datatype xsd:string ; sh:maxLength 200 ] ,
+                [ sh:path code:assumptionText ; sh:datatype xsd:string ; sh:maxLength 200 ] ,
+                [ sh:path code:hasBlocker ; sh:class code:Blocker ] ,
+                [ sh:path code:catalogVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:or ( [ sh:property [ sh:path code:basis ; sh:in ( "partial" "unknown" ) ] ]
+            [ sh:property [ sh:path code:upperClass ; sh:minCount 1 ] ] ) .
+
+code:LoopShape a sh:NodeShape ;
+    sh:targetClass code:Loop ;
+    sh:property [ sh:path code:inFunction ; sh:minCount 1 ; sh:maxCount 1 ; sh:class code:AnalysedFunction ] ,
+                [ sh:path code:startLine ; sh:minCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:boundClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( code:ConstantBound code:SizeBound code:SentinelBound code:HalvingBound code:Unbounded code:UnknownBound ) ] ,
+                [ sh:path code:loopDepth ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ,
+                [ sh:path code:boundExpression ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 200 ] .
+
+code:BlockerShape a sh:NodeShape ;
+    sh:targetClass code:Blocker ;
+    sh:property [ sh:path code:reason ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( code:UncostedCall code:IndirectCall code:AmbiguousCall code:CyclicCall code:BlockedCallee code:DataDependentLoop code:UnboundedLoop code:UnstructuredFlow code:Unparsed ) ] ,
+                [ sh:path code:blockedCallee ; sh:maxCount 1 ; sh:class code:AnalysedFunction ] ,
+                [ sh:path code:blockerText ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 200 ] .
+
+code:FindingShape a sh:NodeShape ;
+    sh:targetClass code:Finding ;
+    sh:property [ sh:path code:findingKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( code:LinearCallInLoopCondition code:ListMembershipInLoop code:ConcatInLoop code:SortInLoop code:SameCollectionNestedLoops code:UnmemoizedMultiRecursion ) ] ,
+                [ sh:path code:inFunction ; sh:minCount 1 ; sh:class code:AnalysedFunction ] ,
+                [ sh:path code:evidenceText ; sh:minCount 1 ; sh:datatype xsd:string ; sh:maxLength 200 ] .
+
+# Tier A, in graph.nt: every function that carries it.
+code:TierAShape a sh:NodeShape ;
+    sh:targetSubjectsOf code:cyclomatic ;
+    sh:property [ sh:path code:statementCount ; sh:minCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:cyclomatic ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ,
+                [ sh:path code:cognitive ; sh:minCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:maxNesting ; sh:minCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:loopCount ; sh:minCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:maxLoopNesting ; sh:minCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:selfCalls ; sh:minCount 1 ; sh:datatype xsd:integer ] ,
+                [ sh:path code:definitionSha256 ; sh:datatype xsd:string ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+code:MacroLinkShape a sh:NodeShape ;
+    sh:targetSubjectsOf code:resolvesTo ;
+    sh:property [ sh:path code:resolvesTo ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+code:CostEntryShape a sh:NodeShape ;
+    sh:targetClass code:CostEntry ;
+    sh:property [ sh:path code:language ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "c" "rust" "python" "javascript" "typescript" ) ] ,
+                [ sh:path code:operation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path code:receiverType ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path code:worstClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( code:O1 code:OLogN code:ON code:ONLogN code:ON2 code:ON3 ) ] ,
+                [ sh:path code:averageClass ; sh:maxCount 1 ; sh:in ( code:O1 code:OLogN code:ON code:ONLogN code:ON2 code:ON3 ) ] ,
+                [ sh:path code:amortizedClass ; sh:maxCount 1 ; sh:in ( code:O1 code:OLogN code:ON code:ONLogN code:ON2 code:ON3 ) ] ,
+                [ sh:path code:sizeOf ; sh:datatype xsd:string ] ,
+                [ sh:path code:iterates ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path code:callbackArg ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path code:growsArg ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path code:source ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+code:SizeCapShape a sh:NodeShape ;
+    sh:targetClass code:SizeCap ;
+    sh:property [ sh:path code:sizeName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path code:cappedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+# The closed sets: every member is named.
+code:GrowthClassShape a sh:NodeShape ; sh:targetClass code:GrowthClass ; sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+code:BlockReasonShape a sh:NodeShape ; sh:targetClass code:BlockReason ; sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+code:AssumptionKindShape a sh:NodeShape ; sh:targetClass code:AssumptionKind ; sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+code:BoundClassShape a sh:NodeShape ; sh:targetClass code:BoundClass ; sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+code:FindingKindShape a sh:NodeShape ; sh:targetClass code:FindingKind ; sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+
+# ---- Tier D: claims (a repository's .ontosys/claims/complexity.ttl, copied into complexity.nt)
+
+code:Claim a owl:Class ; rdfs:label "claim" ; rdfs:comment "A person's or an agent's reading of how a function's cost grows, tied to the definition it read." .
+code:ClaimStatus a owl:Class ; rdfs:label "claim status" ; rdfs:comment "Whether a claim still describes the definition it was made against (closed set)." .
+code:Current a owl:NamedIndividual, code:ClaimStatus ; rdfs:label "current" ; rdfs:comment "The function's definitionSha256 still equals the claim's madeAgainst." .
+code:Stale a owl:NamedIndividual, code:ClaimStatus ; rdfs:label "stale" ; rdfs:comment "The definition changed since the claim, or the function is gone. Kept and shown, never applied." .
+code:about a owl:ObjectProperty ; rdfs:label "about" ; rdfs:comment "The function a claim describes." .
+code:madeAgainst a owl:DatatypeProperty ; rdfs:label "made against" ; rdfs:comment "The definitionSha256 of the function when the claim was made." ; rdfs:range xsd:string .
+code:claimStatus a owl:ObjectProperty ; rdfs:label "claim status" ; rdfs:comment "Current or stale, decided on every build." .
+code:sizeMeaning a owl:DatatypeProperty ; rdfs:label "size meaning" ; rdfs:comment "What the claim's size variables are, in words." ; rdfs:range xsd:string .
+code:madeBy a owl:DatatypeProperty ; rdfs:label "made by" ; rdfs:comment "Who read the code: a person or a session." ; rdfs:range xsd:string .
+code:madeAt a owl:DatatypeProperty ; rdfs:label "made at" ; rdfs:comment "When the claim was made." ; rdfs:range xsd:string .
+
+code:ClaimShape a sh:NodeShape ;
+    sh:targetClass code:Claim ;
+    sh:property [ sh:path code:about ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+                [ sh:path code:madeAgainst ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ,
+                [ sh:path code:claimStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( code:Current code:Stale ) ] ,
+                [ sh:path code:sizeMeaning ; sh:datatype xsd:string ] ,
+                [ sh:path code:madeBy ; sh:datatype xsd:string ] ,
+                [ sh:path code:madeAt ; sh:datatype xsd:string ] .
+
+code:ClaimStatusShape a sh:NodeShape ; sh:targetClass code:ClaimStatus ; sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .

@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.DS_Store
+# private working notes, never tracked
+_WIP/
+SPEC*
+# local browser tooling
+.playwright-mcp/
+# written by tools/pages.mjs at every build and every `npm run dev`, from src/data/ (the record, which is tracked)
+/index.html
+/404.html
+/graph/
+/ns/
+/query/
+/lab/
+/costs/
+/cli/
+/explorer/
+/live/
+/changes/
+/licenses/
+/contact/
+/src/data/gen/
+/public/sitemap.xml
+/public/robots.txt
+/public/llms.txt
+# the names the leak scan looks for, which must not be published themselves (tools/verify.mjs)
+/.private-patterns

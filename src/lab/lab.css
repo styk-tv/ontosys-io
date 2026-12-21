@@ -1,0 +1,151 @@
+/* the lab: five places, each a figure, its controls and a live check */
+.lab-nav a[aria-current="location"] { background: var(--card); border-color: var(--accent); }
+.lab-nav a[aria-current="location"] b { color: var(--accent-ink); }
+.lab-nav .lab-wasm { margin: .8rem .75rem 0; font-size: .78rem; }
+.lab-main { min-width: 0; }
+.lab-main .place:first-child { padding-top: .4rem; }
+.place > p { max-width: 50rem; color: var(--ink2); }
+.place h2 { margin-bottom: .5em; }
+.place .kicker { margin-bottom: .5rem; }
+.lab-h3 { margin-top: 2.2rem; }
+.lab-h3 b { color: var(--accent-ink); font-weight: 500; }
+.lab-fig { margin: 1rem 0; }
+.lab-fig .lab-svg { padding: 2.2rem .6rem .4rem; }
+.lab-pick { margin: 1rem 0 .2rem; }
+.lab-pick .chip { font-family: var(--mono); font-weight: 500; font-size: .76rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lab-result { margin: 0; padding: .7rem 1rem; border-top: 1px solid var(--line); font-size: .92rem; color: var(--ink2); }
+.lab-result b { color: var(--ink); }
+.lab-knobs { border-top: 1px solid var(--line); padding: .3rem 1rem .5rem; background: var(--card); }
+.lab-knobs .ctrl { margin: .5rem 0; }
+.lab-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 1.4rem; }
+.lab-row { margin: .25rem 0; gap: .4rem 1rem; }
+.lab-cb { cursor: pointer; }
+.lab-cb input { accent-color: var(--accent); width: 1rem; height: 1rem; }
+
+/* the live check */
+.lab-check { margin: .4rem 0 1.2rem; font-size: .86rem; color: var(--ink2); }
+.lab-said { margin: 0 0 .3rem; padding: .55rem .8rem; border: 1px solid var(--line); border-left: 3px solid var(--line2); border-radius: 0 8px 8px 0; background: var(--card); }
+.lab-said.asking { border-left-color: var(--edge); }
+.lab-said.ok { border-left-color: var(--ok); }
+.lab-said.ok .lab-state { color: var(--ok); }
+.lab-said.no { border-left-color: var(--no); }
+.lab-said.no .lab-state { color: var(--no); }
+.lab-state { font-weight: 600; }
+.lab-said.ok .lab-state b, .lab-said.no .lab-state b { color: inherit; }
+.lab-sparql summary { cursor: pointer; color: var(--muted); font-size: .82rem; padding: .2rem 0; }
+.lab-sparql pre { font-size: .76rem; margin: .4rem 0 0; white-space: pre-wrap; }
+.lab-data { margin: .6rem 0 0; }
+.lab-data summary { cursor: pointer; color: var(--muted); font-size: .86rem; }
+
+/* 1. loops through calls */
+.ch-box { fill: var(--card); stroke: var(--accent); stroke-width: 1.6; }
+.ch-ring { fill: var(--edge); fill-opacity: .06; stroke: var(--edge); stroke-width: 1.3; }
+.ch-ring.d2 { fill-opacity: .09; } .ch-ring.d3 { fill-opacity: .12; } .ch-ring.d4 { fill-opacity: .15; }
+.ch-ringt { fill: var(--edge); font-family: var(--mono); font-size: 9.5px; }
+.ch-pill { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.ch-pillt { fill: var(--accent-ink); font-size: 10px; }
+.ch-work { fill: var(--hot); opacity: .85; }
+.ch-dot { fill: var(--edge); }
+.ch-flow { fill: var(--hot); }
+.ch-edge { stroke: var(--accent); }
+.ch-times { fill: var(--hot); font-size: 12px; }
+.ch-formula { font-size: 10.5px; fill: var(--ink2); }
+.ch-runs { font-size: 10px; }
+.arrowhead.e { fill: var(--accent); stroke: none; }
+
+/* 2. why no bound */
+.why-strip { fill: var(--bg2); stroke: var(--line2); }
+.why-mark { fill: var(--line2); transition: fill .3s; }
+.why-link { fill: none; stroke: var(--line2); stroke-width: 1.2; stroke-dasharray: 3 3; transition: stroke .3s; }
+.why-cardr { fill: var(--card); stroke: var(--line); transition: stroke .3s, fill .3s; }
+.why-tag { fill: var(--line2); }
+.why-b { opacity: .5; transition: opacity .35s; }
+.why-b.on { opacity: 1; }
+.why-b.on .why-cardr { stroke: currentColor; }
+.why-b.k-call { color: var(--edge); } .why-b.k-loop { color: var(--hot); } .why-b.k-flow { color: var(--no); }
+.why-b.on .why-mark, .why-b.on .why-tag { fill: currentColor; }
+.why-b.on .why-link { stroke: currentColor; stroke-dasharray: none; }
+.why-reason { fill: currentColor; }
+.why-b .why-callee { opacity: .55; }
+.why-scanl { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+.why-scan.done { opacity: 0; transition: opacity .4s; }
+#why-fn { max-width: 100%; }
+
+/* 3. resolving a call */
+.rs-site { fill: var(--card); stroke: var(--hot); stroke-width: 1.2; }
+.rs-sitet { fill: var(--hot); font-size: 10px; }
+.rs-res, .rs-call { stroke: var(--accent); }
+.rs-rbox { opacity: .5; transition: opacity .4s; }
+.rs-rbox.on { opacity: 1; }
+.rs-sym .n { transition: stroke .3s; }
+.rs-sym.on .n { stroke: var(--hot); stroke-dasharray: none; }
+.rs-cand { stroke: var(--hot); opacity: .2; transition: opacity .4s; }
+.rs-cand.on { opacity: .85; }
+.rs-cr { fill: var(--card); stroke: var(--line2); stroke-dasharray: 4 3; }
+.rs-cbox { opacity: .45; transition: opacity .4s; }
+.rs-cbox.on { opacity: 1; }
+.rs-cbox.on .rs-cr { stroke: var(--hot); }
+.rs-q { fill: var(--hot); font-size: 15px; }
+.rs-lab { fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.rs-pulse { fill: var(--accent); transition: opacity .2s; }
+.rs-pulse.faint { fill: var(--hot); }
+.rs-pulse.gone { opacity: 0; }
+.rs-block { opacity: 0; transition: opacity .5s; }
+.rs-block.on { opacity: 1; }
+.rs-blockr { fill: var(--hot-soft); stroke: var(--hot); }
+.rs-blockt { fill: var(--hot); }
+
+/* 4. loop bounds */
+.bd-curve { fill: none; stroke-width: 2.6; transition: opacity .3s; }
+.bd-curve.dim { opacity: .22; }
+.bd-curve.b-t { stroke-dasharray: 7 5; }
+.b-c { stroke: var(--g-O1); fill: var(--g-O1); } .b-h { stroke: var(--g-OLogN); fill: var(--g-OLogN); } .b-s { stroke: var(--g-ON); fill: var(--g-ON); }
+.b-t { stroke: var(--g-ONLogN); fill: var(--g-ONLogN); } .b-u { stroke: var(--g-OExp); fill: var(--g-OExp); } .b-k { stroke: var(--g-none); fill: var(--g-none); }
+.bd-curve.b-c, .bd-curve.b-h, .bd-curve.b-s, .bd-curve.b-t { fill: none; }
+.bd-mark { stroke: var(--ink2); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.bd-dot { stroke: var(--card); stroke-width: 2; }
+.bd-inf { fill: var(--g-OExp); }
+.bd-row { transition: opacity .3s; }
+.bd-row.dim { opacity: .5; }
+.bd-rowr { fill: var(--card); stroke: var(--line); }
+.bd-row.on .bd-rowr { stroke: var(--accent); stroke-width: 1.6; }
+.bd-tag { stroke: none; }
+.bd-val { font-size: 14px; }
+.bd-lap { fill: none; stroke-width: 1.4; opacity: .6; }
+.bd-lap.dash { stroke-dasharray: 3 3; }
+.bd-lapdot { stroke: none; }
+.lab-list { list-style: none; padding: 0; margin: .4rem 0 1rem; display: grid; gap: .35rem; }
+.lab-list li { font-size: .86rem; padding: .45rem .7rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+.lab-list li span { color: var(--muted); }
+.lab-loops { margin-top: .4rem; }
+
+/* 5. findings */
+.fd-cell { fill: var(--bg2); stroke: var(--line2); transition: fill .15s; }
+.fd-cell.on { fill: var(--hot-soft); stroke: var(--hot); }
+.fd-cell.now { fill: var(--hot); }
+.fd-scan { fill: none; stroke: var(--hot); stroke-width: 2.4; }
+.fd-scan.gone { opacity: 0; }
+.fd-tick { fill: var(--bg2); stroke: var(--accent); }
+.fd-tick.on { fill: var(--accent); }
+.fd-count { font-size: 12.5px; fill: var(--hot); }
+.fd-bar { fill: var(--accent); opacity: .75; }
+.fd-bar.now { fill: var(--hot); opacity: 1; }
+.fd-bar.gone { opacity: 0; }
+.fd-on .fd-cell { fill: var(--hot-soft); stroke: var(--hot); }
+.fd-done .fd-cell { fill: var(--accent-soft); stroke: var(--accent); }
+.fd-hit .fd-cell { fill: var(--ok); }
+.fd-nc { fill: var(--card); stroke: var(--edge); stroke-width: 1.5; }
+.fd-node.k3 .fd-nc { fill: var(--edge-soft); } .fd-node.k2 .fd-nc { fill: var(--hot-soft); stroke: var(--hot); }
+.fd-node.k1 .fd-nc, .fd-node.k0 .fd-nc { fill: var(--bg2); stroke: var(--line2); }
+.fd-node.now .fd-nc { stroke-width: 3; }
+.fd-node, .fd-edge { transition: opacity .25s; }
+.fd-node.gone, .fd-edge.gone { opacity: 0; }
+.lab-inst { margin-top: .4rem; }
+.lab-answer { min-height: 0; max-height: 22rem; margin-top: .4rem; }
+.lab-answer .tbl { font-size: .78rem; }
+.lab-answer .tbl th, .lab-answer .tbl td { padding: .3rem .55rem; }
+.ch-name { font-size: 13px; }
+.lab-pick .chip { max-width: min(100%, 30rem); display: inline-block; }
+.lab-pick .chip small { color: var(--muted); font-weight: 600; }
+.lab-fnrow label { display: flex; width: 100%; max-width: 40rem; }
+#why-fn { flex: 1; min-width: 0; width: 100%; text-overflow: ellipsis; }

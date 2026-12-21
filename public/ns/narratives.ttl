@@ -1,0 +1,559 @@
+# ontosys narratives vocabulary: the terms of narratives.jsonl, the texts of a
+# repository (comments and docs) and the links that place them.
+#
+# Declares terms of https://ontosys.io/ns/code# only, beside code.ttl's; it
+# reuses code:Comment, code:text and code:inFile from there, and ex:hasFile,
+# ex:filePath, ex:startLine and ex:endLine from structure.ttl, without
+# declaring them again. Properties carry no rdfs:domain, so using one never
+# types its subject as anything.
+
+@prefix code: <https://ontosys.io/ns/code#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- Nodes ------------------------------------------------------------------
+
+code:Person a owl:Class ;
+    rdfs:label "person" ;
+    rdfs:comment "One person a text names, known only by an id: the first 16 hex digits of the sha256 of the repository's salt, the name and the address. The node has links and nothing else: no label, name or address. In stored text the person is written [person:<id>]. Nothing maps an id back to a person." .
+
+code:TextFile a owl:Class ;
+    rdfs:label "text file" ;
+    rdfs:comment "A file narratives were read from that the code graph holds no File node for. The project names it with ex:hasFile, as it names every file the build read." .
+
+code:NarrativesRead a owl:Class ;
+    rdfs:label "narratives read" ;
+    rdfs:comment "What one build read as narratives and what it proved about them: the totals found, kept and checked, whether the clone was shallow, and the submodules it did not read. Every total is stated on every build, zeros included." .
+
+code:UnreadSubmodule a owl:Class ;
+    rdfs:label "unread submodule" ;
+    rdfs:comment "A submodule whose files were not read for narratives: its path (ex:filePath) and the commit its gitlink records." .
+
+# ---- Closed sets ------------------------------------------------------------
+
+code:CommentPosition a owl:Class ;
+    rdfs:label "comment position" ;
+    rdfs:comment "Where a comment run sits relative to the code around it (closed set). The first that holds, in this order: Trailing, Doc, InsideBody, AboveDeclaration, FileHeader, Elsewhere." .
+
+code:Trailing a owl:NamedIndividual, code:CommentPosition ;
+    rdfs:label "trailing" ;
+    rdfs:comment "Code ends on the run's first line, before the run." .
+code:Doc a owl:NamedIndividual, code:CommentPosition ;
+    rdfs:label "doc" ;
+    rdfs:comment "A doc comment by its language's syntax or convention: Rust ///, /** */, //! and /*! */; JavaScript and TypeScript /** */; a Python docstring; in Go and C, a run outside a function body that ends on the line before a declaration (in C, at most one blank line and the opening #if, #ifdef or #ifndef lines of guards the declaration opens may sit between them)." .
+code:InsideBody a owl:NamedIndividual, code:CommentPosition ;
+    rdfs:label "inside body" ;
+    rdfs:comment "A function, method, closure or lambda that starts on an earlier line encloses the run." .
+code:AboveDeclaration a owl:NamedIndividual, code:CommentPosition ;
+    rdfs:label "above declaration" ;
+    rdfs:comment "A plain comment run that ends on the line before a declaration. Only attribute, decorator or comment lines may sit between them; in C, also one blank line and the opening #if, #ifdef or #ifndef lines of guards the declaration opens." .
+code:FileHeader a owl:NamedIndividual, code:CommentPosition ;
+    rdfs:label "file header" ;
+    rdfs:comment "The run is the first thing in its file." .
+code:Elsewhere a owl:NamedIndividual, code:CommentPosition ;
+    rdfs:label "elsewhere" ;
+    rdfs:comment "None of the other positions holds." .
+
+code:NarrativeKind a owl:Class ;
+    rdfs:label "narrative kind" ;
+    rdfs:comment "What a text says it is, from fixed markers only (closed set). A text may have several kinds, or none." .
+
+code:Caution a owl:NamedIndividual, code:NarrativeKind ;
+    rdfs:label "caution" ;
+    rdfs:comment "A warning to the reader: SAFETY:, WARNING:, Do not, or a whole line # Safety or # Panics." .
+code:Task a owl:NamedIndividual, code:NarrativeKind ;
+    rdfs:label "task" ;
+    rdfs:comment "Work left to do: TODO, FIXME, HACK or XXX." .
+code:Deprecated a owl:NamedIndividual, code:NarrativeKind ;
+    rdfs:label "deprecated" ;
+    rdfs:comment "The code is deprecated: @deprecated, a line starting Deprecated:, or DEPRECATED." .
+code:Licence a owl:NamedIndividual, code:NarrativeKind ;
+    rdfs:label "licence" ;
+    rdfs:comment "A legal notice: SPDX-License-Identifier or Copyright. It is kept as written." .
+code:Generated a owl:NamedIndividual, code:NarrativeKind ;
+    rdfs:label "generated" ;
+    rdfs:comment "The file says it is generated: a line Code generated … DO NOT EDIT." .
+
+code:UnlinkedReason a owl:Class ;
+    rdfs:label "unlinked reason" ;
+    rdfs:comment "Why a narrative has no primary link where its position calls for one (closed set)." .
+
+code:InSyntaxError a owl:NamedIndividual, code:UnlinkedReason ;
+    rdfs:label "in syntax error" ;
+    rdfs:comment "The run, or the head of the declaration it points at, lies inside a part of the file that does not parse." .
+code:FileChangedSinceCommit a owl:NamedIndividual, code:UnlinkedReason ;
+    rdfs:label "file changed since commit" ;
+    rdfs:comment "The working file's bytes differ from the committed ones narratives were read from, so the graph's lines may not be the text's." .
+code:NotInGraph a owl:NamedIndividual, code:UnlinkedReason ;
+    rdfs:label "not in graph" ;
+    rdfs:comment "The file, or the declaration the rule points at, is not one the code graph holds; for example a doc comment on a local variable." .
+code:NotInHistory a owl:NamedIndividual, code:UnlinkedReason ;
+    rdfs:label "not in history" ;
+    rdfs:comment "A note on an object that is not among the commits read: a commit past a shallow boundary or on a ref not read, or an object that is not a commit." .
+
+# ---- Links ------------------------------------------------------------------
+
+code:documents a owl:ObjectProperty ;
+    rdfs:label "documents" ;
+    rdfs:comment "From a doc comment to the declaration it documents, by its language's rule. The declaration's own documentation holds the comment's text." .
+
+code:precedes a owl:ObjectProperty ;
+    rdfs:label "precedes" ;
+    rdfs:comment "From a plain comment run to the declaration that starts right after it. It states position only, never that the comment documents the declaration." .
+
+code:commentsInside a owl:ObjectProperty ;
+    rdfs:label "comments inside" ;
+    rdfs:comment "From a narrative to the innermost declaration whose lines enclose it, other than the one it documents." .
+
+code:position a owl:ObjectProperty ;
+    rdfs:label "position" ;
+    rdfs:comment "Where the comment run sits; one of the code:CommentPosition set." ;
+    rdfs:range code:CommentPosition .
+
+code:kind a owl:ObjectProperty ;
+    rdfs:label "kind" ;
+    rdfs:comment "What the text says it is; one per kind found." ;
+    rdfs:range code:NarrativeKind .
+
+code:unlinkedBecause a owl:ObjectProperty ;
+    rdfs:label "unlinked because" ;
+    rdfs:comment "Why the narrative has no primary link; stated only in place of a missing one." ;
+    rdfs:range code:UnlinkedReason .
+
+code:mentionsPerson a owl:ObjectProperty ;
+    rdfs:label "mentions person" ;
+    rdfs:comment "From a narrative to a person its text names; the text holds [person:<id>] where the name was." ;
+    rdfs:range code:Person .
+
+code:sameRunAs a owl:ObjectProperty ;
+    rdfs:label "same run as" ;
+    rdfs:comment "From a Go narrative to the comment group the code graph holds for the same lines. The two texts differ: the group's follows Go's doc rule, the narrative keeps the whole run." ;
+    rdfs:range code:Comment .
+
+code:ofBuild a owl:ObjectProperty ;
+    rdfs:label "of build" ;
+    rdfs:comment "From the narratives read to the build it belongs to." ;
+    rdfs:range code:Build .
+
+code:submoduleNotRead a owl:ObjectProperty ;
+    rdfs:label "submodule not read" ;
+    rdfs:comment "From the narratives read to a submodule whose files it did not read." ;
+    rdfs:range code:UnreadSubmodule .
+
+# ---- Spans ------------------------------------------------------------------
+
+code:blob a owl:DatatypeProperty ;
+    rdfs:label "blob" ;
+    rdfs:comment "The git blob id of the committed file the text was read from." ;
+    rdfs:range xsd:string .
+
+code:startByte a owl:DatatypeProperty ;
+    rdfs:label "start byte" ;
+    rdfs:comment "The byte offset in the blob where the text's first comment token starts." ;
+    rdfs:range xsd:integer .
+
+code:endByte a owl:DatatypeProperty ;
+    rdfs:label "end byte" ;
+    rdfs:comment "The byte offset in the blob just after the text's last comment token." ;
+    rdfs:range xsd:integer .
+
+# ---- The narratives read ----------------------------------------------------
+
+code:gitlink a owl:DatatypeProperty ;
+    rdfs:label "gitlink" ;
+    rdfs:comment "The commit a submodule's gitlink records in the superproject's tree." ;
+    rdfs:range xsd:string .
+
+code:shallow a owl:DatatypeProperty ;
+    rdfs:label "shallow" ;
+    rdfs:comment "Whether the repository was a shallow clone; its person ids then differ from a full clone's, because the salt comes from its boundary commits." ;
+    rdfs:range xsd:boolean .
+
+code:commentsFound a owl:DatatypeProperty ;
+    rdfs:label "comments found" ;
+    rdfs:comment "Comment runs a separate count found in the files read." ;
+    rdfs:range xsd:integer .
+
+code:commentsKept a owl:DatatypeProperty ;
+    rdfs:label "comments kept" ;
+    rdfs:comment "Comment runs written as narratives." ;
+    rdfs:range xsd:integer .
+
+code:textsDiffering a owl:DatatypeProperty ;
+    rdfs:label "texts differing" ;
+    rdfs:comment "Stored texts that differ from the text git holds at their span." ;
+    rdfs:range xsd:integer .
+
+code:linksFailed a owl:DatatypeProperty ;
+    rdfs:label "links failed" ;
+    rdfs:comment "Links that did not re-derive from their rule, or that disagree with the graph's documentation; they are not written." ;
+    rdfs:range xsd:integer .
+
+code:unlinkedCount a owl:DatatypeProperty ;
+    rdfs:label "unlinked count" ;
+    rdfs:comment "Narratives with a reason in place of their primary link." ;
+    rdfs:range xsd:integer .
+
+code:islands a owl:DatatypeProperty ;
+    rdfs:label "islands" ;
+    rdfs:comment "Nodes not connected to the project, over the graph, the complexity and build records and the narratives together." ;
+    rdfs:range xsd:integer .
+
+code:blobsMissing a owl:DatatypeProperty ;
+    rdfs:label "blobs missing" ;
+    rdfs:comment "Blobs the local repository does not hold (a partial clone). They are counted, never fetched." ;
+    rdfs:range xsd:integer .
+
+code:lossyFiles a owl:DatatypeProperty ;
+    rdfs:label "lossy files" ;
+    rdfs:comment "Files whose bytes are not all UTF-8; their texts were read with each invalid sequence replaced by U+FFFD." ;
+    rdfs:range xsd:integer .
+
+# ---- History ----------------------------------------------------------------
+
+code:Commit a owl:Class ;
+    rdfs:label "commit" ;
+    rdfs:comment "A commit on a ref narratives read (HEAD, a local or remote branch, a tag): its whole message as code:text, its first line as code:subject, its parents, people and committer date. Its IRI is commit/<id>. Not the build's code:commit, which states HEAD's id on the build node." .
+
+code:Ref a owl:Class ;
+    rdfs:label "ref" ;
+    rdfs:comment "HEAD, a local or remote branch, a tag or a notes ref: its name and the commit it names after tags are peeled. Its IRI is ref/<name>. A notes ref names no tip: its own commits are not walked. Symbolic refs, backups, stashes, replacements, prefetches and bisection refs are not read." .
+
+code:parent a owl:ObjectProperty ;
+    rdfs:label "parent" ;
+    rdfs:comment "From a commit to a parent it names, in the commit's order; none for a shallow boundary, whose parents the clone does not hold." ;
+    rdfs:range code:Commit .
+
+code:authoredBy a owl:ObjectProperty ;
+    rdfs:label "authored by" ;
+    rdfs:comment "From a commit to its author, hashed after the repository's .mailmap." ;
+    rdfs:range code:Person .
+
+code:committedBy a owl:ObjectProperty ;
+    rdfs:label "committed by" ;
+    rdfs:comment "From a commit to its committer, hashed after the repository's .mailmap." ;
+    rdfs:range code:Person .
+
+code:tip a owl:ObjectProperty ;
+    rdfs:label "tip" ;
+    rdfs:comment "From a ref to the commit it names, through any tags; absent when it names a tree or a blob." ;
+    rdfs:range code:Commit .
+
+code:refOf a owl:ObjectProperty ;
+    rdfs:label "ref of" ;
+    rdfs:comment "From a ref to the project whose repository holds it." .
+
+code:builtAs a owl:ObjectProperty ;
+    rdfs:label "built as" ;
+    rdfs:comment "From the commit whose tree the build read (HEAD) to the build." .
+
+code:subject a owl:DatatypeProperty ;
+    rdfs:label "subject" ;
+    rdfs:comment "A commit message's first line, people replaced by their tokens as in code:text." ;
+    rdfs:range xsd:string .
+
+code:committedAt a owl:DatatypeProperty ;
+    rdfs:label "committed at" ;
+    rdfs:comment "The committer's date, with the offset the commit records (+00:00 for UTC)." ;
+    rdfs:range xsd:dateTime .
+
+code:refName a owl:DatatypeProperty ;
+    rdfs:label "ref name" ;
+    rdfs:comment "A ref's full name, such as refs/heads/main, or HEAD." ;
+    rdfs:range xsd:string .
+
+code:shallowBoundary a owl:DatatypeProperty ;
+    rdfs:label "shallow boundary" ;
+    rdfs:comment "True on a commit whose parents a shallow clone does not hold; stated only when true." ;
+    rdfs:range xsd:boolean .
+
+code:commitsFound a owl:DatatypeProperty ;
+    rdfs:label "commits found" ;
+    rdfs:comment "Commits git's own walk (rev-list --count) reaches from HEAD and the refs read." ;
+    rdfs:range xsd:integer .
+
+code:commitsKept a owl:DatatypeProperty ;
+    rdfs:label "commits kept" ;
+    rdfs:comment "Commit nodes written: those read and listed by git." ;
+    rdfs:range xsd:integer .
+
+code:lossyMessages a owl:DatatypeProperty ;
+    rdfs:label "lossy messages" ;
+    rdfs:comment "Messages not read exactly: bytes that are not UTF-8, or an encoding other than UTF-8 and ISO-8859-1, read with each invalid sequence replaced by U+FFFD." ;
+    rdfs:range xsd:integer .
+
+code:MergeRequest a owl:Class ;
+    rdfs:label "merge request" ;
+    rdfs:comment "A merge request a commit message names in a form git holds, by its number: every commit merged as it, its titles and forms, and for a merge commit the commits its second parent brings. Its IRI is mr/<number>. Read from git alone, never from a forge." .
+
+code:MergeRequestForm a owl:Class ;
+    rdfs:label "merge request form" ;
+    rdfs:comment "How a commit message names a merge request." .
+
+code:SquashSubject a owl:NamedIndividual, code:MergeRequestForm ;
+    rdfs:label "squash subject" ;
+    rdfs:comment "A subject ending (#N), as a squash or rebase merge writes it; the title is the subject before (#N)." .
+
+code:MergePullRequest a owl:NamedIndividual, code:MergeRequestForm ;
+    rdfs:label "merge pull request" ;
+    rdfs:comment "A merge commit whose subject starts Merge pull request #N from; the title is the first non-empty line after the subject." .
+
+code:GitLabMergeRequest a owl:NamedIndividual, code:MergeRequestForm ;
+    rdfs:label "GitLab merge request" ;
+    rdfs:comment "A merge commit with a line See merge request <path>!N; the title is the first non-empty line after the subject, unless it is that line." .
+
+code:mergedAs a owl:ObjectProperty ;
+    rdfs:label "merged as" ;
+    rdfs:comment "From a merge request to a commit whose message names it; one request may be merged as several commits, such as a cherry-pick." ;
+    rdfs:range code:Commit .
+
+code:includesCommit a owl:ObjectProperty ;
+    rdfs:label "includes commit" ;
+    rdfs:comment "From a merge request merged by a merge commit to a commit its second parent reaches and its first parent does not, among the commits read; none past a shallow boundary." ;
+    rdfs:range code:Commit .
+
+code:form a owl:ObjectProperty ;
+    rdfs:label "form" ;
+    rdfs:comment "From a merge request to each form its commits name it in." ;
+    rdfs:range code:MergeRequestForm .
+
+code:number a owl:DatatypeProperty ;
+    rdfs:label "number" ;
+    rdfs:comment "A merge request's number, as its commits name it." ;
+    rdfs:range xsd:integer .
+
+code:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:comment "A merge request's title as its commits state it, people replaced by their tokens; absent when no commit states one." ;
+    rdfs:range xsd:string .
+
+code:mergeRequests a owl:DatatypeProperty ;
+    rdfs:label "merge requests" ;
+    rdfs:comment "Merge request nodes written: those whose commits git's messages agree on." ;
+    rdfs:range xsd:integer .
+
+code:Trailer a owl:Class ;
+    rdfs:label "trailer" ;
+    rdfs:comment "A commit's trailer whose key ends -by and is none of the keys with their own link (as Assisted-by or Approved-by), when it names someone: its key as written and the people it names. Its IRI is commit/<id>/trailer/<n>, n its place among the commit's trailers from 1." .
+
+code:trailerPerson a owl:ObjectProperty ;
+    rdfs:label "trailer person" ;
+    rdfs:comment "From a commit to a trailer node of its own, for a -by key without its own link." ;
+    rdfs:range code:Trailer .
+
+code:person a owl:ObjectProperty ;
+    rdfs:label "person" ;
+    rdfs:comment "From a trailer node to a person its value names." ;
+    rdfs:range code:Person .
+
+code:trailerKey a owl:DatatypeProperty ;
+    rdfs:label "trailer key" ;
+    rdfs:comment "A trailer's key, as the message writes it (as Assisted-by)." ;
+    rdfs:range xsd:string .
+
+code:signedOffBy a owl:ObjectProperty ;
+    rdfs:label "signed off by" ;
+    rdfs:comment "From a commit to a person a Signed-off-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:coAuthoredBy a owl:ObjectProperty ;
+    rdfs:label "co-authored by" ;
+    rdfs:comment "From a commit to a person a Co-authored-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:reviewedBy a owl:ObjectProperty ;
+    rdfs:label "reviewed by" ;
+    rdfs:comment "From a commit to a person a Reviewed-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:ackedBy a owl:ObjectProperty ;
+    rdfs:label "acked by" ;
+    rdfs:comment "From a commit to a person a Acked-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:testedBy a owl:ObjectProperty ;
+    rdfs:label "tested by" ;
+    rdfs:comment "From a commit to a person a Tested-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:reportedBy a owl:ObjectProperty ;
+    rdfs:label "reported by" ;
+    rdfs:comment "From a commit to a person a Reported-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:suggestedBy a owl:ObjectProperty ;
+    rdfs:label "suggested by" ;
+    rdfs:comment "From a commit to a person a Suggested-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:helpedBy a owl:ObjectProperty ;
+    rdfs:label "helped by" ;
+    rdfs:comment "From a commit to a person a Helped-by trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:cc a owl:ObjectProperty ;
+    rdfs:label "cc" ;
+    rdfs:comment "From a commit to a person a Cc trailer names (the key in any case), hashed as the text's token is." ;
+    rdfs:range code:Person .
+
+code:Tag a owl:Class ;
+    rdfs:label "tag" ;
+    rdfs:comment "An annotated tag: the tag object a tag ref names, its whole message (a signature included, people replaced by their tokens) and its tagger. A tag of a tag is its outer object. Its IRI is tag/<name>; a lightweight tag is a ref alone." .
+
+code:tagObject a owl:ObjectProperty ;
+    rdfs:label "tag object" ;
+    rdfs:comment "From a tag ref to the annotated tag it names." ;
+    rdfs:range code:Tag .
+
+code:tags a owl:ObjectProperty ;
+    rdfs:label "tags" ;
+    rdfs:comment "From an annotated tag to the commit it tags, through any tags; absent for a tag of a tree or a blob." ;
+    rdfs:range code:Commit .
+
+code:taggedBy a owl:ObjectProperty ;
+    rdfs:label "tagged by" ;
+    rdfs:comment "From an annotated tag to its tagger, after the mailmap; absent when the tag names no tagger." ;
+    rdfs:range code:Person .
+
+code:Note a owl:Class ;
+    rdfs:label "note" ;
+    rdfs:comment "A note a notes ref holds about one object (git notes): its text, people replaced by their tokens; no text when the clone lacks its blob. Its IRI is note/<notes ref>/<object id>." .
+
+code:annotates a owl:ObjectProperty ;
+    rdfs:label "annotates" ;
+    rdfs:comment "From a note to the commit it is about, when that commit is among those read; otherwise the note states code:unlinkedBecause code:NotInHistory." ;
+    rdfs:range code:Commit .
+
+code:inNotesRef a owl:ObjectProperty ;
+    rdfs:label "in notes ref" ;
+    rdfs:comment "From a note to the notes ref that holds it." ;
+    rdfs:range code:Ref .
+
+code:tagsFound a owl:DatatypeProperty ;
+    rdfs:label "tags found" ;
+    rdfs:comment "Tag objects git's tag refs name (for-each-ref)." ;
+    rdfs:range xsd:integer .
+
+code:tagsKept a owl:DatatypeProperty ;
+    rdfs:label "tags kept" ;
+    rdfs:comment "Tag nodes written: those whose ref names a tag object in git." ;
+    rdfs:range xsd:integer .
+
+code:notesFound a owl:DatatypeProperty ;
+    rdfs:label "notes found" ;
+    rdfs:comment "Notes git lists (notes list) for the notes refs read; none for a notes ref whose trees a partial clone lacks." ;
+    rdfs:range xsd:integer .
+
+code:notesKept a owl:DatatypeProperty ;
+    rdfs:label "notes kept" ;
+    rdfs:comment "Note nodes written: those git lists with the same blob." ;
+    rdfs:range xsd:integer .
+
+code:touched a owl:ObjectProperty ;
+    rdfs:label "touched" ;
+    rdfs:comment "From a commit to a file of the built commit it changed, against its first parent (a root against nothing), as git log --name-status --no-renames lists the paths: the graph's File, or a TextFile when the graph holds none. A path the built commit does not hold as a file is no link. None from a shallow boundary." .
+
+code:touchedUnread a owl:DatatypeProperty ;
+    rdfs:label "touched unread" ;
+    rdfs:comment "Commits written whose touched paths were not read: shallow boundaries, or every commit when a partial clone lacks trees." ;
+    rdfs:range xsd:integer .
+
+# ---- Documents ----------------------------------------------------------------
+
+code:DocumentSection a owl:Class ;
+    rdfs:label "document section" ;
+    rdfs:comment "A part of a document of the built commit (markdown, reStructuredText, AsciiDoc, plain text, or a README, LICENSE and the like): from a heading to the line before the next heading of any level, or the text before the first heading when it is not blank. A document's sections hold all its bytes but a blank prefix. Its code:text is the section as written, heading line included, people replaced by their tokens." .
+
+code:heading a owl:DatatypeProperty ;
+    rdfs:label "heading" ;
+    rdfs:comment "A section's heading, without its markers (#, an underline, an overline, =), people replaced by their tokens. None for the text before a document's first heading." ;
+    rdfs:range xsd:string .
+
+code:level a owl:DatatypeProperty ;
+    rdfs:label "level" ;
+    rdfs:comment "A heading's level: the number of # in markdown, 1 for a = underline and 2 for a - underline; in reStructuredText each adornment style (a character, with or without an overline) in the order the styles first appear; the number of = in AsciiDoc." ;
+    rdfs:range xsd:integer .
+
+code:documentsRead a owl:DatatypeProperty ;
+    rdfs:label "documents read" ;
+    rdfs:comment "Documents of the built commit read, whatever languages the build reads: blobs the repository holds whose names make them documents." ;
+    rdfs:range xsd:integer .
+
+code:sectionsFound a owl:DatatypeProperty ;
+    rdfs:label "sections found" ;
+    rdfs:comment "Sections the checker's own reading of the headings finds in the documents read." ;
+    rdfs:range xsd:integer .
+
+code:sectionsKept a owl:DatatypeProperty ;
+    rdfs:label "sections kept" ;
+    rdfs:comment "DocumentSection nodes written: those whose heading, level, lines, bytes and text the checker derives again." ;
+    rdfs:range xsd:integer .
+
+# ---- Mentions -----------------------------------------------------------------
+
+code:Mention a owl:Class ;
+    rdfs:label "mention" ;
+    rdfs:comment "A name or a path a text writes, outside fenced blocks. A name is in a code span (one or two backticks, on one line): identifiers joined by . or ::, with an optional @ before and () after. A bare name resolves only in its text's own scope (a comment's file, and first the parameters of the function it documents or sits inside); a qualified one anywhere, as Owner.member (or Owner::member) or, written with dots alone, as a Python module path from the repository root. A path is a code span that is wholly one, or a run in plain text with a / and a final . extension, not part of a URL, a scheme or an address, optionally followed by :line or :line-line; it resolves to the built commit's file with that path from the root. In a document a bare name has no scope (code:NoScope), and a path resolves from the root and from the document's folder, after . and ..; in a commit message names and paths resolve among the files the commit touched that the built commit holds, at the built commit (code:resolvedAt). Exactly one candidate links; more is code:AmbiguousMention, none code:NoMatch." .
+
+code:AmbiguousMention a owl:NamedIndividual, code:UnlinkedReason ;
+    rdfs:label "ambiguous mention" ;
+    rdfs:comment "More than one candidate in the mention's scope has its name; code:candidateCount says how many. None of them is linked." .
+code:NoMatch a owl:NamedIndividual, code:UnlinkedReason ;
+    rdfs:label "no match" ;
+    rdfs:comment "Nothing in the mention's scope has its name (imports, impl blocks, comments and parameters of other functions are no candidates), or no file of the built commit has its path." .
+code:NoScope a owl:NamedIndividual, code:UnlinkedReason ;
+    rdfs:label "no scope" ;
+    rdfs:comment "The mention's name is bare and its text has no scope to read it in: a document's section, or a commit whose touched files were not read (a shallow clone's boundary). Nothing is linked." .
+
+code:mentions a owl:ObjectProperty ;
+    rdfs:label "mentions" ;
+    rdfs:comment "From a mention to the one entity or file its name resolves to in its scope." .
+
+code:mentionIn a owl:ObjectProperty ;
+    rdfs:label "mention in" ;
+    rdfs:comment "From a mention to the narrative whose text holds it." .
+
+code:resolvedAt a owl:ObjectProperty ;
+    rdfs:label "resolved at" ;
+    rdfs:comment "From a commit message's mention to the built commit, whose code and files it was resolved against: what the commit names may since have moved or gone, and a namesake in another file the commit touched may then be the one linked." .
+
+code:mentionsLine a owl:DatatypeProperty ;
+    rdfs:label "mentions line" ;
+    rdfs:comment "The first line a path mention names, as written after its path (:12 or :3-5), 1-based." ;
+    rdfs:range xsd:integer .
+
+code:mentionsEndLine a owl:DatatypeProperty ;
+    rdfs:label "mentions end line" ;
+    rdfs:comment "The last line a path mention names: the second number of :3-5, or the first again." ;
+    rdfs:range xsd:integer .
+
+code:candidateCount a owl:DatatypeProperty ;
+    rdfs:label "candidate count" ;
+    rdfs:comment "How many distinct candidates in scope have an ambiguous mention's name." ;
+    rdfs:range xsd:integer .
+
+code:startOffset a owl:DatatypeProperty ;
+    rdfs:label "start offset" ;
+    rdfs:comment "Where a mention starts in its narrative's code:text, in bytes: the first byte of the name, an @ included, the backticks not." ;
+    rdfs:range xsd:integer .
+
+code:endOffset a owl:DatatypeProperty ;
+    rdfs:label "end offset" ;
+    rdfs:comment "Where a mention ends in its narrative's code:text, in bytes, exclusive: after a () that follows the name." ;
+    rdfs:range xsd:integer .
+
+code:mentionsFound a owl:DatatypeProperty ;
+    rdfs:label "mentions found" ;
+    rdfs:comment "Names and paths the checker's own reading finds in the texts." ;
+    rdfs:range xsd:integer .
+
+code:mentionsKept a owl:DatatypeProperty ;
+    rdfs:label "mentions kept" ;
+    rdfs:comment "Mention nodes written: those whose span, text and target or reason the checker derives again." ;
+    rdfs:range xsd:integer .
+
+code:mentionsLinked a owl:DatatypeProperty ;
+    rdfs:label "mentions linked" ;
+    rdfs:comment "Mentions written that link with code:mentions." ;
+    rdfs:range xsd:integer .

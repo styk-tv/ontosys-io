@@ -1,0 +1,9171 @@
+{
+ "version": "0.22.3",
+ "commit": "690b0e4cc0f44b524acebca716429a49ae789583",
+ "built": "2026-12-21T06:13:59.895335+00:00",
+ "iriBase": "http://example.org/data/project/ontosys/file/",
+ "graphBytes": 31490769,
+ "complexityBytes": 32241336,
+ "narrativesBytes": 3167117,
+ "triples": 369008,
+ "graphSha256": "42734cbf9124081a4aafb841bbcb48b1da08ba8e1c69dd773b2ca3a6e4735b7d",
+ "complexitySha256": "04448c3494e9788bc8cd65f525856be9ad3e565f801cb670ce8a53d7805a85d1",
+ "inputsSha256": "36fcbc1f323a99178578b5a009a29f9fa5db10e4a7899647a10bb3d5e64799cc",
+ "phases": [
+  {
+   "phase": "parse",
+   "ms": 380,
+   "peak_mb": 104
+  },
+  {
+   "phase": "tier a",
+   "ms": 711,
+   "peak_mb": 173
+  },
+  {
+   "phase": "c model",
+   "ms": 0,
+   "peak_mb": 174
+  },
+  {
+   "phase": "resolve calls",
+   "ms": 125,
+   "peak_mb": 202
+  },
+  {
+   "phase": "links and members",
+   "ms": 125,
+   "peak_mb": 270
+  },
+  {
+   "phase": "sort graph",
+   "ms": 112,
+   "peak_mb": 376
+  },
+  {
+   "phase": "write graph",
+   "ms": 158,
+   "peak_mb": 376
+  },
+  {
+   "phase": "complexity",
+   "ms": 378,
+   "peak_mb": 415
+  },
+  {
+   "phase": "closure",
+   "ms": 60,
+   "peak_mb": 415
+  },
+  {
+   "phase": "docs",
+   "ms": 14,
+   "peak_mb": 474
+  },
+  {
+   "phase": "narratives",
+   "ms": 892,
+   "peak_mb": 474
+  }
+ ],
+ "types": [
+  [
+   "https://ontosys.io/ns/code#Blocker",
+   16252
+  ],
+  [
+   "http://codeontology.org/ontology/Parameter",
+   4220
+  ],
+  [
+   "https://ontosys.io/ns/code#Comment",
+   3511
+  ],
+  [
+   "https://ontosys.io/ns/code#GrowthEstimate",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#AnalysedFunction",
+   3176
+  ],
+  [
+   "http://codeontology.org/ontology/Function",
+   3154
+  ],
+  [
+   "https://ontosys.io/ns/code#Mention",
+   1867
+  ],
+  [
+   "http://codeontology.org/ontology/Field",
+   1754
+  ],
+  [
+   "https://ontosys.io/ns/code#Loop",
+   1441
+  ],
+  [
+   "https://ontosys.io/ns/code#ExternalSymbol",
+   1201
+  ],
+  [
+   "http://example.org/code/Import",
+   845
+  ],
+  [
+   "http://example.org/code/Struct",
+   366
+  ],
+  [
+   "http://example.org/code/EnumVariant",
+   364
+  ],
+  [
+   "http://example.org/code/Constant",
+   343
+  ],
+  [
+   "http://example.org/code/Implementation",
+   283
+  ],
+  [
+   "http://codeontology.org/ontology/Module",
+   211
+  ],
+  [
+   "http://codeontology.org/ontology/File",
+   170
+  ],
+  [
+   "https://ontosys.io/ns/code#Finding",
+   143
+  ],
+  [
+   "http://example.org/code/LifetimeParameter",
+   142
+  ],
+  [
+   "https://ontosys.io/ns/code#DocumentSection",
+   116
+  ],
+  [
+   "http://example.org/code/TypeParameter",
+   85
+  ],
+  [
+   "http://example.org/code/Enum",
+   78
+  ],
+  [
+   "https://ontosys.io/ns/code#TextFile",
+   58
+  ],
+  [
+   "https://ontosys.io/ns/c#Function",
+   49
+  ],
+  [
+   "http://example.org/code/TypeAlias",
+   27
+  ],
+  [
+   "http://example.org/code/Trait",
+   25
+  ],
+  [
+   "http://example.org/code/StaticVariable",
+   18
+  ],
+  [
+   "https://ontosys.io/ns/code#CallCycle",
+   16
+  ],
+  [
+   "https://ontosys.io/ns/code#UnreadExtension",
+   15
+  ],
+  [
+   "http://example.org/code/Variable",
+   11
+  ],
+  [
+   "https://ontosys.io/ns/c#ExternalSymbol",
+   10
+  ],
+  [
+   "http://example.org/code/AssociatedType",
+   9
+  ],
+  [
+   "https://ontosys.io/ns/c#Macro",
+   5
+  ],
+  [
+   "https://ontosys.io/ns/c#SourceFile",
+   5
+  ],
+  [
+   "https://ontosys.io/ns/c#SystemHeader",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/code#Person",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/code#Ref",
+   2
+  ],
+  [
+   "http://usefulinc.com/ns/doap#Project",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#Build",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#NarrativesRead",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#GoModule",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#Commit",
+   1
+  ]
+ ],
+ "predicates": [
+  [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+   43157
+  ],
+  [
+   "https://ontosys.io/ns/code#calls",
+   27293
+  ],
+  [
+   "https://ontosys.io/ns/code#startLine",
+   17835
+  ],
+  [
+   "https://ontosys.io/ns/code#blockerText",
+   16252
+  ],
+  [
+   "https://ontosys.io/ns/code#reason",
+   16252
+  ],
+  [
+   "https://ontosys.io/ns/code#hasBlocker",
+   16252
+  ],
+  [
+   "http://www.w3.org/2000/01/rdf-schema#label",
+   12250
+  ],
+  [
+   "https://ontosys.io/ns/code#sizeExpression",
+   11738
+  ],
+  [
+   "https://ontosys.io/ns/code#inFile",
+   11169
+  ],
+  [
+   "http://example.org/code/endLine",
+   11115
+  ],
+  [
+   "http://example.org/code/startLine",
+   11115
+  ],
+  [
+   "https://ontosys.io/ns/code#assumptionText",
+   8605
+  ],
+  [
+   "http://example.org/code/filePath",
+   7717
+  ],
+  [
+   "http://example.org/code/startColumn",
+   7488
+  ],
+  [
+   "https://ontosys.io/ns/code#blockedBy",
+   6416
+  ],
+  [
+   "http://example.org/code/visibility",
+   5942
+  ],
+  [
+   "https://ontosys.io/ns/code#text",
+   5495
+  ],
+  [
+   "http://example.org/code/typeAnnotation",
+   5288
+  ],
+  [
+   "https://ontosys.io/ns/code#blockedCallee",
+   4953
+  ],
+  [
+   "http://codeontology.org/ontology/hasParameter",
+   4220
+  ],
+  [
+   "https://ontosys.io/ns/code#endByte",
+   3627
+  ],
+  [
+   "https://ontosys.io/ns/code#blob",
+   3627
+  ],
+  [
+   "https://ontosys.io/ns/code#startByte",
+   3627
+  ],
+  [
+   "https://ontosys.io/ns/code#position",
+   3511
+  ],
+  [
+   "https://ontosys.io/ns/code#assumes",
+   3232
+  ],
+  [
+   "https://ontosys.io/ns/code#catalogVersion",
+   3177
+  ],
+  [
+   "https://ontosys.io/ns/code#maxNesting",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#loopCount",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#selfCalls",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#cyclomatic",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#maxLoopNesting",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#lowerClass",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#definitionSha256",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#estimates",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#cognitive",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#statementCount",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#fanIn",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#fanOut",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#externalCallCount",
+   3176
+  ],
+  [
+   "https://ontosys.io/ns/code#basis",
+   3176
+  ],
+  [
+   "http://codeontology.org/ontology/hasMethod",
+   3154
+  ],
+  [
+   "http://example.org/code/isAsync",
+   3154
+  ],
+  [
+   "http://example.org/code/isUnsafe",
+   3032
+  ],
+  [
+   "http://example.org/code/isConst",
+   3009
+  ],
+  [
+   "http://example.org/code/documentation",
+   2510
+  ],
+  [
+   "https://ontosys.io/ns/code#documents",
+   2503
+  ],
+  [
+   "https://ontosys.io/ns/code#commentsInside",
+   2266
+  ],
+  [
+   "https://ontosys.io/ns/code#endOffset",
+   1867
+  ],
+  [
+   "https://ontosys.io/ns/code#mentionIn",
+   1867
+  ],
+  [
+   "https://ontosys.io/ns/code#startOffset",
+   1867
+  ],
+  [
+   "https://ontosys.io/ns/code#transitiveLoopDepth",
+   1844
+  ],
+  [
+   "http://example.org/code/returnType",
+   1810
+  ],
+  [
+   "http://codeontology.org/ontology/hasField",
+   1754
+  ],
+  [
+   "https://ontosys.io/ns/code#baseType",
+   1655
+  ],
+  [
+   "https://ontosys.io/ns/code#inFunction",
+   1584
+  ],
+  [
+   "https://ontosys.io/ns/code#boundClass",
+   1441
+  ],
+  [
+   "https://ontosys.io/ns/code#loopDepth",
+   1441
+  ],
+  [
+   "https://ontosys.io/ns/code#boundExpression",
+   1413
+  ],
+  [
+   "https://ontosys.io/ns/code#unlinkedBecause",
+   1361
+  ],
+  [
+   "http://example.org/code/hasAttribute",
+   1252
+  ],
+  [
+   "http://example.org/code/importPath",
+   845
+  ],
+  [
+   "http://example.org/code/hasImport",
+   845
+  ],
+  [
+   "http://example.org/code/isSelfParameter",
+   825
+  ],
+  [
+   "https://ontosys.io/ns/code#typeShape",
+   728
+  ],
+  [
+   "http://example.org/code/isReference",
+   713
+  ],
+  [
+   "https://ontosys.io/ns/code#mentions",
+   523
+  ],
+  [
+   "https://ontosys.io/ns/code#degree",
+   519
+  ],
+  [
+   "https://ontosys.io/ns/code#upperClass",
+   519
+  ],
+  [
+   "https://ontosys.io/ns/code#importedName",
+   401
+  ],
+  [
+   "http://example.org/code/isTupleStruct",
+   383
+  ],
+  [
+   "https://ontosys.io/ns/code#typeRef",
+   377
+  ],
+  [
+   "https://ontosys.io/ns/code#candidates",
+   374
+  ],
+  [
+   "http://example.org/code/hasStruct",
+   366
+  ],
+  [
+   "http://example.org/code/variantIndex",
+   364
+  ],
+  [
+   "http://example.org/code/hasVariant",
+   364
+  ],
+  [
+   "https://ontosys.io/ns/code#initializer",
+   360
+  ],
+  [
+   "http://example.org/code/forType",
+   283
+  ],
+  [
+   "http://example.org/code/isMutable",
+   241
+  ],
+  [
+   "http://example.org/code/hasFile",
+   233
+  ],
+  [
+   "https://ontosys.io/ns/code#touched",
+   233
+  ],
+  [
+   "http://example.org/code/hasTypeParameter",
+   227
+  ],
+  [
+   "http://example.org/code/position",
+   227
+  ],
+  [
+   "http://example.org/code/hasSubmodule",
+   211
+  ],
+  [
+   "http://example.org/code/isGlobImport",
+   184
+  ],
+  [
+   "http://example.org/code/language",
+   170
+  ],
+  [
+   "https://ontosys.io/ns/code#evidenceText",
+   143
+  ],
+  [
+   "https://ontosys.io/ns/code#findingKind",
+   143
+  ],
+  [
+   "http://example.org/code/implements",
+   141
+  ],
+  [
+   "https://ontosys.io/ns/code#level",
+   113
+  ],
+  [
+   "https://ontosys.io/ns/code#heading",
+   113
+  ],
+  [
+   "https://ontosys.io/ns/code#typeVia",
+   83
+  ],
+  [
+   "http://example.org/code/hasEnum",
+   78
+  ],
+  [
+   "https://ontosys.io/ns/code#inCallCycle",
+   55
+  ],
+  [
+   "https://ontosys.io/ns/c#definedIn",
+   54
+  ],
+  [
+   "https://ontosys.io/ns/c#endLine",
+   54
+  ],
+  [
+   "https://ontosys.io/ns/c#complexity",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#bodyHash",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#statementCount",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#startLine",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#parameters",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#signature",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#returnType",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#isStatic",
+   49
+  ],
+  [
+   "https://ontosys.io/ns/c#arity",
+   49
+  ],
+  [
+   "http://example.org/code/isUnitStruct",
+   45
+  ],
+  [
+   "http://example.org/code/typeBound",
+   33
+  ],
+  [
+   "https://ontosys.io/ns/code#precedes",
+   32
+  ],
+  [
+   "http://example.org/code/importAlias",
+   28
+  ],
+  [
+   "http://example.org/code/aliasedType",
+   27
+  ],
+  [
+   "https://ontosys.io/ns/code#kind",
+   26
+  ],
+  [
+   "http://example.org/code/hasTrait",
+   25
+  ],
+  [
+   "https://ontosys.io/ns/c#calls",
+   23
+  ],
+  [
+   "https://ontosys.io/ns/code#exactForm",
+   18
+  ],
+  [
+   "https://ontosys.io/ns/code#memberCount",
+   16
+  ],
+  [
+   "https://ontosys.io/ns/code#fileCount",
+   15
+  ],
+  [
+   "https://ontosys.io/ns/code#notRead",
+   15
+  ],
+  [
+   "https://ontosys.io/ns/code#extension",
+   15
+  ],
+  [
+   "https://ontosys.io/ns/code#candidateCount",
+   13
+  ],
+  [
+   "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+   9
+  ],
+  [
+   "https://ontosys.io/ns/code#hasAssociatedType",
+   9
+  ],
+  [
+   "http://example.org/code/defaultType",
+   9
+  ],
+  [
+   "https://ontosys.io/ns/code#readsLanguage",
+   6
+  ],
+  [
+   "https://ontosys.io/ns/code#docEndLine",
+   6
+  ],
+  [
+   "https://ontosys.io/ns/code#docStartLine",
+   6
+  ],
+  [
+   "https://ontosys.io/ns/code#base",
+   6
+  ],
+  [
+   "https://ontosys.io/ns/c#line",
+   5
+  ],
+  [
+   "https://ontosys.io/ns/c#macroParameters",
+   5
+  ],
+  [
+   "https://ontosys.io/ns/c#value",
+   5
+  ],
+  [
+   "https://ontosys.io/ns/c#path",
+   5
+  ],
+  [
+   "https://ontosys.io/ns/c#parseErrors",
+   5
+  ],
+  [
+   "https://ontosys.io/ns/code#isOptional",
+   4
+  ],
+  [
+   "https://ontosys.io/ns/code#resolvesTo",
+   3
+  ],
+  [
+   "https://ontosys.io/ns/code#refName",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/code#inModule",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/code#mentionsPerson",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/c#includes",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/code#tip",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/code#refOf",
+   2
+  ],
+  [
+   "https://ontosys.io/ns/code#ofBuild",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#initializerTruncated",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#sectionsFound",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#mentionsLine",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#touchedUnread",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#mentionsLinked",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#filesRead",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#modulePath",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#linksFailed",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#lossyFiles",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#commentsFound",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#committedAt",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#build",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#builtAs",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#sectionsKept",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#tagsFound",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#graphSha256",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#commit",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#workingTreeDirty",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#documentsRead",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#blobsMissing",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#ontosysCommit",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#shallow",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#mergeRequests",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#mentionsKept",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#mentionsEndLine",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#commitsKept",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#complexitySha256",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#lossyMessages",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#ontosysDirty",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#notesFound",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#commentsKept",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#inputsSha256",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#committedBy",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#redactEmails",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#filesFailed",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#authoredBy",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#cParseErrorNodes",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#unlinkedCount",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#notesKept",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#subject",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#textsDiffering",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#mentionsFound",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#filesParsed",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#islands",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#ontosysVersion",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#tagsKept",
+   1
+  ],
+  [
+   "https://ontosys.io/ns/code#commitsFound",
+   1
+  ]
+ ],
+ "files": [
+  {
+   "path": "cli/src/main.rs",
+   "lang": "rust",
+   "area": "cli/src"
+  },
+  {
+   "path": "cli/src/term.rs",
+   "lang": "rust",
+   "area": "cli/src"
+  },
+  {
+   "path": "cli/tests/build_journal.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/build_provenance.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/c_build.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/closure.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/common/mod.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/cpp_headers.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/docs_links.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/fixtures/members/js/spec.js",
+   "lang": "javascript",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/go_build.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/go_diff.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/impact.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/js_build.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/meaning.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/members.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/narratives.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/py_build.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/py_diff.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/query_store.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/rs_build.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/survey_rebuild.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/term_cases.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "cli/tests/vocabulary.rs",
+   "lang": "rust",
+   "area": "cli/tests"
+  },
+  {
+   "path": "lib/js/js/api.js",
+   "lang": "javascript",
+   "area": "lib/js"
+  },
+  {
+   "path": "lib/js/src/lib.rs",
+   "lang": "rust",
+   "area": "lib/js"
+  },
+  {
+   "path": "lib/js/test/memory-build.test.mjs",
+   "lang": "javascript",
+   "area": "lib/js"
+  },
+  {
+   "path": "lib/js/test/memory.test.mjs",
+   "lang": "javascript",
+   "area": "lib/js"
+  },
+  {
+   "path": "lib/python/ontosys/__init__.py",
+   "lang": "python",
+   "area": "lib/python"
+  },
+  {
+   "path": "lib/python/src/lib.rs",
+   "lang": "rust",
+   "area": "lib/python"
+  },
+  {
+   "path": "lib/python/tests/test_ontosys.py",
+   "lang": "python",
+   "area": "lib/python"
+  },
+  {
+   "path": "lib/rust/build.rs",
+   "lang": "rust",
+   "area": "lib/rust/build.rs"
+  },
+  {
+   "path": "lib/rust/examples/ingest_repo.rs",
+   "lang": "rust",
+   "area": "lib/rust/examples"
+  },
+  {
+   "path": "lib/rust/examples/oxi_probe.rs",
+   "lang": "rust",
+   "area": "lib/rust/examples"
+  },
+  {
+   "path": "lib/rust/examples/ts_probe.rs",
+   "lang": "rust",
+   "area": "lib/rust/examples"
+  },
+  {
+   "path": "lib/rust/examples/ts_region.rs",
+   "lang": "rust",
+   "area": "lib/rust/examples"
+  },
+  {
+   "path": "lib/rust/examples/type_state_demo.rs",
+   "lang": "rust",
+   "area": "lib/rust/examples"
+  },
+  {
+   "path": "lib/rust/src/capabilities/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/capabilities"
+  },
+  {
+   "path": "lib/rust/src/clock.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/clock"
+  },
+  {
+   "path": "lib/rust/src/closure.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/closure"
+  },
+  {
+   "path": "lib/rust/src/commands/build.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/clean.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/diff.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/export.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/history.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/impact.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/init.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/meaning.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/query.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/stats.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/store.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/survey.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/commands/watch.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/commands"
+  },
+  {
+   "path": "lib/rust/src/complexity/catalog.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/claims.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/cost.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/engine.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/estimate.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/findings.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/go_calls.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/join.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/js_calls.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/js_scan.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/loops.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/model.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/output.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/profiles/c.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/profiles/go.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/profiles/js.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/profiles/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/profiles/python.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/profiles/rust.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/py_calls.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/py_scan.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/rdf.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/rs_calls.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/rs_scan.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/scan.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/complexity/tier_b.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/complexity"
+  },
+  {
+   "path": "lib/rust/src/graph/build_node.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/builder.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/docs_builder.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/go_members.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/js_members.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/py_members.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/rs_members.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/graph/store.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/graph"
+  },
+  {
+   "path": "lib/rust/src/journal.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/journal"
+  },
+  {
+   "path": "lib/rust/src/lang_c/headers.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/lang_c"
+  },
+  {
+   "path": "lib/rust/src/lang_c/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/lang_c"
+  },
+  {
+   "path": "lib/rust/src/lang_c/prepass.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/lang_c"
+  },
+  {
+   "path": "lib/rust/src/lang_c/rdf.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/lang_c"
+  },
+  {
+   "path": "lib/rust/src/narratives/check.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/count.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/delimiter.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/documents.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/documents_check.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/facts.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/git.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/history.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/history_check.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/jsonld.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/kinds.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/link.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/mentions.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/mentions_check.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/people.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/runs.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/syntax.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/narratives/testrepo.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/narratives"
+  },
+  {
+   "path": "lib/rust/src/ontology/declared.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/ontology/entities.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/ontology/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/ontology/namespaces.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/ontology/properties.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/ontology/redact.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/ontology/strict.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/ontology/triples.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/ontology"
+  },
+  {
+   "path": "lib/rust/src/parser/ast_node.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/comment_extractor.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/go_parser.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/markdown_parser.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/python_parser.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/rust_parser.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/typescript_parser.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/parser/visitor.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/parser"
+  },
+  {
+   "path": "lib/rust/src/pipeline/builder.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/pipeline"
+  },
+  {
+   "path": "lib/rust/src/pipeline/mod.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/pipeline"
+  },
+  {
+   "path": "lib/rust/src/pipeline/states.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/pipeline"
+  },
+  {
+   "path": "lib/rust/src/report.rs",
+   "lang": "rust",
+   "area": "lib/rust/src/report"
+  },
+  {
+   "path": "lib/rust/tests/fixtures/complexity/fixtures.js",
+   "lang": "javascript",
+   "area": "lib/rust/tests"
+  },
+  {
+   "path": "lib/rust/tests/fixtures/complexity/fixtures.py",
+   "lang": "python",
+   "area": "lib/rust/tests"
+  },
+  {
+   "path": "lib/rust/tests/fixtures/complexity/fixtures.rs",
+   "lang": "rust",
+   "area": "lib/rust/tests"
+  },
+  {
+   "path": "lib/rust/tests/fixtures/complexity/fixtures.ts",
+   "lang": "typescript",
+   "area": "lib/rust/tests"
+  },
+  {
+   "path": "lib/rust/tests/fixtures/complexity/probes.js",
+   "lang": "javascript",
+   "area": "lib/rust/tests"
+  },
+  {
+   "path": "lib/rust/tests/fixtures/complexity/probes.py",
+   "lang": "python",
+   "area": "lib/rust/tests"
+  },
+  {
+   "path": "lib/rust/tests/fixtures/complexity/probes.rs",
+   "lang": "rust",
+   "area": "lib/rust/tests"
+  },
+  {
+   "path": "tests/parity/run.mjs",
+   "lang": "javascript",
+   "area": "tests/parity"
+  },
+  {
+   "path": "tests/parity/run.py",
+   "lang": "python",
+   "area": "tests/parity"
+  },
+  {
+   "path": "web/src/explorer.rs",
+   "lang": "rust",
+   "area": "web/src"
+  },
+  {
+   "path": "web/src/lib.rs",
+   "lang": "rust",
+   "area": "web/src"
+  },
+  {
+   "path": "web/src/viz/logic.js",
+   "lang": "javascript",
+   "area": "web/src"
+  },
+  {
+   "path": "web/tests/fixtures/gen.py",
+   "lang": "python",
+   "area": "web/tests"
+  },
+  {
+   "path": "web/tests/fixtures/gen_generic.py",
+   "lang": "python",
+   "area": "web/tests"
+  },
+  {
+   "path": "web/tests/ui/delta.spec.mjs",
+   "lang": "javascript",
+   "area": "web/tests"
+  },
+  {
+   "path": "web/tests/ui/explorer.spec.mjs",
+   "lang": "javascript",
+   "area": "web/tests"
+  },
+  {
+   "path": "web/tests/ui/generic.spec.mjs",
+   "lang": "javascript",
+   "area": "web/tests"
+  }
+ ],
+ "functions": 3127,
+ "calls": 5625,
+ "growth": {
+  "upper": {
+   "O1": 274,
+   "OLogN": 3,
+   "ON": 146,
+   "ONLogN": 6,
+   "ON2": 26,
+   "ON3": 24,
+   "ONK": 0,
+   "OExp": 4
+  },
+  "lower": {
+   "O1": 2685,
+   "OLogN": 0,
+   "ON": 379,
+   "ONLogN": 0,
+   "ON2": 54,
+   "ON3": 9,
+   "ONK": 0,
+   "OExp": 0
+  },
+  "noBound": 2644
+ },
+ "hot": {
+  "cg": [
+   515,
+   563,
+   1197,
+   1208,
+   790,
+   1348,
+   1370,
+   562,
+   2755,
+   346,
+   1622,
+   807,
+   1775,
+   1354,
+   2473,
+   739,
+   780,
+   378,
+   1085,
+   1201,
+   2472,
+   407,
+   1056,
+   1690
+  ],
+  "cy": [
+   515,
+   1348,
+   346,
+   563,
+   252,
+   320,
+   1370,
+   765,
+   807,
+   1354,
+   1775,
+   290,
+   1197,
+   1798,
+   790,
+   376,
+   1365,
+   1150,
+   1690,
+   868,
+   1208,
+   1944,
+   463,
+   817
+  ],
+  "fi": [
+   966,
+   2447,
+   2345,
+   2346,
+   2330,
+   2429,
+   1529,
+   1502,
+   1539,
+   1656,
+   640,
+   1848,
+   2232,
+   643,
+   2227,
+   967,
+   2448,
+   2011,
+   2676,
+   1661,
+   1664,
+   1028,
+   1030,
+   2356
+  ],
+  "fo": [
+   252,
+   1235,
+   2125,
+   290,
+   1622,
+   1304,
+   215,
+   1295,
+   868,
+   1297,
+   1348,
+   1603,
+   1,
+   1303,
+   1944,
+   754,
+   790,
+   1294,
+   1300,
+   280,
+   817,
+   820,
+   1067,
+   1165
+  ],
+  "tld": [
+   192,
+   641,
+   1224,
+   1527,
+   1553,
+   1554,
+   1555,
+   1556,
+   1557,
+   1559,
+   1560,
+   1562,
+   1563,
+   1564,
+   1565,
+   1567,
+   1569,
+   1572,
+   1573,
+   1575,
+   1576,
+   578,
+   595,
+   786
+  ],
+  "st": [
+   252,
+   515,
+   2125,
+   563,
+   1622,
+   1348,
+   1370,
+   290,
+   189,
+   868,
+   346,
+   2016,
+   1354,
+   1201,
+   320,
+   1365,
+   1197,
+   407,
+   1798,
+   1106,
+   2473,
+   215,
+   376,
+   2472
+  ]
+ },
+ "fnBrief": {
+  "1": {
+   "iri": "http://example.org/data/project/ontosys/file/cli/src/main.rs/fn/main",
+   "file": 0,
+   "name": "fn/main",
+   "label": "main",
+   "sl": 232,
+   "el": 272,
+   "cy": 14,
+   "cg": 1,
+   "fi": 0,
+   "fo": 16,
+   "lc": 0,
+   "ml": 0,
+   "mn": 1,
+   "st": 11,
+   "xc": 8,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "189": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/examples/ingest_repo.rs/fn/main",
+   "file": 32,
+   "name": "fn/main",
+   "label": "main",
+   "sl": 11,
+   "el": 206,
+   "cy": 15,
+   "cg": 22,
+   "fi": 0,
+   "fo": 10,
+   "lc": 7,
+   "ml": 1,
+   "mn": 3,
+   "st": 84,
+   "xc": 34,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "192": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/examples/ts_probe.rs/fn/main",
+   "file": 34,
+   "name": "fn/main",
+   "label": "main",
+   "sl": 5,
+   "el": 36,
+   "cy": 10,
+   "cg": 16,
+   "fi": 0,
+   "fo": 3,
+   "lc": 3,
+   "ml": 2,
+   "mn": 4,
+   "st": 26,
+   "xc": 54,
+   "sc": 0,
+   "tld": 4,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "215": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/examples/type_state_demo.rs/fn/main",
+   "file": 36,
+   "name": "fn/main",
+   "label": "main",
+   "sl": 411,
+   "el": 555,
+   "cy": 3,
+   "cg": 2,
+   "fi": 0,
+   "fo": 20,
+   "lc": 0,
+   "ml": 0,
+   "mn": 1,
+   "st": 55,
+   "xc": 11,
+   "sc": 0,
+   "tld": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "252": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/build.rs/fn/build_files",
+   "file": 40,
+   "name": "fn/build_files",
+   "label": "build_files",
+   "sl": 254,
+   "el": 779,
+   "cy": 49,
+   "cg": 48,
+   "fi": 2,
+   "fo": 70,
+   "lc": 11,
+   "ml": 3,
+   "mn": 3,
+   "st": 218,
+   "xc": 94,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "280": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/build.rs/fn/run_with",
+   "file": 40,
+   "name": "fn/run_with",
+   "label": "run_with",
+   "sl": 132,
+   "el": 207,
+   "cy": 9,
+   "cg": 3,
+   "fi": 2,
+   "fo": 14,
+   "lc": 0,
+   "ml": 0,
+   "mn": 1,
+   "st": 22,
+   "xc": 22,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "290": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/build.rs/fn/write_build",
+   "file": 40,
+   "name": "fn/write_build",
+   "label": "write_build",
+   "sl": 783,
+   "el": 975,
+   "cy": 37,
+   "cg": 28,
+   "fi": 1,
+   "fo": 24,
+   "lc": 3,
+   "ml": 1,
+   "mn": 3,
+   "st": 85,
+   "xc": 27,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "320": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/diff.rs/fn/run",
+   "file": 42,
+   "name": "fn/run",
+   "label": "run",
+   "sl": 524,
+   "el": 649,
+   "cy": 49,
+   "cg": 35,
+   "fi": 1,
+   "fo": 12,
+   "lc": 6,
+   "ml": 2,
+   "mn": 3,
+   "st": 65,
+   "xc": 34,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "346": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/impact.rs/fn/run",
+   "file": 45,
+   "name": "fn/run",
+   "label": "run",
+   "sl": 247,
+   "el": 459,
+   "cy": 56,
+   "cg": 73,
+   "fi": 1,
+   "fo": 8,
+   "lc": 8,
+   "ml": 3,
+   "mn": 5,
+   "st": 77,
+   "xc": 38,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "376": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/meaning.rs/fn/load",
+   "file": 47,
+   "name": "fn/load",
+   "label": "load",
+   "sl": 543,
+   "el": 670,
+   "cy": 35,
+   "cg": 25,
+   "fi": 1,
+   "fo": 5,
+   "lc": 5,
+   "ml": 1,
+   "mn": 3,
+   "st": 54,
+   "xc": 34,
+   "sc": 0,
+   "tld": 2,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "378": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/meaning.rs/fn/mentions",
+   "file": 47,
+   "name": "fn/mentions",
+   "label": "mentions",
+   "sl": 408,
+   "el": 476,
+   "cy": 26,
+   "cg": 57,
+   "fi": 4,
+   "fo": 2,
+   "lc": 6,
+   "ml": 4,
+   "mn": 5,
+   "st": 43,
+   "xc": 36,
+   "sc": 0,
+   "lo": "ON3",
+   "up": null,
+   "basis": "partial"
+  },
+  "407": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/stats.rs/fn/run",
+   "file": 50,
+   "name": "fn/run",
+   "label": "run",
+   "sl": 9,
+   "el": 153,
+   "cy": 26,
+   "cg": 51,
+   "fi": 1,
+   "fo": 7,
+   "lc": 2,
+   "ml": 1,
+   "mn": 5,
+   "st": 61,
+   "xc": 16,
+   "sc": 0,
+   "tld": 1,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "463": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/commands/survey.rs/fn/report",
+   "file": 52,
+   "name": "fn/report",
+   "label": "report",
+   "sl": 268,
+   "el": 366,
+   "cy": 30,
+   "cg": 25,
+   "fi": 3,
+   "fo": 2,
+   "lc": 6,
+   "ml": 2,
+   "mn": 3,
+   "st": 36,
+   "xc": 35,
+   "sc": 0,
+   "tld": 2,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "515": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/engine.rs/fn/analyze_at",
+   "file": 57,
+   "name": "fn/analyze_at",
+   "label": "analyze_at",
+   "sl": 260,
+   "el": 594,
+   "cy": 79,
+   "cg": 148,
+   "fi": 3,
+   "fo": 3,
+   "lc": 8,
+   "ml": 2,
+   "mn": 5,
+   "st": 138,
+   "xc": 67,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "562": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/estimate.rs/fn/estimate_all",
+   "file": 58,
+   "name": "fn/estimate_all",
+   "label": "estimate_all",
+   "sl": 1121,
+   "el": 1248,
+   "cy": 28,
+   "cg": 75,
+   "fi": 10,
+   "fo": 8,
+   "lc": 13,
+   "ml": 5,
+   "mn": 8,
+   "st": 46,
+   "xc": 30,
+   "sc": 0,
+   "lo": "ON3",
+   "up": null,
+   "basis": "partial"
+  },
+  "563": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/estimate.rs/fn/estimate_body",
+   "file": 58,
+   "name": "fn/estimate_body",
+   "label": "estimate_body",
+   "sl": 707,
+   "el": 982,
+   "cy": 53,
+   "cg": 94,
+   "fi": 2,
+   "fo": 11,
+   "lc": 12,
+   "ml": 3,
+   "mn": 4,
+   "st": 116,
+   "xc": 42,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "578": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/estimate.rs/fn/macro_bodies",
+   "file": 58,
+   "name": "fn/macro_bodies",
+   "label": "macro_bodies",
+   "sl": 69,
+   "el": 98,
+   "cy": 5,
+   "cg": 5,
+   "fi": 6,
+   "fo": 1,
+   "lc": 2,
+   "ml": 2,
+   "mn": 2,
+   "st": 5,
+   "xc": 14,
+   "sc": 0,
+   "tld": 3,
+   "lo": "ON2",
+   "up": null,
+   "basis": "partial"
+  },
+  "595": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/estimate.rs/fn/unlock",
+   "file": 58,
+   "name": "fn/unlock",
+   "label": "unlock",
+   "sl": 1291,
+   "el": 1344,
+   "cy": 16,
+   "cg": 43,
+   "fi": 2,
+   "fo": 0,
+   "lc": 5,
+   "ml": 3,
+   "mn": 6,
+   "st": 33,
+   "xc": 27,
+   "sc": 0,
+   "tld": 3,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "640": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/go_calls.rs/fn/build",
+   "file": 60,
+   "name": "fn/build",
+   "label": "build",
+   "sl": 807,
+   "el": 822,
+   "cy": 3,
+   "cg": 3,
+   "fi": 28,
+   "fo": 5,
+   "lc": 2,
+   "ml": 2,
+   "mn": 2,
+   "st": 11,
+   "xc": 13,
+   "sc": 0,
+   "lo": "ON2",
+   "up": null,
+   "basis": "partial"
+  },
+  "641": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/go_calls.rs/fn/call_triples",
+   "file": 60,
+   "name": "fn/call_triples",
+   "label": "call_triples",
+   "sl": 755,
+   "el": 794,
+   "cy": 9,
+   "cg": 20,
+   "fi": 2,
+   "fo": 3,
+   "lc": 4,
+   "ml": 4,
+   "mn": 5,
+   "st": 13,
+   "xc": 15,
+   "sc": 0,
+   "tld": 4,
+   "lo": "ON3",
+   "up": null,
+   "basis": "partial"
+  },
+  "643": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/go_calls.rs/fn/calls",
+   "file": 60,
+   "name": "fn/calls",
+   "label": "calls",
+   "sl": 841,
+   "el": 844,
+   "cy": 1,
+   "cg": 0,
+   "fi": 27,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 1,
+   "xc": 6,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "739": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/js_calls.rs/fn/implementers_of",
+   "file": 62,
+   "name": "fn/implementers_of",
+   "label": "implementers_of",
+   "sl": 502,
+   "el": 566,
+   "cy": 18,
+   "cg": 58,
+   "fi": 1,
+   "fo": 2,
+   "lc": 12,
+   "ml": 3,
+   "mn": 4,
+   "st": 38,
+   "xc": 24,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "754": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/js_calls.rs/fn/resolve_method",
+   "file": 62,
+   "name": "fn/resolve_method",
+   "label": "resolve_method",
+   "sl": 1369,
+   "el": 1424,
+   "cy": 18,
+   "cg": 20,
+   "fi": 2,
+   "fo": 15,
+   "lc": 1,
+   "ml": 1,
+   "mn": 3,
+   "st": 21,
+   "xc": 17,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "765": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/js_calls.rs/fn/typed_of_annotation",
+   "file": 62,
+   "name": "fn/typed_of_annotation",
+   "label": "typed_of_annotation",
+   "sl": 727,
+   "el": 811,
+   "cy": 42,
+   "cg": 40,
+   "fi": 3,
+   "fo": 7,
+   "lc": 2,
+   "ml": 1,
+   "mn": 3,
+   "st": 46,
+   "xc": 32,
+   "sc": 2,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "780": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/js_scan.rs/fn/class",
+   "file": 63,
+   "name": "fn/class",
+   "label": "class",
+   "sl": 640,
+   "el": 723,
+   "cy": 20,
+   "cg": 58,
+   "fi": 1,
+   "fo": 9,
+   "lc": 4,
+   "ml": 2,
+   "mn": 7,
+   "st": 39,
+   "xc": 22,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "786": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/js_scan.rs/fn/import",
+   "file": 63,
+   "name": "fn/import",
+   "label": "import",
+   "sl": 404,
+   "el": 446,
+   "cy": 13,
+   "cg": 30,
+   "fi": 1,
+   "fo": 2,
+   "lc": 3,
+   "ml": 3,
+   "mn": 6,
+   "st": 22,
+   "xc": 13,
+   "sc": 0,
+   "tld": 3,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "790": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/js_scan.rs/fn/js_scope",
+   "file": 63,
+   "name": "fn/js_scope",
+   "label": "js_scope",
+   "sl": 239,
+   "el": 339,
+   "cy": 36,
+   "cg": 89,
+   "fi": 2,
+   "fo": 15,
+   "lc": 3,
+   "ml": 2,
+   "mn": 7,
+   "st": 48,
+   "xc": 29,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "807": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/loops.rs/fn/assignments",
+   "file": 64,
+   "name": "fn/assignments",
+   "label": "assignments",
+   "sl": 683,
+   "el": 810,
+   "cy": 41,
+   "cg": 71,
+   "fi": 1,
+   "fo": 3,
+   "lc": 3,
+   "ml": 3,
+   "mn": 6,
+   "st": 34,
+   "xc": 34,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "817": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/loops.rs/fn/classify_comparison",
+   "file": 64,
+   "name": "fn/classify_comparison",
+   "label": "classify_comparison",
+   "sl": 1116,
+   "el": 1238,
+   "cy": 30,
+   "cg": 36,
+   "fi": 1,
+   "fo": 14,
+   "lc": 0,
+   "ml": 0,
+   "mn": 2,
+   "st": 38,
+   "xc": 22,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "820": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/loops.rs/fn/classify_inner",
+   "file": 64,
+   "name": "fn/classify_inner",
+   "label": "classify_inner",
+   "sl": 394,
+   "el": 467,
+   "cy": 17,
+   "cg": 23,
+   "fi": 1,
+   "fo": 14,
+   "lc": 1,
+   "ml": 1,
+   "mn": 4,
+   "st": 37,
+   "xc": 23,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "868": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/model.rs/fn/model_add_scanned_all",
+   "file": 66,
+   "name": "fn/model_add_scanned_all",
+   "label": "model_add_scanned_all",
+   "sl": 230,
+   "el": 447,
+   "cy": 32,
+   "cg": 48,
+   "fi": 4,
+   "fo": 18,
+   "lc": 5,
+   "ml": 2,
+   "mn": 2,
+   "st": 80,
+   "xc": 37,
+   "sc": 0,
+   "lo": "ON2",
+   "up": null,
+   "basis": "partial"
+  },
+  "966": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/profiles/mod.rs/fn/text",
+   "file": 71,
+   "name": "fn/text",
+   "label": "text",
+   "sl": 28,
+   "el": 30,
+   "cy": 1,
+   "cg": 0,
+   "fi": 69,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 4,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "967": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/profiles/mod.rs/fn/tier_a",
+   "file": 71,
+   "name": "fn/tier_a",
+   "label": "tier_a",
+   "sl": 85,
+   "el": 89,
+   "cy": 1,
+   "cg": 0,
+   "fi": 26,
+   "fo": 3,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 1,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1028": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/py_calls.rs/fn/build",
+   "file": 74,
+   "name": "fn/build",
+   "label": "build",
+   "sl": 977,
+   "el": 995,
+   "cy": 4,
+   "cg": 7,
+   "fi": 23,
+   "fo": 3,
+   "lc": 2,
+   "ml": 2,
+   "mn": 3,
+   "st": 13,
+   "xc": 15,
+   "sc": 0,
+   "lo": "ON2",
+   "up": null,
+   "basis": "partial"
+  },
+  "1030": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/py_calls.rs/fn/calls",
+   "file": 74,
+   "name": "fn/calls",
+   "label": "calls",
+   "sl": 1014,
+   "el": 1017,
+   "cy": 1,
+   "cg": 0,
+   "fi": 23,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 1,
+   "xc": 6,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1056": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/py_calls.rs/fn/resolve_method",
+   "file": 74,
+   "name": "fn/resolve_method",
+   "label": "resolve_method",
+   "sl": 877,
+   "el": 955,
+   "cy": 28,
+   "cg": 51,
+   "fi": 1,
+   "fo": 13,
+   "lc": 2,
+   "ml": 1,
+   "mn": 6,
+   "st": 32,
+   "xc": 27,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1067": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/py_calls.rs/fn/type_of_inner",
+   "file": 74,
+   "name": "fn/type_of_inner",
+   "label": "type_of_inner",
+   "sl": 704,
+   "el": 767,
+   "cy": 25,
+   "cg": 33,
+   "fi": 1,
+   "fo": 14,
+   "lc": 3,
+   "ml": 2,
+   "mn": 3,
+   "st": 27,
+   "xc": 29,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1085": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/py_scan.rs/fn/py_locals",
+   "file": 75,
+   "name": "fn/py_locals",
+   "label": "py_locals",
+   "sl": 308,
+   "el": 410,
+   "cy": 28,
+   "cg": 56,
+   "fi": 1,
+   "fo": 4,
+   "lc": 3,
+   "ml": 2,
+   "mn": 5,
+   "st": 53,
+   "xc": 21,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1106": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/rdf.rs/fn/tier_c_triples",
+   "file": 76,
+   "name": "fn/tier_c_triples",
+   "label": "tier_c_triples",
+   "sl": 110,
+   "el": 237,
+   "cy": 26,
+   "cg": 48,
+   "fi": 2,
+   "fo": 8,
+   "lc": 9,
+   "ml": 3,
+   "mn": 4,
+   "st": 58,
+   "xc": 15,
+   "sc": 0,
+   "lo": "ON3",
+   "up": null,
+   "basis": "partial"
+  },
+  "1150": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/rs_calls.rs/fn/lookup_uncached",
+   "file": 77,
+   "name": "fn/lookup_uncached",
+   "label": "lookup_uncached",
+   "sl": 391,
+   "el": 448,
+   "cy": 33,
+   "cg": 42,
+   "fi": 1,
+   "fo": 7,
+   "lc": 6,
+   "ml": 2,
+   "mn": 5,
+   "st": 32,
+   "xc": 18,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1165": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/rs_calls.rs/fn/resolve_path_call_at",
+   "file": 77,
+   "name": "fn/resolve_path_call_at",
+   "label": "resolve_path_call_at",
+   "sl": 579,
+   "el": 635,
+   "cy": 20,
+   "cg": 25,
+   "fi": 2,
+   "fo": 14,
+   "lc": 2,
+   "ml": 1,
+   "mn": 3,
+   "st": 30,
+   "xc": 19,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1197": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/rs_scan.rs/fn/items",
+   "file": 78,
+   "name": "fn/items",
+   "label": "items",
+   "sl": 331,
+   "el": 501,
+   "cy": 37,
+   "cg": 93,
+   "fi": 2,
+   "fo": 4,
+   "lc": 5,
+   "ml": 2,
+   "mn": 7,
+   "st": 63,
+   "xc": 27,
+   "sc": 1,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1201": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/rs_scan.rs/fn/rs_fn_info_at",
+   "file": 78,
+   "name": "fn/rs_fn_info_at",
+   "label": "rs_fn_info_at",
+   "sl": 722,
+   "el": 865,
+   "cy": 28,
+   "cg": 53,
+   "fi": 2,
+   "fo": 5,
+   "lc": 4,
+   "ml": 2,
+   "mn": 6,
+   "st": 67,
+   "xc": 41,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1208": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/rs_scan.rs/fn/walk_body",
+   "file": 78,
+   "name": "fn/walk_body",
+   "label": "walk_body",
+   "sl": 615,
+   "el": 713,
+   "cy": 32,
+   "cg": 92,
+   "fi": 1,
+   "fo": 9,
+   "lc": 6,
+   "ml": 3,
+   "mn": 5,
+   "st": 47,
+   "xc": 23,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1224": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/scan.rs/fn/go_scope",
+   "file": 79,
+   "name": "fn/go_scope",
+   "label": "go_scope",
+   "sl": 599,
+   "el": 648,
+   "cy": 15,
+   "cg": 26,
+   "fi": 1,
+   "fo": 2,
+   "lc": 3,
+   "ml": 2,
+   "mn": 5,
+   "st": 22,
+   "xc": 13,
+   "sc": 0,
+   "tld": 4,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1235": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/complexity/scan.rs/fn/scan_file_full",
+   "file": 79,
+   "name": "fn/scan_file_full",
+   "label": "scan_file_full",
+   "sl": 152,
+   "el": 252,
+   "cy": 18,
+   "cg": 36,
+   "fi": 8,
+   "fo": 28,
+   "lc": 5,
+   "ml": 2,
+   "mn": 3,
+   "st": 41,
+   "xc": 34,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1294": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/builder.rs/fn/process_field",
+   "file": 82,
+   "name": "fn/process_field",
+   "label": "process_field",
+   "sl": 823,
+   "el": 884,
+   "cy": 8,
+   "cg": 7,
+   "fi": 4,
+   "fo": 15,
+   "lc": 1,
+   "ml": 1,
+   "mn": 1,
+   "st": 19,
+   "xc": 3,
+   "sc": 0,
+   "tld": 1,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1295": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/builder.rs/fn/process_function",
+   "file": 82,
+   "name": "fn/process_function",
+   "label": "process_function",
+   "sl": 660,
+   "el": 746,
+   "cy": 13,
+   "cg": 12,
+   "fi": 3,
+   "fo": 20,
+   "lc": 4,
+   "ml": 1,
+   "mn": 2,
+   "st": 26,
+   "xc": 9,
+   "sc": 0,
+   "tld": 2,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1297": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/builder.rs/fn/process_impl",
+   "file": 82,
+   "name": "fn/process_impl",
+   "label": "process_impl",
+   "sl": 582,
+   "el": 658,
+   "cy": 13,
+   "cg": 9,
+   "fi": 1,
+   "fo": 17,
+   "lc": 1,
+   "ml": 1,
+   "mn": 2,
+   "st": 21,
+   "xc": 4,
+   "sc": 0,
+   "tld": 3,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1300": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/builder.rs/fn/process_node",
+   "file": 82,
+   "name": "fn/process_node",
+   "label": "process_node",
+   "sl": 212,
+   "el": 231,
+   "cy": 12,
+   "cg": 1,
+   "fi": 2,
+   "fo": 15,
+   "lc": 0,
+   "ml": 0,
+   "mn": 1,
+   "st": 2,
+   "xc": 2,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1303": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/builder.rs/fn/process_struct",
+   "file": 82,
+   "name": "fn/process_struct",
+   "label": "process_struct",
+   "sl": 328,
+   "el": 390,
+   "cy": 8,
+   "cg": 6,
+   "fi": 1,
+   "fo": 16,
+   "lc": 2,
+   "ml": 1,
+   "mn": 1,
+   "st": 18,
+   "xc": 4,
+   "sc": 0,
+   "tld": 2,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1304": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/builder.rs/fn/process_trait",
+   "file": 82,
+   "name": "fn/process_trait",
+   "label": "process_trait",
+   "sl": 499,
+   "el": 580,
+   "cy": 15,
+   "cg": 9,
+   "fi": 1,
+   "fo": 21,
+   "lc": 2,
+   "ml": 1,
+   "mn": 2,
+   "st": 25,
+   "xc": 6,
+   "sc": 0,
+   "tld": 3,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1348": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/go_members.rs/fn/member_triples",
+   "file": 84,
+   "name": "fn/member_triples",
+   "label": "member_triples",
+   "sl": 109,
+   "el": 300,
+   "cy": 61,
+   "cg": 81,
+   "fi": 1,
+   "fo": 17,
+   "lc": 8,
+   "ml": 2,
+   "mn": 4,
+   "st": 102,
+   "xc": 47,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1354": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/js_members.rs/fn/member_triples",
+   "file": 85,
+   "name": "fn/member_triples",
+   "label": "member_triples",
+   "sl": 152,
+   "el": 292,
+   "cy": 39,
+   "cg": 59,
+   "fi": 1,
+   "fo": 9,
+   "lc": 3,
+   "ml": 1,
+   "mn": 3,
+   "st": 71,
+   "xc": 35,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1365": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/py_members.rs/fn/member_triples",
+   "file": 87,
+   "name": "fn/member_triples",
+   "label": "member_triples",
+   "sl": 141,
+   "el": 257,
+   "cy": 34,
+   "cg": 50,
+   "fi": 1,
+   "fo": 10,
+   "lc": 3,
+   "ml": 1,
+   "mn": 3,
+   "st": 64,
+   "xc": 32,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1370": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/graph/rs_members.rs/fn/member_triples",
+   "file": 88,
+   "name": "fn/member_triples",
+   "label": "member_triples",
+   "sl": 119,
+   "el": 274,
+   "cy": 47,
+   "cg": 77,
+   "fi": 1,
+   "fo": 9,
+   "lc": 3,
+   "ml": 1,
+   "mn": 4,
+   "st": 86,
+   "xc": 39,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1502": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/mod.rs/fn/extract",
+   "file": 92,
+   "name": "fn/extract",
+   "label": "extract",
+   "sl": 184,
+   "el": 186,
+   "cy": 1,
+   "cg": 0,
+   "fi": 36,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 0,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1527": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/mod.rs/fn/narratives_read_the_text_the_graph_parsed_with_every_comment",
+   "file": 92,
+   "name": "fn/narratives_read_the_text_the_graph_parsed_with_every_comment",
+   "label": "narratives_read_the_text_the_graph_parsed_with_every_comment",
+   "sl": 1307,
+   "el": 1315,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 3,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 7,
+   "xc": 3,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1529": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/mod.rs/fn/new_parser",
+   "file": 92,
+   "name": "fn/new_parser",
+   "label": "new_parser",
+   "sl": 175,
+   "el": 180,
+   "cy": 1,
+   "cg": 0,
+   "fi": 40,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 2,
+   "xc": 4,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1539": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/mod.rs/fn/parse",
+   "file": 92,
+   "name": "fn/parse",
+   "label": "parse",
+   "sl": 1511,
+   "el": 1513,
+   "cy": 1,
+   "cg": 0,
+   "fi": 35,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 0,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1553": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/a_loop_macro_header_expands_with_its_arguments",
+   "file": 93,
+   "name": "fn/a_loop_macro_header_expands_with_its_arguments",
+   "label": "a_loop_macro_header_expands_with_its_arguments",
+   "sl": 696,
+   "el": 707,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 4,
+   "xc": 4,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1554": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/a_macro_holding_a_whole_braced_loop_is_not_a_loop_header",
+   "file": 93,
+   "name": "fn/a_macro_holding_a_whole_braced_loop_is_not_a_loop_header",
+   "label": "a_macro_holding_a_whole_braced_loop_is_not_a_loop_header",
+   "sl": 570,
+   "el": 573,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 2,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1555": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/braces_inside_a_nested_header_do_not_close_the_loop",
+   "file": 93,
+   "name": "fn/braces_inside_a_nested_header_do_not_close_the_loop",
+   "label": "braces_inside_a_nested_header_do_not_close_the_loop",
+   "sl": 558,
+   "el": 567,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 3,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1556": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/c23_attribute_groups_are_erasable",
+   "file": 93,
+   "name": "fn/c23_attribute_groups_are_erasable",
+   "label": "c23_attribute_groups_are_erasable",
+   "sl": 621,
+   "el": 629,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 4,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1557": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/c_keywords_are_never_erased_or_rewritten",
+   "file": 93,
+   "name": "fn/c_keywords_are_never_erased_or_rewritten",
+   "label": "c_keywords_are_never_erased_or_rewritten",
+   "sl": 594,
+   "el": 603,
+   "cy": 2,
+   "cg": 1,
+   "fi": 0,
+   "fo": 1,
+   "lc": 1,
+   "ml": 1,
+   "mn": 1,
+   "st": 3,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1559": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/conflicting_definitions_need_all_to_agree",
+   "file": 93,
+   "name": "fn/conflicting_definitions_need_all_to_agree",
+   "label": "conflicting_definitions_need_all_to_agree",
+   "sl": 632,
+   "el": 639,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 3,
+   "xc": 3,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1560": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/continuation_lines_are_joined",
+   "file": 93,
+   "name": "fn/continuation_lines_are_joined",
+   "label": "continuation_lines_are_joined",
+   "sl": 576,
+   "el": 579,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 2,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1562": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/derive_macros",
+   "file": 93,
+   "name": "fn/derive_macros",
+   "label": "derive_macros",
+   "sl": 150,
+   "el": 210,
+   "cy": 17,
+   "cg": 25,
+   "fi": 11,
+   "fo": 2,
+   "lc": 6,
+   "ml": 2,
+   "mn": 3,
+   "st": 30,
+   "xc": 22,
+   "sc": 0,
+   "tld": 4,
+   "lo": "ON2",
+   "up": null,
+   "basis": "partial"
+  },
+  "1563": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/derives_erased_from_empty_and_attribute_bodies",
+   "file": 93,
+   "name": "fn/derives_erased_from_empty_and_attribute_bodies",
+   "label": "derives_erased_from_empty_and_attribute_bodies",
+   "sl": 582,
+   "el": 591,
+   "cy": 2,
+   "cg": 1,
+   "fi": 0,
+   "fo": 1,
+   "lc": 1,
+   "ml": 1,
+   "mn": 1,
+   "st": 4,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1564": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/derives_loop_macro_from_for_header",
+   "file": 93,
+   "name": "fn/derives_loop_macro_from_for_header",
+   "label": "derives_loop_macro_from_for_header",
+   "sl": 542,
+   "el": 546,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 3,
+   "xc": 5,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1565": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/derives_loop_macro_through_do_brace",
+   "file": 93,
+   "name": "fn/derives_loop_macro_through_do_brace",
+   "label": "derives_loop_macro_through_do_brace",
+   "sl": 549,
+   "el": 555,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 3,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1567": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/include_guards_survive_erasure",
+   "file": 93,
+   "name": "fn/include_guards_survive_erasure",
+   "label": "include_guards_survive_erasure",
+   "sl": 665,
+   "el": 672,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 6,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1569": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/keyword_only_portability_spellings_are_erasable",
+   "file": 93,
+   "name": "fn/keyword_only_portability_spellings_are_erasable",
+   "label": "keyword_only_portability_spellings_are_erasable",
+   "sl": 606,
+   "el": 618,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 5,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1572": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/lists",
+   "file": 93,
+   "name": "fn/lists",
+   "label": "lists",
+   "sl": 537,
+   "el": 539,
+   "cy": 1,
+   "cg": 0,
+   "fi": 14,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 1,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1573": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/macros_defined_through_macros_are_followed",
+   "file": 93,
+   "name": "fn/macros_defined_through_macros_are_followed",
+   "label": "macros_defined_through_macros_are_followed",
+   "sl": 675,
+   "el": 682,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 3,
+   "xc": 2,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1575": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/prepass_preserves_length_and_lines",
+   "file": 93,
+   "name": "fn/prepass_preserves_length_and_lines",
+   "label": "prepass_preserves_length_and_lines",
+   "sl": 642,
+   "el": 654,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 9,
+   "xc": 6,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1576": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/prepass.rs/fn/short_loop_macros_are_listed_apart_and_not_claimed_handled",
+   "file": 93,
+   "name": "fn/short_loop_macros_are_listed_apart_and_not_claimed_handled",
+   "label": "short_loop_macros_are_listed_apart_and_not_claimed_handled",
+   "sl": 685,
+   "el": 693,
+   "cy": 1,
+   "cg": 0,
+   "fi": 0,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 3,
+   "xc": 3,
+   "sc": 0,
+   "tld": 4,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1603": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/rdf.rs/fn/function_triples",
+   "file": 94,
+   "name": "fn/function_triples",
+   "label": "function_triples",
+   "sl": 335,
+   "el": 387,
+   "cy": 10,
+   "cg": 13,
+   "fi": 1,
+   "fo": 17,
+   "lc": 3,
+   "ml": 1,
+   "mn": 2,
+   "st": 35,
+   "xc": 14,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1622": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/lang_c/rdf.rs/fn/to_triples",
+   "file": 94,
+   "name": "fn/to_triples",
+   "label": "to_triples",
+   "sl": 182,
+   "el": 333,
+   "cy": 27,
+   "cg": 73,
+   "fi": 6,
+   "fo": 22,
+   "lc": 12,
+   "ml": 3,
+   "mn": 4,
+   "st": 113,
+   "xc": 12,
+   "sc": 0,
+   "lo": "ON3",
+   "up": null,
+   "basis": "partial"
+  },
+  "1656": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/check.rs/fn/checked",
+   "file": 95,
+   "name": "fn/checked",
+   "label": "checked",
+   "sl": 454,
+   "el": 461,
+   "cy": 1,
+   "cg": 0,
+   "fi": 29,
+   "fo": 5,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 5,
+   "xc": 5,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1661": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/check.rs/fn/entity",
+   "file": 95,
+   "name": "fn/entity",
+   "label": "entity",
+   "sl": 440,
+   "el": 442,
+   "cy": 1,
+   "cg": 0,
+   "fi": 24,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 6,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1664": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/check.rs/fn/graph",
+   "file": 95,
+   "name": "fn/graph",
+   "label": "graph",
+   "sl": 444,
+   "el": 447,
+   "cy": 1,
+   "cg": 0,
+   "fi": 24,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 1,
+   "xc": 6,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1690": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/count.rs/fn/declares",
+   "file": 96,
+   "name": "fn/declares",
+   "label": "declares",
+   "sl": 422,
+   "el": 513,
+   "cy": 33,
+   "cg": 51,
+   "fi": 1,
+   "fo": 3,
+   "lc": 4,
+   "ml": 2,
+   "mn": 4,
+   "st": 49,
+   "xc": 41,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1775": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/documents_check.rs/fn/md",
+   "file": 99,
+   "name": "fn/md",
+   "label": "md",
+   "sl": 41,
+   "el": 131,
+   "cy": 38,
+   "cg": 60,
+   "fi": 1,
+   "fo": 3,
+   "lc": 1,
+   "ml": 1,
+   "mn": 5,
+   "st": 53,
+   "xc": 34,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1798": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/facts.rs/fn/read",
+   "file": 100,
+   "name": "fn/read",
+   "label": "read",
+   "sl": 86,
+   "el": 194,
+   "cy": 37,
+   "cg": 27,
+   "fi": 9,
+   "fo": 7,
+   "lc": 8,
+   "ml": 2,
+   "mn": 3,
+   "st": 60,
+   "xc": 49,
+   "sc": 0,
+   "tld": 2,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "1848": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/git.rs/fn/open",
+   "file": 101,
+   "name": "fn/open",
+   "label": "open",
+   "sl": 148,
+   "el": 150,
+   "cy": 1,
+   "cg": 0,
+   "fi": 28,
+   "fo": 1,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 1,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "1944": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/history_check.rs/fn/check_history",
+   "file": 103,
+   "name": "fn/check_history",
+   "label": "check_history",
+   "sl": 105,
+   "el": 178,
+   "cy": 31,
+   "cg": 27,
+   "fi": 2,
+   "fo": 16,
+   "lc": 5,
+   "ml": 1,
+   "mn": 2,
+   "st": 53,
+   "xc": 35,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2011": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/jsonld.rs/fn/to_ntriples",
+   "file": 104,
+   "name": "fn/to_ntriples",
+   "label": "to_ntriples",
+   "sl": 314,
+   "el": 332,
+   "cy": 8,
+   "cg": 3,
+   "fi": 25,
+   "fo": 1,
+   "lc": 2,
+   "ml": 1,
+   "mn": 1,
+   "st": 9,
+   "xc": 18,
+   "sc": 0,
+   "tld": 1,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2016": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/jsonld.rs/fn/write_lines",
+   "file": 104,
+   "name": "fn/write_lines",
+   "label": "write_lines",
+   "sl": 52,
+   "el": 157,
+   "cy": 23,
+   "cg": 47,
+   "fi": 15,
+   "fo": 8,
+   "lc": 12,
+   "ml": 2,
+   "mn": 3,
+   "st": 76,
+   "xc": 32,
+   "sc": 0,
+   "lo": "ON2",
+   "up": null,
+   "basis": "partial"
+  },
+  "2125": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/mod.rs/fn/read_checked",
+   "file": 109,
+   "name": "fn/read_checked",
+   "label": "read_checked",
+   "sl": 241,
+   "el": 393,
+   "cy": 25,
+   "cg": 19,
+   "fi": 2,
+   "fo": 26,
+   "lc": 7,
+   "ml": 2,
+   "mn": 2,
+   "st": 119,
+   "xc": 77,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2227": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/testrepo.rs/fn/git_in",
+   "file": 113,
+   "name": "fn/git_in",
+   "label": "git_in",
+   "sl": 22,
+   "el": 34,
+   "cy": 2,
+   "cg": 1,
+   "fi": 27,
+   "fo": 1,
+   "lc": 1,
+   "ml": 1,
+   "mn": 1,
+   "st": 6,
+   "xc": 12,
+   "sc": 0,
+   "tld": 1,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "2232": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/narratives/testrepo.rs/fn/out_of",
+   "file": 113,
+   "name": "fn/out_of",
+   "label": "out_of",
+   "sl": 77,
+   "el": 85,
+   "cy": 2,
+   "cg": 1,
+   "fi": 28,
+   "fo": 1,
+   "lc": 1,
+   "ml": 1,
+   "mn": 1,
+   "st": 5,
+   "xc": 14,
+   "sc": 0,
+   "tld": 1,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "2330": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/mod.rs/fn/as_str",
+   "file": 116,
+   "name": "fn/as_str",
+   "label": "as_str",
+   "sl": 55,
+   "el": 57,
+   "cy": 1,
+   "cg": 0,
+   "fi": 45,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 0,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": "O1",
+   "deg": 0,
+   "basis": "exact-shape"
+  },
+  "2345": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/mod.rs/fn/new",
+   "file": 116,
+   "name": "fn/new",
+   "label": "new",
+   "sl": 50,
+   "el": 52,
+   "cy": 1,
+   "cg": 0,
+   "fi": 60,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 2,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2346": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/mod.rs/fn/string",
+   "file": 116,
+   "name": "fn/string",
+   "label": "string",
+   "sl": 93,
+   "el": 95,
+   "cy": 1,
+   "cg": 0,
+   "fi": 49,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 2,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2356": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/namespaces.rs/fn/instance_iri",
+   "file": 117,
+   "name": "fn/instance_iri",
+   "label": "instance_iri",
+   "sl": 133,
+   "el": 140,
+   "cy": 1,
+   "cg": 0,
+   "fi": 23,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 1,
+   "sc": 0,
+   "tld": 1,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2429": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/fn/add",
+   "file": 121,
+   "name": "fn/add",
+   "label": "add",
+   "sl": 78,
+   "el": 80,
+   "cy": 1,
+   "cg": 0,
+   "fi": 42,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 1,
+   "xc": 1,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2447": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/fn/new~inherent-for-Triple",
+   "file": 121,
+   "name": "fn/new~inherent-for-Triple",
+   "label": "new",
+   "sl": 18,
+   "el": 24,
+   "cy": 1,
+   "cg": 0,
+   "fi": 63,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 1,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2448": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/fn/new~inherent-for-TripleSet",
+   "file": 121,
+   "name": "fn/new~inherent-for-TripleSet",
+   "label": "new",
+   "sl": 68,
+   "el": 70,
+   "cy": 1,
+   "cg": 0,
+   "fi": 26,
+   "fo": 0,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 1,
+   "sc": 0,
+   "tld": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2472": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/parser/comment_extractor.rs/fn/extract_rust_comments",
+   "file": 123,
+   "name": "fn/extract_rust_comments",
+   "label": "extract_rust_comments",
+   "sl": 54,
+   "el": 196,
+   "cy": 17,
+   "cg": 52,
+   "fi": 9,
+   "fo": 1,
+   "lc": 1,
+   "ml": 1,
+   "mn": 5,
+   "st": 54,
+   "xc": 16,
+   "sc": 0,
+   "tld": 2,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "2473": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/parser/comment_extractor.rs/fn/extract_typescript_comments",
+   "file": 123,
+   "name": "fn/extract_typescript_comments",
+   "label": "extract_typescript_comments",
+   "sl": 280,
+   "el": 415,
+   "cy": 18,
+   "cg": 59,
+   "fi": 3,
+   "fo": 1,
+   "lc": 1,
+   "ml": 1,
+   "mn": 5,
+   "st": 56,
+   "xc": 15,
+   "sc": 0,
+   "tld": 2,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  },
+  "2676": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/parser/rust_parser.rs/fn/parse",
+   "file": 128,
+   "name": "fn/parse",
+   "label": "parse",
+   "sl": 943,
+   "el": 945,
+   "cy": 1,
+   "cg": 0,
+   "fi": 25,
+   "fo": 2,
+   "lc": 0,
+   "ml": 0,
+   "mn": 0,
+   "st": 0,
+   "xc": 2,
+   "sc": 0,
+   "lo": "O1",
+   "up": null,
+   "basis": "partial"
+  },
+  "2755": {
+   "iri": "http://example.org/data/project/ontosys/file/lib/rust/src/parser/typescript_parser.rs/fn/variables",
+   "file": 129,
+   "name": "fn/variables",
+   "label": "variables",
+   "sl": 586,
+   "el": 656,
+   "cy": 22,
+   "cg": 74,
+   "fi": 1,
+   "fo": 10,
+   "lc": 3,
+   "ml": 2,
+   "mn": 9,
+   "st": 34,
+   "xc": 23,
+   "sc": 0,
+   "lo": "ON",
+   "up": null,
+   "basis": "partial"
+  }
+ },
+ "cycles": [
+  {
+   "c": "3dac225bd8e06d40d3170985b580e033",
+   "m": [
+    2757,
+    2755,
+    2736,
+    2715
+   ]
+  },
+  {
+   "c": "21ba3a3381ec2a02f5b218f3b62ee1cd",
+   "m": [
+    2698,
+    2685,
+    2669,
+    2668,
+    2663
+   ]
+  },
+  {
+   "c": "e83f50d58a9ee0cdc3dfe8ef0400c1f1",
+   "m": [
+    2687,
+    2657
+   ]
+  },
+  {
+   "c": "8df7c236f1fb4c4c2af6445d3cf22a87",
+   "m": [
+    2625,
+    2601,
+    2589
+   ]
+  },
+  {
+   "c": "c0f577722f8fba233b53b251f17b1b2d",
+   "m": [
+    2545,
+    2536
+   ]
+  },
+  {
+   "c": "3a57e9467573be3fb613d1eecf0d257a",
+   "m": [
+    1300,
+    1299
+   ]
+  },
+  {
+   "c": "d78649b41260ac5659396db542b10856",
+   "m": [
+    1187,
+    1184,
+    1183
+   ]
+  },
+  {
+   "c": "53ed4f27195fa394f9651e6b6b3738b9",
+   "m": [
+    1185,
+    1181,
+    1180,
+    1148
+   ]
+  },
+  {
+   "c": "780845290bbbde003fc7316dc4f984ea",
+   "m": [
+    1167,
+    1150,
+    1149
+   ]
+  },
+  {
+   "c": "163cbf8baae80a2acc316bc7f12b9f62",
+   "m": [
+    1071,
+    1070,
+    1069,
+    1067,
+    1066,
+    1025
+   ]
+  },
+  {
+   "c": "50d79debc3fbfb7ce982f4c3d7424df4",
+   "m": [
+    1049,
+    1041
+   ]
+  },
+  {
+   "c": "9467ef4374aafd28bb697f04250de832",
+   "m": [
+    769,
+    768,
+    767,
+    766,
+    764,
+    763,
+    757,
+    716
+   ]
+  },
+  {
+   "c": "7adfc6356a66b538b5bed2f2fbcd83e3",
+   "m": [
+    743,
+    734,
+    730
+   ]
+  },
+  {
+   "c": "69351f25ed37efc43fc6f4c6c6640fec",
+   "m": [
+    650,
+    642
+   ]
+  },
+  {
+   "c": "497e733988b8a69f089131173cde4343",
+   "m": [
+    586,
+    579,
+    563,
+    553
+   ]
+  },
+  {
+   "c": "8c0003608396092700025879cfd73133",
+   "m": [
+    533,
+    515
+   ]
+  }
+ ],
+ "findings": [
+  [
+   "SameCollectionNestedLoops",
+   66
+  ],
+  [
+   "LinearCallInLoopCondition",
+   34
+  ],
+  [
+   "SortInLoop",
+   23
+  ],
+  [
+   "ListMembershipInLoop",
+   14
+  ],
+  [
+   "UnmemoizedMultiRecursion",
+   6
+  ]
+ ],
+ "blockers": [
+  [
+   "IndirectCall",
+   6103
+  ],
+  [
+   "BlockedCallee",
+   4953
+  ],
+  [
+   "AmbiguousCall",
+   2509
+  ],
+  [
+   "UncostedCall",
+   2133
+  ],
+  [
+   "CyclicCall",
+   373
+  ],
+  [
+   "DataDependentLoop",
+   153
+  ],
+  [
+   "UnboundedLoop",
+   27
+  ],
+  [
+   "UnstructuredFlow",
+   1
+  ]
+ ],
+ "assumptions": [
+  [
+   "BuiltinReceiverAssumption",
+   1914
+  ],
+  [
+   "LoopShapeAssumption",
+   723
+  ],
+  [
+   "CatalogCaseAssumption",
+   595
+  ]
+ ],
+ "loops": [
+  [
+   "SizeBound",
+   1203
+  ],
+  [
+   "UnknownBound",
+   154
+  ],
+  [
+   "Unbounded",
+   28
+  ],
+  [
+   "SentinelBound",
+   28
+  ],
+  [
+   "ConstantBound",
+   23
+  ],
+  [
+   "HalvingBound",
+   5
+  ]
+ ],
+ "mentioned": [
+  [
+   2524,
+   3
+  ],
+  [
+   1610,
+   2
+  ],
+  [
+   365,
+   2
+  ],
+  [
+   410,
+   2
+  ],
+  [
+   170,
+   2
+  ],
+  [
+   28,
+   2
+  ],
+  [
+   288,
+   2
+  ],
+  [
+   1874,
+   2
+  ],
+  [
+   1836,
+   2
+  ],
+  [
+   2601,
+   1
+  ],
+  [
+   420,
+   1
+  ],
+  [
+   1502,
+   1
+  ],
+  [
+   169,
+   1
+  ],
+  [
+   867,
+   1
+  ],
+  [
+   744,
+   1
+  ],
+  [
+   1503,
+   1
+  ],
+  [
+   1332,
+   1
+  ],
+  [
+   1322,
+   1
+  ],
+  [
+   450,
+   1
+  ],
+  [
+   514,
+   1
+  ],
+  [
+   293,
+   1
+  ],
+  [
+   141,
+   1
+  ],
+  [
+   1837,
+   1
+  ],
+  [
+   1149,
+   1
+  ],
+  [
+   241,
+   1
+  ],
+  [
+   33,
+   1
+  ],
+  [
+   445,
+   1
+  ],
+  [
+   870,
+   1
+  ],
+  [
+   312,
+   1
+  ],
+  [
+   2905,
+   1
+  ],
+  [
+   2685,
+   1
+  ],
+  [
+   871,
+   1
+  ],
+  [
+   434,
+   1
+  ],
+  [
+   1337,
+   1
+  ],
+  [
+   869,
+   1
+  ],
+  [
+   261,
+   1
+  ],
+  [
+   1072,
+   1
+  ],
+  [
+   1047,
+   1
+  ],
+  [
+   2428,
+   1
+  ],
+  [
+   509,
+   1
+  ]
+ ],
+ "intDist": {
+  "https://ontosys.io/ns/code#cognitive": [
+   [
+    0,
+    1795
+   ],
+   [
+    1,
+    462
+   ],
+   [
+    2,
+    159
+   ],
+   [
+    3,
+    177
+   ],
+   [
+    4,
+    78
+   ],
+   [
+    5,
+    57
+   ],
+   [
+    6,
+    65
+   ],
+   [
+    7,
+    39
+   ],
+   [
+    8,
+    32
+   ],
+   [
+    9,
+    34
+   ],
+   [
+    10,
+    20
+   ],
+   [
+    11,
+    27
+   ],
+   [
+    12,
+    21
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    14,
+    19
+   ],
+   [
+    15,
+    8
+   ],
+   [
+    16,
+    15
+   ],
+   [
+    17,
+    11
+   ],
+   [
+    18,
+    5
+   ],
+   [
+    19,
+    8
+   ],
+   [
+    20,
+    7
+   ],
+   [
+    21,
+    5
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    23,
+    5
+   ],
+   [
+    24,
+    11
+   ],
+   [
+    25,
+    9
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    27,
+    8
+   ],
+   [
+    28,
+    1
+   ],
+   [
+    29,
+    3
+   ],
+   [
+    30,
+    3
+   ],
+   [
+    31,
+    3
+   ],
+   [
+    32,
+    7
+   ],
+   [
+    33,
+    7
+   ],
+   [
+    35,
+    2
+   ],
+   [
+    36,
+    3
+   ],
+   [
+    37,
+    2
+   ],
+   [
+    38,
+    1
+   ],
+   [
+    39,
+    1
+   ],
+   [
+    40,
+    1
+   ],
+   [
+    41,
+    1
+   ],
+   [
+    42,
+    1
+   ],
+   [
+    43,
+    3
+   ],
+   [
+    44,
+    2
+   ],
+   [
+    47,
+    3
+   ],
+   [
+    48,
+    3
+   ],
+   [
+    50,
+    2
+   ],
+   [
+    51,
+    3
+   ],
+   [
+    52,
+    1
+   ],
+   [
+    53,
+    1
+   ],
+   [
+    56,
+    1
+   ],
+   [
+    57,
+    1
+   ],
+   [
+    58,
+    2
+   ],
+   [
+    59,
+    2
+   ],
+   [
+    60,
+    1
+   ],
+   [
+    71,
+    1
+   ],
+   [
+    73,
+    2
+   ],
+   [
+    74,
+    1
+   ],
+   [
+    75,
+    1
+   ],
+   [
+    77,
+    1
+   ],
+   [
+    81,
+    1
+   ],
+   [
+    89,
+    1
+   ],
+   [
+    92,
+    1
+   ],
+   [
+    93,
+    1
+   ],
+   [
+    94,
+    1
+   ],
+   [
+    148,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#fanIn": [
+   [
+    0,
+    1513
+   ],
+   [
+    1,
+    719
+   ],
+   [
+    2,
+    382
+   ],
+   [
+    3,
+    154
+   ],
+   [
+    4,
+    110
+   ],
+   [
+    5,
+    68
+   ],
+   [
+    6,
+    52
+   ],
+   [
+    7,
+    28
+   ],
+   [
+    8,
+    20
+   ],
+   [
+    9,
+    25
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    12,
+    9
+   ],
+   [
+    13,
+    9
+   ],
+   [
+    14,
+    10
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    16,
+    5
+   ],
+   [
+    17,
+    4
+   ],
+   [
+    18,
+    3
+   ],
+   [
+    19,
+    4
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    21,
+    5
+   ],
+   [
+    22,
+    2
+   ],
+   [
+    23,
+    5
+   ],
+   [
+    24,
+    2
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    26,
+    2
+   ],
+   [
+    27,
+    2
+   ],
+   [
+    28,
+    3
+   ],
+   [
+    29,
+    1
+   ],
+   [
+    35,
+    1
+   ],
+   [
+    36,
+    1
+   ],
+   [
+    40,
+    1
+   ],
+   [
+    42,
+    1
+   ],
+   [
+    45,
+    1
+   ],
+   [
+    49,
+    1
+   ],
+   [
+    60,
+    1
+   ],
+   [
+    63,
+    1
+   ],
+   [
+    69,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#cyclomatic": [
+   [
+    1,
+    1704
+   ],
+   [
+    2,
+    438
+   ],
+   [
+    3,
+    241
+   ],
+   [
+    4,
+    133
+   ],
+   [
+    5,
+    111
+   ],
+   [
+    6,
+    92
+   ],
+   [
+    7,
+    70
+   ],
+   [
+    8,
+    50
+   ],
+   [
+    9,
+    48
+   ],
+   [
+    10,
+    41
+   ],
+   [
+    11,
+    22
+   ],
+   [
+    12,
+    30
+   ],
+   [
+    13,
+    26
+   ],
+   [
+    14,
+    22
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    17,
+    14
+   ],
+   [
+    18,
+    15
+   ],
+   [
+    19,
+    6
+   ],
+   [
+    20,
+    9
+   ],
+   [
+    21,
+    7
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    24,
+    3
+   ],
+   [
+    25,
+    3
+   ],
+   [
+    26,
+    7
+   ],
+   [
+    27,
+    5
+   ],
+   [
+    28,
+    5
+   ],
+   [
+    29,
+    4
+   ],
+   [
+    30,
+    2
+   ],
+   [
+    31,
+    1
+   ],
+   [
+    32,
+    2
+   ],
+   [
+    33,
+    2
+   ],
+   [
+    34,
+    1
+   ],
+   [
+    35,
+    1
+   ],
+   [
+    36,
+    1
+   ],
+   [
+    37,
+    3
+   ],
+   [
+    38,
+    1
+   ],
+   [
+    39,
+    1
+   ],
+   [
+    41,
+    1
+   ],
+   [
+    42,
+    1
+   ],
+   [
+    47,
+    1
+   ],
+   [
+    49,
+    2
+   ],
+   [
+    53,
+    1
+   ],
+   [
+    56,
+    1
+   ],
+   [
+    61,
+    1
+   ],
+   [
+    79,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#fanOut": [
+   [
+    0,
+    1184
+   ],
+   [
+    1,
+    788
+   ],
+   [
+    2,
+    460
+   ],
+   [
+    3,
+    292
+   ],
+   [
+    4,
+    152
+   ],
+   [
+    5,
+    85
+   ],
+   [
+    6,
+    55
+   ],
+   [
+    7,
+    41
+   ],
+   [
+    8,
+    33
+   ],
+   [
+    9,
+    23
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    12,
+    11
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    14,
+    10
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    16,
+    3
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    18,
+    1
+   ],
+   [
+    20,
+    2
+   ],
+   [
+    21,
+    1
+   ],
+   [
+    22,
+    1
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    26,
+    1
+   ],
+   [
+    28,
+    1
+   ],
+   [
+    70,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#selfCalls": [
+   [
+    0,
+    3120
+   ],
+   [
+    1,
+    35
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#transitiveLoopDepth": [
+   [
+    0,
+    1204
+   ],
+   [
+    1,
+    466
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    3,
+    25
+   ],
+   [
+    4,
+    21
+   ]
+  ],
+  "https://ontosys.io/ns/code#maxNesting": [
+   [
+    0,
+    1883
+   ],
+   [
+    1,
+    698
+   ],
+   [
+    2,
+    316
+   ],
+   [
+    3,
+    164
+   ],
+   [
+    4,
+    66
+   ],
+   [
+    5,
+    33
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    9,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#statementCount": [
+   [
+    0,
+    687
+   ],
+   [
+    1,
+    381
+   ],
+   [
+    2,
+    314
+   ],
+   [
+    3,
+    258
+   ],
+   [
+    4,
+    251
+   ],
+   [
+    5,
+    188
+   ],
+   [
+    6,
+    172
+   ],
+   [
+    7,
+    115
+   ],
+   [
+    8,
+    74
+   ],
+   [
+    9,
+    74
+   ],
+   [
+    10,
+    69
+   ],
+   [
+    11,
+    70
+   ],
+   [
+    12,
+    66
+   ],
+   [
+    13,
+    48
+   ],
+   [
+    14,
+    38
+   ],
+   [
+    15,
+    35
+   ],
+   [
+    16,
+    26
+   ],
+   [
+    17,
+    25
+   ],
+   [
+    18,
+    26
+   ],
+   [
+    19,
+    26
+   ],
+   [
+    20,
+    27
+   ],
+   [
+    21,
+    18
+   ],
+   [
+    22,
+    14
+   ],
+   [
+    23,
+    11
+   ],
+   [
+    24,
+    16
+   ],
+   [
+    25,
+    11
+   ],
+   [
+    26,
+    7
+   ],
+   [
+    27,
+    11
+   ],
+   [
+    28,
+    7
+   ],
+   [
+    29,
+    10
+   ],
+   [
+    30,
+    9
+   ],
+   [
+    31,
+    5
+   ],
+   [
+    32,
+    6
+   ],
+   [
+    33,
+    5
+   ],
+   [
+    34,
+    7
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    36,
+    4
+   ],
+   [
+    37,
+    3
+   ],
+   [
+    38,
+    4
+   ],
+   [
+    39,
+    3
+   ],
+   [
+    40,
+    2
+   ],
+   [
+    41,
+    2
+   ],
+   [
+    42,
+    2
+   ],
+   [
+    43,
+    3
+   ],
+   [
+    44,
+    1
+   ],
+   [
+    46,
+    4
+   ],
+   [
+    47,
+    3
+   ],
+   [
+    48,
+    2
+   ],
+   [
+    49,
+    2
+   ],
+   [
+    52,
+    2
+   ],
+   [
+    53,
+    4
+   ],
+   [
+    54,
+    2
+   ],
+   [
+    55,
+    1
+   ],
+   [
+    56,
+    1
+   ],
+   [
+    58,
+    1
+   ],
+   [
+    60,
+    1
+   ],
+   [
+    61,
+    1
+   ],
+   [
+    63,
+    1
+   ],
+   [
+    64,
+    1
+   ],
+   [
+    65,
+    1
+   ],
+   [
+    67,
+    1
+   ],
+   [
+    71,
+    1
+   ],
+   [
+    76,
+    1
+   ],
+   [
+    77,
+    1
+   ],
+   [
+    80,
+    1
+   ],
+   [
+    84,
+    1
+   ],
+   [
+    85,
+    1
+   ],
+   [
+    86,
+    1
+   ],
+   [
+    102,
+    1
+   ],
+   [
+    113,
+    1
+   ],
+   [
+    116,
+    1
+   ],
+   [
+    119,
+    1
+   ],
+   [
+    138,
+    1
+   ],
+   [
+    218,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/c#statementCount": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#externalCallCount": [
+   [
+    0,
+    375
+   ],
+   [
+    1,
+    413
+   ],
+   [
+    2,
+    391
+   ],
+   [
+    3,
+    252
+   ],
+   [
+    4,
+    223
+   ],
+   [
+    5,
+    205
+   ],
+   [
+    6,
+    182
+   ],
+   [
+    7,
+    135
+   ],
+   [
+    8,
+    133
+   ],
+   [
+    9,
+    117
+   ],
+   [
+    10,
+    95
+   ],
+   [
+    11,
+    81
+   ],
+   [
+    12,
+    65
+   ],
+   [
+    13,
+    53
+   ],
+   [
+    14,
+    54
+   ],
+   [
+    15,
+    45
+   ],
+   [
+    16,
+    36
+   ],
+   [
+    17,
+    34
+   ],
+   [
+    18,
+    30
+   ],
+   [
+    19,
+    29
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    21,
+    32
+   ],
+   [
+    22,
+    27
+   ],
+   [
+    23,
+    17
+   ],
+   [
+    24,
+    13
+   ],
+   [
+    25,
+    12
+   ],
+   [
+    26,
+    10
+   ],
+   [
+    27,
+    13
+   ],
+   [
+    28,
+    10
+   ],
+   [
+    29,
+    10
+   ],
+   [
+    30,
+    6
+   ],
+   [
+    31,
+    3
+   ],
+   [
+    32,
+    6
+   ],
+   [
+    33,
+    2
+   ],
+   [
+    34,
+    9
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    36,
+    2
+   ],
+   [
+    37,
+    3
+   ],
+   [
+    38,
+    3
+   ],
+   [
+    39,
+    2
+   ],
+   [
+    41,
+    2
+   ],
+   [
+    42,
+    2
+   ],
+   [
+    43,
+    1
+   ],
+   [
+    44,
+    1
+   ],
+   [
+    47,
+    2
+   ],
+   [
+    48,
+    1
+   ],
+   [
+    49,
+    1
+   ],
+   [
+    51,
+    1
+   ],
+   [
+    54,
+    1
+   ],
+   [
+    67,
+    1
+   ],
+   [
+    77,
+    1
+   ],
+   [
+    94,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#loopCount": [
+   [
+    0,
+    2362
+   ],
+   [
+    1,
+    537
+   ],
+   [
+    2,
+    143
+   ],
+   [
+    3,
+    57
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    13,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#memberCount": [
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    8,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#maxLoopNesting": [
+   [
+    0,
+    2362
+   ],
+   [
+    1,
+    631
+   ],
+   [
+    2,
+    152
+   ],
+   [
+    3,
+    26
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#candidateCount": [
+   [
+    2,
+    13
+   ]
+  ],
+  "https://ontosys.io/ns/code#sectionsFound": [
+   [
+    116,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/c#complexity": [
+   [
+    1,
+    12
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#fileCount": [
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    8,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#islands": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/c#arity": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "https://ontosys.io/ns/code#unlinkedCount": [
+   [
+    17,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#commentsFound": [
+   [
+    3511,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#filesFailed": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#commentsKept": [
+   [
+    3511,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#level": [
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    87
+   ],
+   [
+    3,
+    18
+   ]
+  ],
+  "https://ontosys.io/ns/code#filesParsed": [
+   [
+    175,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#loopDepth": [
+   [
+    1,
+    1114
+   ],
+   [
+    2,
+    278
+   ],
+   [
+    3,
+    42
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#linksFailed": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#blobsMissing": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#cParseErrorNodes": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#textsDiffering": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#degree": [
+   [
+    0,
+    289
+   ],
+   [
+    1,
+    171
+   ],
+   [
+    2,
+    50
+   ],
+   [
+    3,
+    9
+   ]
+  ],
+  "https://ontosys.io/ns/code#commitsKept": [
+   [
+    1,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#sectionsKept": [
+   [
+    116,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#lossyFiles": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/c#parseErrors": [
+   [
+    0,
+    5
+   ]
+  ],
+  "https://ontosys.io/ns/code#mentionsFound": [
+   [
+    1867,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#mentionsKept": [
+   [
+    1867,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#lossyMessages": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#touchedUnread": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#documentsRead": [
+   [
+    11,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#tagsFound": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#mergeRequests": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#mentionsLinked": [
+   [
+    523,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#filesRead": [
+   [
+    193,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#notesFound": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#notesKept": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#tagsKept": [
+   [
+    0,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#commitsFound": [
+   [
+    1,
+    1
+   ]
+  ],
+  "https://ontosys.io/ns/code#base": [
+   [
+    2,
+    6
+   ]
+  ]
+ },
+ "examples": {
+  "https://ontosys.io/ns/code#islands": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#documentsRead": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "11"
+   }
+  },
+  "https://ontosys.io/ns/code#mentionsEndLine": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/ONTOSYS.CLI.md/fe4e448ad440/mention/36",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/ONTOSYS.CLI.md/fe4e448ad440/mention/36"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "12"
+   }
+  },
+  "https://ontosys.io/ns/code#filesParsed": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "175"
+   }
+  },
+  "https://ontosys.io/ns/code#fileCount": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/code#tip": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/ref/refs/heads/main",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/ref/refs/heads/main"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   }
+  },
+  "https://ontosys.io/ns/code#ofBuild": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   }
+  },
+  "https://ontosys.io/ns/code#commentsInside": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/explorer.spec.mjs/3cfcd15d033e",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/explorer.spec.mjs/3cfcd15d033e"
+   },
+   "o": {
+    "label": "CATALOG",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/explorer.spec.mjs/const/CATALOG",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/explorer.spec.mjs/const/CATALOG"
+   }
+  },
+  "https://ontosys.io/ns/code#readsLanguage": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "TypeScript"
+   }
+  },
+  "https://ontosys.io/ns/code#candidates": {
+   "s": {
+    "label": "class_iri",
+    "short": "https://ontosys.io/id/ontosys/xsym/class_iri~f5941f95",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/xsym/class_iri~f5941f95"
+   },
+   "o": {
+    "label": "class_iri",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/entities.rs/fn/class_iri~CodeEntity-for-Trait",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/entities.rs/fn/class_iri~CodeEntity-for-Trait"
+   }
+  },
+  "http://example.org/code/importAlias": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/import/node:test",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/import/node:test"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "test"
+   }
+  },
+  "http://example.org/code/documentation": {
+   "s": {
+    "label": "web/tests/fixtures/gen_generic.py",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen_generic.py",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen_generic.py"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Generate the generic explorer fixture: one build of a non-PostgreSQL project\nin the shape the Rust / Python / TypeScript extractors emit today (classes\noutside ontosys's namespaces, unlabelled imports, everything hanging off the\nproject node), sorted and de-duplicated like ontosys's canonical output.\n\n  generic.nt  project \"demo\": 30 functions (paged: > one 24-member page),\n              3 structs, 4 unlabelled imports, parameters per function,\n              ontosys's vocabulary declaring PostgreSQL classes with no\n              instances, plus 2 lines that are not valid N-Triples (copied from real\n              extractor defects) which `serve` must skip, not refuse.\n\nRun from anywhere: python3 web/tests/fixtures/gen_generic.py"
+   }
+  },
+  "http://example.org/code/isGlobImport": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/import/super_glob",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/import/super_glob"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "https://ontosys.io/ns/code#definitionSha256": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "256c5f02c8dd2020552c49a9dd22e34396e545a7f6098fed8aa5b0130707ded6"
+   }
+  },
+  "https://ontosys.io/ns/c#signature": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "int zero_trip(int *, int, int)"
+   }
+  },
+  "http://example.org/code/typeAnnotation": {
+   "s": {
+    "label": "view",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Value"
+   }
+  },
+  "https://ontosys.io/ns/code#kind": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/lib/rust/src/parser/comment_extractor.rs/f61dd67d299e",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/lib/rust/src/parser/comment_extractor.rs/f61dd67d299e"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#Task",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#Task"
+   }
+  },
+  "https://ontosys.io/ns/code#ontosysDirty": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "false"
+   }
+  },
+  "https://ontosys.io/ns/code#selfCalls": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#baseType": {
+   "s": {
+    "label": "view",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Value"
+   }
+  },
+  "http://example.org/code/startColumn": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#lossyFiles": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "http://example.org/code/hasAttribute": {
+   "s": {
+    "label": "view_includes_removed_added_changed_without_duplicate_links",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/view_includes_removed_added_changed_without_duplicate_links",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/view_includes_removed_added_changed_without_duplicate_links"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "#[tokio::test]"
+   }
+  },
+  "http://example.org/code/isAsync": {
+   "s": {
+    "label": "waitIdle",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "http://example.org/code/hasTypeParameter": {
+   "s": {
+    "label": "group",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group"
+   },
+   "o": {
+    "label": "'a",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group/generic/%27a",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group/generic/%27a"
+   }
+  },
+  "http://example.org/code/variantIndex": {
+   "s": {
+    "label": "Current",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side/variant/Current",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side/variant/Current"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "http://example.org/code/hasImport": {
+   "s": {
+    "label": "web/tests/ui/playwright.config.mjs",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs"
+   },
+   "o": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig"
+   }
+  },
+  "http://example.org/code/hasStruct": {
+   "s": {
+    "label": "web/src/lib.rs",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs"
+   },
+   "o": {
+    "label": "AppState",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState"
+   }
+  },
+  "https://ontosys.io/ns/code#linksFailed": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#importedName": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "defineConfig"
+   }
+  },
+  "http://example.org/code/isTupleStruct": {
+   "s": {
+    "label": "AppState",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "false"
+   }
+  },
+  "https://ontosys.io/ns/code#build": {
+   "s": {
+    "label": "ontosys",
+    "short": "http://example.org/data/project/ontosys",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   }
+  },
+  "http://example.org/code/isUnsafe": {
+   "s": {
+    "label": "view_includes_removed_added_changed_without_duplicate_links",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/view_includes_removed_added_changed_without_duplicate_links",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/view_includes_removed_added_changed_without_duplicate_links"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "false"
+   }
+  },
+  "https://ontosys.io/ns/code#degree": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/code#upperClass": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#ON2",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#ON2"
+   }
+  },
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#NarrativesRead",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#NarrativesRead"
+   }
+  },
+  "https://ontosys.io/ns/code#tagsKept": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#level": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/lib/rust/CHANGELOG.md/eff1a94d1067",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/lib/rust/CHANGELOG.md/eff1a94d1067"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/c#macroParameters": {
+   "s": {
+    "label": "RETRY",
+    "short": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "(n)"
+   }
+  },
+  "https://ontosys.io/ns/c#definedIn": {
+   "s": {
+    "label": "RETRY",
+    "short": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY"
+   },
+   "o": {
+    "label": "lib/rust/tests/fixtures/complexity/probes.c",
+    "short": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c"
+   }
+  },
+  "http://example.org/code/visibility": {
+   "s": {
+    "label": "test",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/const/test",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/const/test"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "private"
+   }
+  },
+  "http://codeontology.org/ontology/hasMethod": {
+   "s": {
+    "label": "web/tests/ui/generic.spec.mjs",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs"
+   },
+   "o": {
+    "label": "waitIdle",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle"
+   }
+  },
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf": {
+   "s": {
+    "label": "Sink",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/trait/Sink",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/trait/Sink"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Sync"
+   }
+  },
+  "http://example.org/code/isUnitStruct": {
+   "s": {
+    "label": "Plain",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/struct/Plain",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/struct/Plain"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "https://ontosys.io/ns/code#commitsFound": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "1"
+   }
+  },
+  "https://ontosys.io/ns/code#shallow": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "false"
+   }
+  },
+  "https://ontosys.io/ns/code#cyclomatic": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3"
+   }
+  },
+  "https://ontosys.io/ns/code#docEndLine": {
+   "s": {
+    "label": "Mode",
+    "short": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/v1/spec.go/type/Mode",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/v1/spec.go/type/Mode"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "6"
+   }
+  },
+  "https://ontosys.io/ns/c#endLine": {
+   "s": {
+    "label": "RETRY",
+    "short": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3"
+   }
+  },
+  "https://ontosys.io/ns/code#startOffset": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "157"
+   }
+  },
+  "https://ontosys.io/ns/code#ontosysVersion": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "0.22.3"
+   }
+  },
+  "https://ontosys.io/ns/code#typeVia": {
+   "s": {
+    "label": "_protocol",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/pipeline/states.rs/struct/Session/field/_protocol",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/pipeline/states.rs/struct/Session/field/_protocol"
+   },
+   "o": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/pipeline/states.rs/import/std_marker_PhantomData",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/pipeline/states.rs/import/std_marker_PhantomData"
+   }
+  },
+  "https://ontosys.io/ns/code#resolvesTo": {
+   "s": {
+    "label": "SLOW",
+    "short": "https://ontosys.io/id/ontosys/sym/SLOW",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/sym/SLOW"
+   },
+   "o": {
+    "label": "SLOW",
+    "short": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/fixtures.c/SLOW",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/fixtures.c/SLOW"
+   }
+  },
+  "https://ontosys.io/ns/code#commentsKept": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3511"
+   }
+  },
+  "https://ontosys.io/ns/code#commentsFound": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3511"
+   }
+  },
+  "http://example.org/code/endLine": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "24"
+   }
+  },
+  "https://ontosys.io/ns/code#mentionsLinked": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "523"
+   }
+  },
+  "https://ontosys.io/ns/code#mentionsPerson": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/lib/rust/src/narratives/people.rs/335b7fb65c2d",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/lib/rust/src/narratives/people.rs/335b7fb65c2d"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/person/c81f15e2cd7a4585",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/person/c81f15e2cd7a4585"
+   }
+  },
+  "https://ontosys.io/ns/code#initializer": {
+   "s": {
+    "label": "test",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/const/test",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/const/test"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "require('node:test')"
+   }
+  },
+  "https://ontosys.io/ns/code#cParseErrorNodes": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#mentionIn": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab"
+   }
+  },
+  "https://ontosys.io/ns/code#startLine": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "23"
+   }
+  },
+  "https://ontosys.io/ns/code#blockerText": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "x < y"
+   }
+  },
+  "http://example.org/code/aliasedType": {
+   "s": {
+    "label": "Shared",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/type/Shared",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/type/Shared"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Arc<AppState>"
+   }
+  },
+  "https://ontosys.io/ns/code#builtAs": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   }
+  },
+  "http://example.org/code/isConst": {
+   "s": {
+    "label": "view_includes_removed_added_changed_without_duplicate_links",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/view_includes_removed_added_changed_without_duplicate_links",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/view_includes_removed_added_changed_without_duplicate_links"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "false"
+   }
+  },
+  "http://example.org/code/implements": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/impl/Sink-for-Plain",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/impl/Sink-for-Plain"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Sink"
+   }
+  },
+  "https://ontosys.io/ns/code#typeShape": {
+   "s": {
+    "label": "total",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/enum/Progress/variant/Start/field/total",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/enum/Progress/variant/Start/field/total"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "optional"
+   }
+  },
+  "http://codeontology.org/ontology/hasParameter": {
+   "s": {
+    "label": "waitIdle",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle"
+   },
+   "o": {
+    "label": "page",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle/param/0",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle/param/0"
+   }
+  },
+  "https://ontosys.io/ns/code#filesFailed": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#authoredBy": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/person/b3443b3ded80e612",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/person/b3443b3ded80e612"
+   }
+  },
+  "https://ontosys.io/ns/code#boundClass": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#SizeBound",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#SizeBound"
+   }
+  },
+  "https://ontosys.io/ns/code#unlinkedCount": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "17"
+   }
+  },
+  "https://ontosys.io/ns/code#subject": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "ontosys 0.22.3"
+   }
+  },
+  "https://ontosys.io/ns/code#extension": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": ".yml"
+   }
+  },
+  "http://example.org/code/isReference": {
+   "s": {
+    "label": "self",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/fn/view/param/0",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/fn/view/param/0"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "http://example.org/code/hasVariant": {
+   "s": {
+    "label": "Side",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side"
+   },
+   "o": {
+    "label": "Current",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side/variant/Current",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side/variant/Current"
+   }
+  },
+  "http://example.org/code/typeBound": {
+   "s": {
+    "label": "F",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/pipeline/states.rs/trait/HasFeature/generic/F",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/pipeline/states.rs/trait/HasFeature/generic/F"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Feature"
+   }
+  },
+  "https://ontosys.io/ns/code#blobsMissing": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#externalCallCount": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#basis": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "exact-shape"
+   }
+  },
+  "https://ontosys.io/ns/code#refName": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/ref/refs/heads/main",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/ref/refs/heads/main"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "refs/heads/main"
+   }
+  },
+  "https://ontosys.io/ns/code#reason": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#DataDependentLoop",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#DataDependentLoop"
+   }
+  },
+  "https://ontosys.io/ns/code#inCallCycle": {
+   "s": {
+    "label": "walk",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/parser/typescript_parser.rs/fn/walk",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/parser/typescript_parser.rs/fn/walk"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/cycle/3dac225bd8e06d40d3170985b580e033",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/cycle/3dac225bd8e06d40d3170985b580e033"
+   }
+  },
+  "https://ontosys.io/ns/code#loopCount": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/code#filesRead": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "193"
+   }
+  },
+  "https://ontosys.io/ns/code#evidenceText": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/skip_continue/finding/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/skip_continue/finding/1"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "nested loops both over n"
+   }
+  },
+  "http://example.org/code/isSelfParameter": {
+   "s": {
+    "label": "self",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/fn/view/param/0",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/fn/view/param/0"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "https://ontosys.io/ns/code#notesFound": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#text": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "ontosys 0.22.3\n"
+   }
+  },
+  "https://ontosys.io/ns/code#mentionsLine": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/ONTOSYS.CLI.md/fe4e448ad440/mention/36",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/ONTOSYS.CLI.md/fe4e448ad440/mention/36"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "12"
+   }
+  },
+  "https://ontosys.io/ns/code#docStartLine": {
+   "s": {
+    "label": "Mode",
+    "short": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/v1/spec.go/type/Mode",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/v1/spec.go/type/Mode"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "5"
+   }
+  },
+  "https://ontosys.io/ns/code#candidateCount": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/lib/rust/src/parser/rust_parser.rs/24fef1107172/mention/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/lib/rust/src/parser/rust_parser.rs/24fef1107172/mention/1"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/code#findingKind": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/skip_continue/finding/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/skip_continue/finding/1"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#SameCollectionNestedLoops",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#SameCollectionNestedLoops"
+   }
+  },
+  "http://codeontology.org/ontology/hasField": {
+   "s": {
+    "label": "AppState",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState"
+   },
+   "o": {
+    "label": "view",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view"
+   }
+  },
+  "http://example.org/code/hasTrait": {
+   "s": {
+    "label": "lib/rust/src/report.rs",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs"
+   },
+   "o": {
+    "label": "Sink",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/trait/Sink",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/trait/Sink"
+   }
+  },
+  "https://ontosys.io/ns/code#hasAssociatedType": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet"
+   },
+   "o": {
+    "label": "Item",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet/type/Item",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet/type/Item"
+   }
+  },
+  "https://ontosys.io/ns/code#workingTreeDirty": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "false"
+   }
+  },
+  "http://example.org/code/defaultType": {
+   "s": {
+    "label": "Item",
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet/type/Item",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet/type/Item"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Triple"
+   }
+  },
+  "http://example.org/code/language": {
+   "s": {
+    "label": "web/tests/ui/playwright.config.mjs",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "JavaScript"
+   }
+  },
+  "https://ontosys.io/ns/code#ontosysCommit": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "690b0e4cc0f44b524acebca716429a49ae789583"
+   }
+  },
+  "https://ontosys.io/ns/c#isStatic": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "false"
+   }
+  },
+  "https://ontosys.io/ns/code#mergeRequests": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#mentionsKept": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "1867"
+   }
+  },
+  "https://ontosys.io/ns/c#parseErrors": {
+   "s": {
+    "label": "lib/rust/tests/fixtures/complexity/probes.c",
+    "short": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#complexitySha256": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "04448c3494e9788bc8cd65f525856be9ad3e565f801cb670ce8a53d7805a85d1"
+   }
+  },
+  "https://ontosys.io/ns/code#lossyMessages": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#transitiveLoopDepth": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/code#isOptional": {
+   "s": {
+    "label": "replicas",
+    "short": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/ts/spec.ts/trait/Spec/field/replicas",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/ts/spec.ts/trait/Spec/field/replicas"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "https://ontosys.io/ns/code#refOf": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/ref/refs/heads/main",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/ref/refs/heads/main"
+   },
+   "o": {
+    "label": "ontosys",
+    "short": "http://example.org/data/project/ontosys",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys"
+   }
+  },
+  "https://ontosys.io/ns/code#inputsSha256": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "36fcbc1f323a99178578b5a009a29f9fa5db10e4a7899647a10bb3d5e64799cc"
+   }
+  },
+  "https://ontosys.io/ns/code#committedBy": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/person/b3443b3ded80e612",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/person/b3443b3ded80e612"
+   }
+  },
+  "https://ontosys.io/ns/c#bodyHash": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "f42174f7f00f8d2d"
+   }
+  },
+  "https://ontosys.io/ns/code#hasBlocker": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/estimate"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1"
+   }
+  },
+  "http://example.org/code/returnType": {
+   "s": {
+    "label": "urlencoding_decode",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/urlencoding_decode",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/urlencoding_decode"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "String"
+   }
+  },
+  "https://ontosys.io/ns/code#endByte": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "1145"
+   }
+  },
+  "https://ontosys.io/ns/code#notesKept": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "http://example.org/code/startLine": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "24"
+   }
+  },
+  "https://ontosys.io/ns/code#textsDiffering": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "http://example.org/code/filePath": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/file/web/tests/ui/package.json",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/file/web/tests/ui/package.json"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "web/tests/ui/package.json"
+   }
+  },
+  "https://ontosys.io/ns/code#memberCount": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/cycle/e83f50d58a9ee0cdc3dfe8ef0400c1f1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/cycle/e83f50d58a9ee0cdc3dfe8ef0400c1f1"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/code#typeRef": {
+   "s": {
+    "label": "explorer",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/explorer",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/explorer"
+   },
+   "o": {
+    "label": "Explorer",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/struct/Explorer",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/struct/Explorer"
+   }
+  },
+  "http://example.org/code/hasEnum": {
+   "s": {
+    "label": "web/src/explorer.rs",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs"
+   },
+   "o": {
+    "label": "Side",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side"
+   }
+  },
+  "http://www.w3.org/2000/01/rdf-schema#label": {
+   "s": {
+    "label": "writeln!",
+    "short": "https://ontosys.io/id/ontosys/xsym/writeln!",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/xsym/writeln!"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "writeln!"
+   }
+  },
+  "http://example.org/code/position": {
+   "s": {
+    "label": "'a",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group/generic/%27a",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group/generic/%27a"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#blockedBy": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/estimate"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#DataDependentLoop",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#DataDependentLoop"
+   }
+  },
+  "https://ontosys.io/ns/code#modulePath": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/go.mod",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/go.mod"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "example.com/x"
+   }
+  },
+  "https://ontosys.io/ns/code#maxLoopNesting": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/code#inModule": {
+   "s": {
+    "label": "cli/tests/fixtures/members/go/v1/spec.go",
+    "short": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/v1/spec.go",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/v1/spec.go"
+   },
+   "o": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/go.mod",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/go.mod"
+   }
+  },
+  "https://ontosys.io/ns/c#calls": {
+   "s": {
+    "label": "walk",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk"
+   },
+   "o": {
+    "label": "walk",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk"
+   }
+  },
+  "https://ontosys.io/ns/code#lowerClass": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#O1",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#O1"
+   }
+  },
+  "https://ontosys.io/ns/c#line": {
+   "s": {
+    "label": "RETRY",
+    "short": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3"
+   }
+  },
+  "https://ontosys.io/ns/code#assumes": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#LoopShapeAssumption",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#LoopShapeAssumption"
+   }
+  },
+  "https://ontosys.io/ns/code#inFunction": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2"
+   },
+   "o": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   }
+  },
+  "https://ontosys.io/ns/code#sizeExpression": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "n"
+   }
+  },
+  "https://ontosys.io/ns/c#parameters": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "int * a, int n, int k"
+   }
+  },
+  "https://ontosys.io/ns/c#value": {
+   "s": {
+    "label": "RETRY",
+    "short": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "for (;;)"
+   }
+  },
+  "https://ontosys.io/ns/code#unlinkedBecause": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/logic.test.cjs/282147888b07",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/logic.test.cjs/282147888b07"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#NotInGraph",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#NotInGraph"
+   }
+  },
+  "https://ontosys.io/ns/c#path": {
+   "s": {
+    "label": "lib/rust/tests/fixtures/complexity/probes.c",
+    "short": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "lib/rust/tests/fixtures/complexity/probes.c"
+   }
+  },
+  "https://ontosys.io/ns/code#catalogVersion": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "v0 2026-11-09"
+   }
+  },
+  "https://ontosys.io/ns/code#initializerTruncated": {
+   "s": {
+    "label": "CASES",
+    "short": "http://example.org/data/project/ontosys/file/cli/tests/term_cases.rs/const/CASES",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/cli/tests/term_cases.rs/const/CASES"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "https://ontosys.io/ns/code#sectionsFound": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "116"
+   }
+  },
+  "http://example.org/code/forType": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/impl/inherent-for-Explorer",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/impl/inherent-for-Explorer"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "Explorer"
+   }
+  },
+  "https://ontosys.io/ns/code#touchedUnread": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "http://example.org/code/hasFile": {
+   "s": {
+    "label": "ontosys",
+    "short": "http://example.org/data/project/ontosys",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/file/web/tests/ui/package.json",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/file/web/tests/ui/package.json"
+   }
+  },
+  "https://ontosys.io/ns/code#base": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/draw/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/draw/estimate"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/c#includes": {
+   "s": {
+    "label": "lib/rust/tests/fixtures/complexity/probes.c",
+    "short": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c"
+   },
+   "o": {
+    "label": "string.h",
+    "short": "https://ontosys.io/id/ontosys/sysheader/string.h",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/sysheader/string.h"
+   }
+  },
+  "http://example.org/code/isMutable": {
+   "s": {
+    "label": "loaded",
+    "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/fn/new/param/0",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/fn/new/param/0"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "https://ontosys.io/ns/code#exactForm": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/lib/rust/tests/fixtures/complexity/probes.rs/fn/sort_names/estimate",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/lib/rust/tests/fixtures/complexity/probes.rs/fn/sort_names/estimate"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "n^2 log n"
+   }
+  },
+  "https://ontosys.io/ns/code#blob": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "fc8e6066129929b402f7e895a3a3aac883652655"
+   }
+  },
+  "https://ontosys.io/ns/code#committedAt": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "lang": null,
+    "type": "literal",
+    "value": "2026-12-21T05:54:58Z"
+   }
+  },
+  "https://ontosys.io/ns/code#endOffset": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "186"
+   }
+  },
+  "https://ontosys.io/ns/code#estimates": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   }
+  },
+  "https://ontosys.io/ns/code#sectionsKept": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "116"
+   }
+  },
+  "https://ontosys.io/ns/code#tagsFound": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#graphSha256": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "42734cbf9124081a4aafb841bbcb48b1da08ba8e1c69dd773b2ca3a6e4735b7d"
+   }
+  },
+  "https://ontosys.io/ns/code#commit": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "9f4d42d2cffb366e7450dc84e7529dd590178965"
+   }
+  },
+  "https://ontosys.io/ns/code#cognitive": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3"
+   }
+  },
+  "https://ontosys.io/ns/code#assumptionText": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "each loop runs at most its bound"
+   }
+  },
+  "https://ontosys.io/ns/code#statementCount": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "4"
+   }
+  },
+  "https://ontosys.io/ns/c#startLine": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "23"
+   }
+  },
+  "https://ontosys.io/ns/code#fanIn": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#documents": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/fixtures/gen_generic.py/52120444126c",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/fixtures/gen_generic.py/52120444126c"
+   },
+   "o": {
+    "label": "web/tests/fixtures/gen_generic.py",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen_generic.py",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen_generic.py"
+   }
+  },
+  "https://ontosys.io/ns/c#returnType": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "int"
+   }
+  },
+  "https://ontosys.io/ns/code#touched": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+   },
+   "o": {
+    "label": "web/tests/ui/playwright.config.mjs",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs"
+   }
+  },
+  "https://ontosys.io/ns/code#commitsKept": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "1"
+   }
+  },
+  "https://ontosys.io/ns/code#notRead": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml"
+   }
+  },
+  "https://ontosys.io/ns/code#loopDepth": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/c#complexity": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3"
+   }
+  },
+  "https://ontosys.io/ns/code#fanOut": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "0"
+   }
+  },
+  "https://ontosys.io/ns/code#boundExpression": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "n"
+   }
+  },
+  "https://ontosys.io/ns/code#calls": {
+   "s": {
+    "label": "walk",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk"
+   },
+   "o": {
+    "label": "walk",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/walk"
+   }
+  },
+  "https://ontosys.io/ns/code#precedes": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/58229bb4618e",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/58229bb4618e"
+   },
+   "o": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig"
+   }
+  },
+  "https://ontosys.io/ns/code#redactEmails": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+    "lang": null,
+    "type": "literal",
+    "value": "true"
+   }
+  },
+  "http://example.org/code/hasSubmodule": {
+   "s": {
+    "label": "web/src/lib.rs",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs"
+   },
+   "o": {
+    "label": "tests",
+    "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/module/tests",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/module/tests"
+   }
+  },
+  "https://ontosys.io/ns/code#startByte": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "1036"
+   }
+  },
+  "https://ontosys.io/ns/code#mentions": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/fixtures/gen_generic.py/52120444126c/mention/2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/fixtures/gen_generic.py/52120444126c/mention/2"
+   },
+   "o": {
+    "label": "web/tests/fixtures/gen_generic.py",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen_generic.py",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen_generic.py"
+   }
+  },
+  "https://ontosys.io/ns/code#blockedCallee": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/fixtures.c/p/blocker/1",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/fixtures.c/p/blocker/1"
+   },
+   "o": {
+    "label": "u",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/fixtures.c/u",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/fixtures.c/u"
+   }
+  },
+  "https://ontosys.io/ns/code#inFile": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+   },
+   "o": {
+    "label": "web/tests/ui/playwright.config.mjs",
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs"
+   }
+  },
+  "https://ontosys.io/ns/code#position": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+   },
+   "o": {
+    "label": null,
+    "short": "https://ontosys.io/ns/code#Elsewhere",
+    "type": "iri",
+    "value": "https://ontosys.io/ns/code#Elsewhere"
+   }
+  },
+  "https://ontosys.io/ns/code#heading": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/narrative/lib/rust/CHANGELOG.md/eff1a94d1067",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/narrative/lib/rust/CHANGELOG.md/eff1a94d1067"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "0.7"
+   }
+  },
+  "https://ontosys.io/ns/code#mentionsFound": {
+   "s": {
+    "label": null,
+    "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "1867"
+   }
+  },
+  "https://ontosys.io/ns/code#maxNesting": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "2"
+   }
+  },
+  "https://ontosys.io/ns/c#arity": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "3"
+   }
+  },
+  "https://ontosys.io/ns/c#statementCount": {
+   "s": {
+    "label": "zero_trip",
+    "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+    "type": "iri",
+    "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "lang": null,
+    "type": "literal",
+    "value": "4"
+   }
+  },
+  "http://example.org/code/importPath": {
+   "s": {
+    "label": null,
+    "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig",
+    "type": "iri",
+    "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig"
+   },
+   "o": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#string",
+    "lang": null,
+    "type": "literal",
+    "value": "@playwright/test"
+   }
+  }
+ },
+ "typeExamples": {
+  "https://ontosys.io/ns/code#GrowthEstimate": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/estimate"
+  },
+  "https://ontosys.io/ns/code#AnalysedFunction": {
+   "label": "zero_trip",
+   "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+  },
+  "http://example.org/code/TypeAlias": {
+   "label": "Shared",
+   "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/type/Shared",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/type/Shared"
+  },
+  "http://example.org/code/Implementation": {
+   "label": null,
+   "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/impl/inherent-for-Explorer",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/impl/inherent-for-Explorer"
+  },
+  "http://example.org/code/EnumVariant": {
+   "label": "Current",
+   "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side/variant/Current",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side/variant/Current"
+  },
+  "http://example.org/code/TypeParameter": {
+   "label": "F",
+   "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/blocking/generic/F",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/blocking/generic/F"
+  },
+  "https://ontosys.io/ns/code#Ref": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/ref/refs/heads/main",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/ref/refs/heads/main"
+  },
+  "https://ontosys.io/ns/code#DocumentSection": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/narrative/lib/rust/CHANGELOG.md/eff1a94d1067",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/narrative/lib/rust/CHANGELOG.md/eff1a94d1067"
+  },
+  "http://example.org/code/Struct": {
+   "label": "AppState",
+   "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState"
+  },
+  "http://codeontology.org/ontology/Field": {
+   "label": "view",
+   "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/struct/AppState/field/view"
+  },
+  "http://codeontology.org/ontology/Module": {
+   "label": "tests",
+   "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/module/tests",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/module/tests"
+  },
+  "https://ontosys.io/ns/code#Comment": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/playwright.config.mjs/5858c59381b2"
+  },
+  "https://ontosys.io/ns/code#TextFile": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/file/web/tests/ui/package.json",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/file/web/tests/ui/package.json"
+  },
+  "https://ontosys.io/ns/code#Person": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/person/c81f15e2cd7a4585",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/person/c81f15e2cd7a4585"
+  },
+  "https://ontosys.io/ns/code#CallCycle": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/cycle/e83f50d58a9ee0cdc3dfe8ef0400c1f1",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/cycle/e83f50d58a9ee0cdc3dfe8ef0400c1f1"
+  },
+  "http://example.org/code/Constant": {
+   "label": "test",
+   "short": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/const/test",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/tests/ui/logic.test.cjs/const/test"
+  },
+  "http://usefulinc.com/ns/doap#Project": {
+   "label": "ontosys",
+   "short": "http://example.org/data/project/ontosys",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys"
+  },
+  "http://example.org/code/Import": {
+   "label": null,
+   "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs/import/@playwright/test.defineConfig"
+  },
+  "https://ontosys.io/ns/c#ExternalSymbol": {
+   "label": "strlen",
+   "short": "https://ontosys.io/id/ontosys/sym/strlen",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/sym/strlen"
+  },
+  "https://ontosys.io/ns/code#Build": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917"
+  },
+  "https://ontosys.io/ns/code#Blocker": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/unknown_outer/blocker/1"
+  },
+  "https://ontosys.io/ns/code#Finding": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/skip_continue/finding/1",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/skip_continue/finding/1"
+  },
+  "https://ontosys.io/ns/c#Macro": {
+   "label": "RETRY",
+   "short": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/macro/lib/rust/tests/fixtures/complexity/probes.c/RETRY"
+  },
+  "https://ontosys.io/ns/code#NarrativesRead": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/narratives"
+  },
+  "http://example.org/code/LifetimeParameter": {
+   "label": "'a",
+   "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group/generic/%27a",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/fn/group/generic/%27a"
+  },
+  "https://ontosys.io/ns/code#GoModule": {
+   "label": null,
+   "short": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/go.mod",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/cli/tests/fixtures/members/go/go.mod"
+  },
+  "https://ontosys.io/ns/c#SystemHeader": {
+   "label": "string.h",
+   "short": "https://ontosys.io/id/ontosys/sysheader/string.h",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/sysheader/string.h"
+  },
+  "http://example.org/code/AssociatedType": {
+   "label": "Item",
+   "short": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet/type/Item",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/lib/rust/src/ontology/triples.rs/impl/IntoIterator-for-TripleSet/type/Item"
+  },
+  "http://example.org/code/StaticVariable": {
+   "label": "APP",
+   "short": "http://example.org/data/project/ontosys/file/web/src/lib.rs/static/APP~2",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/lib.rs/static/APP~2"
+  },
+  "https://ontosys.io/ns/code#UnreadExtension": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/build/36fcbc1f323a9917/not-read/.yml"
+  },
+  "https://ontosys.io/ns/code#ExternalSymbol": {
+   "label": "writeln!",
+   "short": "https://ontosys.io/id/ontosys/xsym/writeln!",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/xsym/writeln!"
+  },
+  "http://example.org/code/Enum": {
+   "label": "Side",
+   "short": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/src/explorer.rs/enum/Side"
+  },
+  "https://ontosys.io/ns/code#Commit": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/commit/9f4d42d2cffb366e7450dc84e7529dd590178965"
+  },
+  "http://codeontology.org/ontology/Function": {
+   "label": "waitIdle",
+   "short": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle"
+  },
+  "http://example.org/code/Variable": {
+   "label": "here",
+   "short": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen.py/const/here",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/tests/fixtures/gen.py/const/here"
+  },
+  "https://ontosys.io/ns/code#Mention": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/narrative/web/tests/ui/generic.spec.mjs/c803cea415ab/mention/1"
+  },
+  "https://ontosys.io/ns/c#SourceFile": {
+   "label": "lib/rust/tests/fixtures/complexity/probes.c",
+   "short": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/file/lib/rust/tests/fixtures/complexity/probes.c"
+  },
+  "http://codeontology.org/ontology/File": {
+   "label": "web/tests/ui/playwright.config.mjs",
+   "short": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/tests/ui/playwright.config.mjs"
+  },
+  "https://ontosys.io/ns/c#Function": {
+   "label": "zero_trip",
+   "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip"
+  },
+  "http://example.org/code/Trait": {
+   "label": "Sink",
+   "short": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/trait/Sink",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/lib/rust/src/report.rs/trait/Sink"
+  },
+  "https://ontosys.io/ns/code#Loop": {
+   "label": null,
+   "short": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2",
+   "type": "iri",
+   "value": "https://ontosys.io/id/ontosys/fn/lib/rust/tests/fixtures/complexity/probes.c/zero_trip/loop/2"
+  },
+  "http://codeontology.org/ontology/Parameter": {
+   "label": "page",
+   "short": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle/param/0",
+   "type": "iri",
+   "value": "http://example.org/data/project/ontosys/file/web/tests/ui/generic.spec.mjs/fn/waitIdle/param/0"
+  }
+ }
+}
