@@ -100,12 +100,29 @@ main { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
 .crumbs a { color: var(--muted); }
 
 /* ---- hero ---- */
-.hero { padding: 3.6rem 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero { padding: 3.6rem 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); position: relative; isolation: isolate; }
 .hero h1 b { color: var(--accent); font-weight: 500; }
 .hero h1 { margin-bottom: .45em; padding-bottom: .4em; border-bottom: 1px solid var(--line); max-width: 62rem; }
+/* the field behind the hero (src/home/field.js): a canvas as wide as the window, over a faint grid of dots */
+.hero-field { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; z-index: -1; pointer-events: none; overflow: hidden; }
+.hero-field canvas { display: block; width: 100%; height: 100%; }
+.hero-field::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.5px); background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 85%), linear-gradient(to bottom, transparent, #000 15%, #000 55%, transparent 95%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 25%, #000 85%), linear-gradient(to bottom, transparent, #000 15%, #000 55%, transparent 95%); mask-composite: intersect; }
 .claims { list-style: none; padding: 0; margin: 2rem 0 1.8rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; }
-.claims li { border-left: 2px solid var(--accent); padding: .1rem 0 .1rem 1rem; font-size: .93rem; color: var(--ink2); }
-.claims b { display: block; color: var(--ink); margin-bottom: .3rem; }
+.claims li { --c: var(--accent); display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: .75rem; align-items: center; align-content: start; border-left: 2px solid var(--c); padding: .2rem .6rem .5rem 1rem; font-size: .93rem; color: var(--ink2); background: linear-gradient(to right, color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 70%, transparent)); border-radius: 0 10px 10px 0; }
+.claims b { display: block; color: var(--ink); }
+.claim-t { grid-column: 1 / -1; margin-top: .6rem; }
+.claims .c-same { --c: var(--edge); } .claims .c-check { --c: var(--g-ONLogN); } .claims .c-rdf { --c: var(--hot); }
+.claim-ico { display: grid; place-items: center; width: 40px; height: 40px; margin: .3rem 0 0; border-radius: 11px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .35s; }
+.claim-ico svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.claim-ico .f { fill: color-mix(in srgb, currentColor 30%, transparent); }
+.claims li:hover .claim-ico { transform: translateY(-2px) rotate(-4deg); background: color-mix(in srgb, var(--c) 20%, transparent); }
+/* with the script: each icon draws itself in, one after another, when the claims first come into view */
+.claims.armed .claim-ico .s { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.4, 0, .2, 1); }
+.claims.armed .claim-ico .f { fill-opacity: 0; transition: fill-opacity .6s 1s; }
+.claims.seen .claim-ico .s { stroke-dashoffset: 0; } .claims.seen .claim-ico .f { fill-opacity: 1; }
+.claims.seen li:nth-child(2) .s { transition-delay: .18s; } .claims.seen li:nth-child(3) .s { transition-delay: .36s; } .claims.seen li:nth-child(4) .s { transition-delay: .54s; }
 @media (max-width: 1000px) { .claims { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .claims { grid-template-columns: 1fr; } }
 .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.2rem 0; }
@@ -309,3 +326,39 @@ form.contact .trap { position: absolute; left: -10000px; top: auto; width: 1px; 
 details.sign-up { margin: 0 0 1.5rem; max-width: 36rem; }
 details.sign-up summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; }
 form.contact .fields[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* a box that scrolls on its own takes the wheel only once clicked (src/site/site.js) */
+.wheel-on { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: -2px; }
+.wheel-tip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: var(--bg); font: 600 .78rem var(--sans); padding: .35rem .6rem; border-radius: 7px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.wheel-tip.show { opacity: .92; transform: none; }
+
+/* ---- "Use it": three ways in, as tabs, the code coloured at build time (tools/highlight.mjs) ---- */
+.use { --u: var(--accent); margin-top: 1.4rem; }
+.use .u-cli { --u: var(--accent); } .use .u-js { --u: var(--g-ONLogN); } .use .u-py { --u: var(--edge); }
+.use-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: .9rem; }
+.use-tab { display: flex; align-items: center; gap: .75rem; text-align: left; padding: .75rem .9rem; border-radius: 12px; cursor: pointer; font: 600 1rem var(--display); color: var(--ink2);
+  background: var(--card); border: 1px solid var(--line); border-bottom: 3px solid transparent; transition: border-color .2s, background .2s, color .2s, transform .2s; }
+.use-tab small { display: block; font: 400 .78rem var(--sans); color: var(--muted); margin-top: .1rem; }
+.use-tab svg { flex: none; width: 34px; height: 34px; padding: 6px; border-radius: 9px; fill: none; stroke: var(--u); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; background: color-mix(in srgb, var(--u) 12%, transparent); }
+.use-tab:hover { color: var(--ink); transform: translateY(-1px); }
+.use-tab[aria-selected="true"] { color: var(--ink); border-color: color-mix(in srgb, var(--u) 45%, var(--line)); border-bottom-color: var(--u); background: color-mix(in srgb, var(--u) 7%, var(--card)); }
+.use-tab[aria-selected="true"] svg { background: var(--u); stroke: var(--card); }
+.use-h { font-size: 1.05rem; margin: 1.4rem 0 .5rem; } .use-h small { font: 400 .85rem var(--sans); }
+.use.tabbed .use-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.use-win { --code: #0f1518; background: var(--code); border-radius: 14px; border: 1px solid #1f292e; box-shadow: var(--shadow), inset 0 3px 0 var(--u); overflow: hidden; }
+.use-bar { display: flex; align-items: center; justify-content: space-between; padding: .55rem .9rem .5rem 1.1rem; border-bottom: 1px solid #1d272c; }
+.use-lang { font: 600 .7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--u) 70%, #fff); }
+.use-copy { font: 600 .75rem var(--sans); color: #cfd8dc; background: #1a2327; border: 1px solid #2a363c; border-radius: 7px; padding: .25rem .6rem; cursor: pointer; }
+.use-copy:hover { background: #22303a; color: #fff; }
+.use-code { margin: 0; border: 0; border-radius: 0; background: none; color: #d9e1e5; font: 400 .84rem/1.7 var(--mono); padding: 1rem 1.2rem 1.2rem; overflow-x: auto; }
+.use-code code { font: inherit; }
+.use-say { margin: .7rem 0 0; color: var(--ink2); font-size: .92rem; max-width: 54rem; }
+.tk-c { color: #6f8290; font-style: italic; } .tk-k { color: #c3a6ff; } .tk-s { color: #f2cf6b; } .tk-n { color: #ff9e64; }
+.tk-f { color: #5fd7c8; } .tk-p { color: #8a9aa5; } .tk-cmd { color: #5fd7c8; font-weight: 600; } .tk-sub { color: #9be7a4; } .tk-fl { color: #c3a6ff; } .tk-u { color: #8fb9ff; }
+.tk-sk { color: #ff8fb1; font-weight: 600; } .tk-sv { color: #9be7a4; } .tk-si { color: #8fb9ff; } .tk-sp { color: #ffb38a; }
+@media (max-width: 720px) { .use-tabs { grid-template-columns: 1fr; gap: .4rem; } .use-tab { padding: .55rem .75rem; } .use-tab small { display: inline; margin-left: .4rem; } .use-code { font-size: .78rem; padding: .8rem .9rem 1rem; } }
+/* every h2 and h3 links to itself (tools/site.mjs, anchored) */
+.hash { margin-left: .35em; color: var(--muted); text-decoration: none; font-weight: 400; opacity: 0; transition: opacity .15s, color .15s; }
+h2:hover > .hash, h3:hover > .hash, .hash:focus-visible { opacity: 1; }
+.hash:hover { color: var(--accent); }
+@media (hover: none) { .hash { opacity: .35; } }

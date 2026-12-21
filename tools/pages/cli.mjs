@@ -1,6 +1,6 @@
 // The command line: /cli/ (every command, and the guide ONTOSYS.CLI.md at the pin) and /cli/<command>/ (its --help
 // as the binary at the pin prints it, and what the guide says about it). From src/data/cli.json and ctx.doc("CLI").
-import { meta, page, crumbs, PIN, SITE, esc, fmt, at } from "../site.mjs";
+import { meta, page, crumbs, PIN, SITE, esc, fmt, at, clipText } from "../site.mjs";
 import { css, ld, words } from "./_ref.mjs";
 import { rewriter, sections } from "./_docs.mjs";
 
@@ -103,7 +103,7 @@ ${side}
 </div>`;
     out.push({
       path: `cli/${c.name}/index.html`, priority: 0.6,
-      html: page({ section: "cli", head: meta({ title: `ontosys ${c.name}: ${c.about} | ontosys`, description: `ontosys ${c.name}: ${c.about}. Its --help at ${PIN.tag}, and what the guide says about it.`, path }) + css + ld({ "@context": "https://schema.org", "@type": "TechArticle", headline: `ontosys ${c.name}`, description: c.about, url: SITE.url + path, about: { "@type": "SoftwareApplication", name: "ontosys", softwareVersion: C.version } }), body }),
+      html: page({ section: "cli", head: meta({ title: clipText(`ontosys ${c.name}: ${c.about}`, 66), description: clipText(`ontosys ${c.name}: ${c.about}. Its --help at ${PIN.tag}, and what the guide says about it.`, 160), path }) + css + ld({ "@context": "https://schema.org", "@type": "TechArticle", headline: `ontosys ${c.name}`, description: c.about, url: SITE.url + path, about: { "@type": "SoftwareApplication", name: "ontosys", softwareVersion: C.version } }), body }),
     });
   });
   return out;

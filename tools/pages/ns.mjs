@@ -4,8 +4,8 @@
 // (how ontosys's own graph uses the term), with what the three builds a browser can load hold, asked at build time.
 import { statSync } from "node:fs";
 import { join } from "node:path";
-import { meta, page, crumbs, PIN, SITE, esc, fmt, at, mb } from "../site.mjs";
-import { NS, curie, localOf, ontoDir, kindDir, termPath, kindBadge, KINDS, slug, plural, words, clip, inline, ld, css, ttl, statementAt, headerOf, versionOf, highlight, lineAt, histogram, summary, barRow, legend, liveUse } from "./_ref.mjs";
+import { meta, page, crumbs, PIN, SITE, esc, fmt, at, mb, clipText } from "../site.mjs";
+import { NS, curie, localOf, ontoDir, kindDir, termPath, kindBadge, KINDS, slug, plural, words, clip, inline, ld, css, ttl, statementAt, headerOf, versionOf, highlight, lineAt, histogram, summary, barRow, legend, liveUse, KSHAPE, kindClass, glyph, nodeOf, nodeShape, nodeWord } from "./_ref.mjs";
 
 // the three pages of terms, by namespace
 const DIRS = [
@@ -16,6 +16,9 @@ const DIRS = [
 // positions say where, not how much: their spread is no figure
 const POSITION = /(?:Line|Column|Byte|Offset|^line|^position|variantIndex)$/;
 const SCRIPTS = ["/src/ref/ref.js"];
+// the terms the vocabulary's own page shows at work, in turn
+let awN = 0; // each drawing's own ids, unique on its page
+const FEATURED = ["calls", "transitiveLoopDepth", "AnalysedFunction", "upperClass", "ON2", "estimates", "mentions", "cyclomatic", "GrowthEstimate", "loopCount"];
 
 export default async function ns(ctx) {
   const { vocab, self, root } = ctx;
@@ -99,7 +102,9 @@ export default async function ns(ctx) {
       const order = KINDS.flatMap(([k]) => terms.filter((t) => t.kind === k));
       const cols = 20, cell = 14;
       const rows = Math.ceil(order.length / cols);
-      const waffle = `<svg class="waffle" viewBox="0 0 ${cols * cell} ${rows * cell}" role="img" aria-label="${esc(`${o.file}: ${order.length} terms, ${KINDS.filter(([k]) => c[k]).map(([k, many]) => `${c[k]} ${c[k] === 1 ? k : many}`).join(", ")}`)}">${order.map((t, i) => `<a href="${termPath(t)}" tabindex="-1" data-tip="&lt;b&gt;${esc(esc(t.curie))}&lt;/b&gt; ${esc(esc(t.kind))}&lt;br&gt;${esc(esc(t.label || ""))}"><rect class="${KINDS.find(([k]) => k === t.kind)[2]}" x="${(i % cols) * cell + 1}" y="${Math.floor(i / cols) * cell + 1}" width="${cell - 3}" height="${cell - 3}" rx="2"/></a>`).join("")}</svg>`;
+      const shapesUsed = [...new Set(order.map((t) => KSHAPE[kindClass(t.kind)]))];
+      const R = (cell - 3) / 2;
+      const waffle = `<svg class="waffle" viewBox="0 0 ${cols * cell} ${rows * cell}" role="img" aria-label="${esc(`${o.file}: ${order.length} terms, ${KINDS.filter(([k]) => c[k]).map(([k, many]) => `${c[k]} ${c[k] === 1 ? k : many}`).join(", ")}`)}"><defs>${shapesUsed.map((sh) => `<path id="wf-${o.id}-${sh}" d="${glyph(sh, 0, 0, R)}"/>`).join("")}</defs>${order.map((t, i) => `<a href="${termPath(t)}" tabindex="-1" data-tip="&lt;b&gt;${esc(esc(t.curie))}&lt;/b&gt; ${esc(esc(t.kind))}&lt;br&gt;${esc(esc(t.label || ""))}"><use href="#wf-${o.id}-${KSHAPE[kindClass(t.kind)]}" class="${kindClass(t.kind)}" x="${(i % cols) * cell + cell / 2}" y="${Math.floor(i / cols) * cell + cell / 2}"/></a>`).join("")}</svg>`;
       const where = o.id === "narratives" ? "/ns/code/#narratives" : `/ns/${o.id}/`;
       return `<article class="onto-card" id="${o.id}">
   <p class="tag">${esc(o.file)}${versionOf(text) ? ` · versionInfo ${esc(versionOf(text))}` : ""}</p>
@@ -107,7 +112,7 @@ export default async function ns(ctx) {
   <p class="ns-iri"><code>${esc(o.ns)}</code>${o.id === "structure" ? " <small>(a placeholder, not on ontosys.io)</small>" : ""}</p>
   <p>${esc(o.about)}</p>
   ${waffle}
-  <ul class="kcount">${KINDS.filter(([k]) => c[k]).map(([k, many, cls]) => `<li><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="${cls}" width="10" height="10" rx="2"/></svg><b class="num">${c[k]}</b> ${c[k] === 1 ? k : many}</li>`).join("")}</ul>
+  <ul class="kcount">${KINDS.filter(([k]) => c[k]).map(([k, many, cls]) => `<li><svg viewBox="0 0 10 10" aria-hidden="true"><path class="${cls}" d="${glyph(KSHAPE[cls], 5, 5, 4.6)}"/></svg><b class="num">${c[k]}</b> ${c[k] === 1 ? k : many}</li>`).join("")}</ul>
   <details><summary>What the file says it is</summary><div class="hdr">${para(headerOf(text))}</div></details>
   <p class="links"><a class="btn small" href="${where}">Every term</a><a class="btn small ghost" href="/ns/${o.file}">${esc(o.file)}, ${mb(fileSize(o.file))}</a><a class="btn small ghost" href="${at(`lib/rust/ontology/${o.file}`)}" rel="noopener">At ${esc(PIN.tag)} on GitHub</a></p>
 </article>`;
@@ -135,6 +140,12 @@ export default async function ns(ctx) {
   ${KINDS.filter(([k]) => T.some((t) => t.kind === k)).map(([k, many]) => `<div class="stat"><b>${fmt(T.filter((t) => t.kind === k).length)}</b><span>${many}</span></div>`).join("\n  ")}
   <div class="stat"><b>${fmt(shapes.length)}</b><span>SHACL shapes</span></div>
 </div>
+
+<section class="sec" id="at-work" aria-labelledby="aw-h">
+  <h2 id="aw-h">Terms at work</h2>
+  <p>A term is easiest to see in use. Each of these is one real triple of ${SELF}: the thing a term describes, the term, and what it says. Classes are hexagons, datatype properties diamonds, object properties triangles and individuals circles; the things of the graph keep the shapes the <a href="/query/">query page</a> gives them. They take turns by themselves, and each links to its term's own page.</p>
+  ${reel(FEATURED.map((l) => byIri.get(NS.code + l)).filter(Boolean), "Terms at work")}
+</section>
 
 <section class="sec" aria-labelledby="files-h">
   <h2 id="files-h">Four files, three namespaces</h2>
@@ -250,6 +261,10 @@ ${vocab.ontologies.map(card).join("\n")}
 </header>
 ${notHere}
 <div class="stats">${stats}</div>
+<section class="ns-work" aria-labelledby="aw-h">
+  <h2 id="aw-h">At work, one from each section</h2>
+  ${reel(terms.filter((t) => atWork(t)).filter((t, i, a) => a.findIndex((x) => x.section === t.section) === i), `${D.short} terms at work`)}
+</section>
 <section aria-labelledby="by-h" class="ns-fig">
   <h2 id="by-h" class="sr-h">Terms by section</h2>
   ${figure}
@@ -380,6 +395,7 @@ ${counts.map((b) => `<tr><td><b>${esc(b.title)}</b><br><small>${esc(b.about)}</s
     <h1 class="term-title">${esc(t.curie)}</h1>
     <p class="lede">${esc(t.label || t.local)}${t.comment ? `. ${esc(t.comment)}` : ""}</p>
   </header>
+  ${atWorkFig(t)}
   ${facts}
   <section class="tsec" aria-labelledby="decl-h">
     <h2 id="decl-h">As ${esc(file)} declares it</h2>
@@ -401,17 +417,101 @@ ${counts.map((b) => `<tr><td><b>${esc(b.title)}</b><br><small>${esc(b.about)}</s
 </article>
 ${side}
 </div>`;
-    const desc = `${t.curie}, ${t.kind} of the ontosys ${dir} vocabulary${t.label ? ` (${t.label})` : ""}: ${t.comment ? clip(t.comment, 120) : `declared in ${file}`}`;
+    const lead = `${t.curie}, ${t.kind} of the ontosys ${dir} vocabulary${t.label && t.label !== t.local ? ` (${t.label})` : ""}: `;
+    const desc = lead + (t.comment ? clipText(t.comment, 158 - lead.length) : `declared in ${file}, with its uses in ontosys's own graph.`);
+    const termTitle = `${t.curie} (${t.kind}) · ontosys vocabulary`;
     return {
       path: `${path.slice(1)}index.html`, priority: 0.4,
       html: page({
         section: "ns",
-        head: meta({ title: `${t.curie}${t.label ? `, ${t.label}` : ""} (${t.kind}) | ontosys vocabulary`, description: desc, path }) + css + ld({ "@context": "https://schema.org", "@type": "DefinedTerm", name: t.label || t.local, termCode: t.curie, identifier: t.iri, url: SITE.url + path, ...(t.comment ? { description: t.comment } : {}), inDefinedTermSet: { "@type": "DefinedTermSet", name: `ontosys ${dir} vocabulary`, url: `${SITE.url}/ns/${dir}/` } }),
+        head: meta({ title: termTitle.length > 70 ? `${t.curie} (${t.kind}) · ontosys` : termTitle, description: desc, path }) + css + ld({ "@context": "https://schema.org", "@type": "DefinedTerm", name: t.label || t.local, termCode: t.curie, identifier: t.iri, url: SITE.url + path, ...(t.comment ? { description: t.comment } : {}), inDefinedTermSet: { "@type": "DefinedTermSet", name: `ontosys ${dir} vocabulary`, url: `${SITE.url}/ns/${dir}/` } }),
         scripts: [...SCRIPTS, "/src/ref/term.js"],
         body,
       }),
     };
   }
+
+  // ---- a term at work: one real triple of ontosys's own graph that uses it, drawn as two things and what joins them ----
+  // Static SVG, written here: the link draws in when it comes into view, something travels along it, the two ends
+  // float; a wide drawing and a tall one, and the page's width picks (src/ref/ref.css).
+  function atWork(t) {
+    const kc = kindClass(t.kind), id = `aw${++awN}`;
+    let L, R, pill, pillCls = kc, count, read;
+    const node = (x) => { const n = nodeOf(x.value); return { shape: nodeShape(n.kind), cls: "aw-node", name: x.label || n.name, sub: [nodeWord(n.kind), n.where.split("/").pop()].filter(Boolean).join(" · ") }; };
+    const termEnd = (iri) => { const x = byIri.get(iri); return { shape: KSHAPE[x ? kindClass(x.kind) : "k-other"], cls: x ? kindClass(x.kind) : "k-other", name: x ? x.curie : curie(iri), sub: x ? `the ${x.kind}` : "", mono: true }; };
+    if (isProp(t)) {
+      const ex = self.examples[t.iri];
+      if (!ex) return "";
+      L = ex.s.type === "iri" ? node(ex.s) : { shape: "square", cls: "aw-node", name: String(ex.s.value).slice(0, 24), sub: "a blank node" };
+      if (ex.o.type === "literal") {
+        const dt = ex.o.datatype ? curie(ex.o.datatype) : "";
+        const num = /integer|decimal|double|float|boolean/.test(dt);
+        R = { lit: true, name: num ? String(ex.o.value) : `"${clip(ex.o.value, 26).replace(/"/g, "'")}"`, sub: dt || "text", big: num };
+      } else R = byIri.has(ex.o.value) ? termEnd(ex.o.value) : node(ex.o);
+      pill = t.curie;
+      const n = selfPred.get(t.iri) || 0;
+      count = n ? `${fmt(n)} such triple${n === 1 ? "" : "s"} in ontosys's own graph` : "";
+      read = `<b>${esc(L.name)}</b> <code>${esc(t.curie)}</code> <b>${esc(R.name)}</b>${ex.o.value === ex.s.value ? ": the same thing at both ends" : ""}`;
+    } else if (t.kind === "class") {
+      const te = self.typeExamples[t.iri];
+      if (!te) return "";
+      L = node(te); R = termEnd(t.iri); pill = "a"; pillCls = "aw-type";
+      const n = selfType.get(t.iri) || 0;
+      count = n ? `${fmt(n)} node${n === 1 ? " is" : "s are"} one, in ontosys's own graph` : "";
+      read = `<b>${esc(L.name)}</b> is a <code>${esc(t.curie)}</code>`;
+    } else if (t.kind === "individual" && t.typeOf.length) {
+      L = termEnd(t.iri); R = termEnd(t.typeOf[0]); pill = "a"; pillCls = "aw-type";
+      const u = selfInd.get(t.iri);
+      count = u ? `used ${fmt(u.reduce((a, x) => a + x.n, 0))} times in ontosys's own graph` : "";
+      read = `<code>${esc(t.curie)}</code> is one of the values of <code>${esc(R.name)}</code>`;
+    } else return "";
+
+    const card = (e, x, y, w, h, side) => {
+      const gx = x + 34, gy = y + h / 2, tx = x + 66, room = w - 78;
+      const nm = e.lit ? e.name : clip(e.name, Math.floor(room / (e.mono ? 8 : 8.6)));
+      return `<g class="aw-card aw-${side} ${e.cls || "aw-lit"}">
+  <rect class="aw-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>
+  ${e.lit ? `<text class="aw-val${e.big ? " big" : ""}" x="${x + w / 2}" y="${y + h / 2 + (e.big ? 6 : 2)}" text-anchor="middle">${esc(clip(nm, e.big ? 14 : 30))}</text><text class="aw-sub" x="${x + w / 2}" y="${y + h - 14}" text-anchor="middle">${esc(e.sub)}</text>`
+    : `<g class="aw-glyph"><path class="aw-sh" d="${glyph(e.shape, gx, gy, 19)}"/><path class="aw-halo" d="${glyph(e.shape, gx, gy, 26)}"/></g>
+  <text class="aw-name${e.mono ? " mono" : ""}" x="${tx}" y="${gy - 2}">${esc(nm)}</text><text class="aw-sub" x="${tx}" y="${gy + 17}">${esc(clip(e.sub, Math.floor(room / 6.4)))}</text>`}
+</g>`;
+    };
+    const pillW = Math.max(46, pill.length * 7.9 + 26);
+    const wide = (() => {
+      const W = 760, H = 180, w = 236, h = 92, y = 44, a = `M${16 + w},${y + h / 2} C${W / 2 - 90},${y - 18} ${W / 2 + 90},${y - 18} ${W - 16 - w},${y + h / 2}`;
+      return `<svg class="aw aw-wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${L.name} ${pill === "a" ? "is a" : pill} ${R.name}`)}">
+<defs><marker id="${id}-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aw-head ${pillCls}" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="aw-arc ${pillCls}" d="${a}" pathLength="1" marker-end="url(#${id}-w)"/>
+<circle class="aw-pulse ${pillCls}" r="4.5"><animateMotion dur="2.8s" begin="1.2s" repeatCount="indefinite" path="${a}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></circle>
+${card(L, 16, y, w, h, "l")}
+${card(R, W - 16 - w, y, w, h, "r")}
+<g class="aw-pill ${pillCls}"><rect x="${(W - pillW) / 2}" y="${y - 6}" width="${pillW}" height="28" rx="14"/><text x="${W / 2}" y="${y + 12.5}" text-anchor="middle">${esc(pill)}</text></g>
+${count ? `<text class="aw-count" x="${W / 2}" y="${H - 14}" text-anchor="middle">${esc(count)}</text>` : ""}
+</svg>`;
+    })();
+    const tall = (() => {
+      const W = 360, w = 328, h = 84, x = 16, y1 = 8, y2 = 244, a = `M${W / 2},${y1 + h} C${W / 2 + 40},${y1 + h + 50} ${W / 2 + 40},${y2 - 50} ${W / 2},${y2}`, H = y2 + h + (count ? 34 : 10);
+      return `<svg class="aw aw-tall" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${L.name} ${pill === "a" ? "is a" : pill} ${R.name}`)}">
+<defs><marker id="${id}-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aw-head ${pillCls}" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="aw-arc ${pillCls}" d="${a}" pathLength="1" marker-end="url(#${id}-t)"/>
+<circle class="aw-pulse ${pillCls}" r="4.5"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="${a}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></circle>
+${card(L, x, y1, w, h, "l")}
+${card(R, x, y2, w, h, "r")}
+<g class="aw-pill ${pillCls}"><rect x="${(W - pillW) / 2 - 40}" y="${(y1 + h + y2) / 2 - 14}" width="${pillW}" height="28" rx="14"/><text x="${W / 2 - 40}" y="${(y1 + h + y2) / 2 + 4.5}" text-anchor="middle">${esc(pill)}</text></g>
+${count ? `<text class="aw-count" x="${W / 2}" y="${H - 10}" text-anchor="middle">${esc(count)}</text>` : ""}
+</svg>`;
+    })();
+    return { svg: wide + tall, read };
+  }
+  function reel(ts, label) {
+    const slides = ts.map((t) => ({ t, a: atWork(t) })).filter((x) => x.a).slice(0, 10);
+    if (!slides.length) return "";
+    return `<div class="aw-reel" data-reel aria-roledescription="carousel" aria-label="${esc(label)}">
+  <div class="aw-slides">${slides.map(({ t, a }, i) => `<div class="aw-slide${i ? "" : " on"}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(t.curie)}"><figure class="aw-fig fig-grow">${a.svg}<figcaption><a href="${termPath(t)}"><code>${esc(t.curie)}</code></a>, ${esc(t.kind)}${t.section ? ` in ${inline(t.section)}` : ""}: ${a.read}.</figcaption></figure></div>`).join("")}</div>
+  <div class="aw-nav" hidden><button type="button" class="aw-prev" aria-label="The term before">‹</button><span class="aw-dots">${slides.map(({ t }, i) => `<button type="button" class="aw-dot" aria-label="${esc(t.curie)}" aria-current="${i === 0}"></button>`).join("")}</span><button type="button" class="aw-next" aria-label="The next term">›</button><button type="button" class="aw-play btn small ghost">Pause</button></div>
+</div>`;
+  }
+  function atWorkFig(t, cap) { const a = atWork(t); return a ? `<figure class="aw-fig fig-grow">${a.svg}<figcaption>${cap || `At work: ${a.read}, one triple of ${SELF}.`}</figcaption></figure>` : ""; }
 
   function exampleHtml(ex, t) {
     const node = (x) => (x.type === "iri" ? `<${x.value}>` : x.type === "bnode" ? `_:${x.value}` : null);

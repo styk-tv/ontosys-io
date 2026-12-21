@@ -50,4 +50,21 @@ After the deploy, `npm run served` asks the live site for every file and checks 
 
 ## Licence
 
-MIT. The fonts are Inter and Space Grotesk, under the SIL Open Font License (`public/fonts/`).
+Two licences, split by what a thing is:
+
+- **Code is MIT** (`LICENSE`): this repository's source, and what the site serves byte for byte from ontosys's
+  repository (the vocabulary and cost catalog in Turtle, the explorer's screenshots).
+- **Content is CC BY 4.0** (`LICENSE-CONTENT.md`): the text, figures and data the site publishes. Credit
+  Peter Styk ([styk.tv](https://styk.tv)) and link [ontosys.io](https://ontosys.io) and
+  [the project](https://github.com/styk-tv/ontosys).
+
+The fonts are Inter and Space Grotesk, under the SIL Open Font License (`public/fonts/`).
+
+The name ontosys, as used here and by its packages, means this project only: the repository
+[styk-tv/ontosys](https://github.com/styk-tv/ontosys), the packages it publishes as `ontosys` on crates.io, npm and
+PyPI, and its sites [ontosys.io](https://ontosys.io) and [styk.tv/ontosys](https://styk.tv/ontosys). Those are its only
+official locations. Any other product, brand, trademark or claim that uses the name ontosys belongs to its respective
+owner, and is not this project or connected with it.
+
+Author: Peter Styk, [styk.tv](https://styk.tv) · [LinkedIn](https://www.linkedin.com/in/peterstyk) ·
+[Discord](https://discord.gg/sTbfxV9xyU).

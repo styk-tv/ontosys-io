@@ -144,7 +144,7 @@ export function barRow({ href, label, title, parts, total, max }) {
   const tag = href ? "a" : "div";
   return `<${tag} class="sb-row"${href ? ` href="${href}"` : ""}${title ? ` data-tip="${esc(esc(title))}"` : ""}><span class="sb-l">${label}</span><span class="sb-b"><svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${esc(parts.filter((p) => p.n).map((p) => p.title).join(", "))}"><g class="sb-g">${segs}</g></svg></span><span class="sb-n num">${fmt(total)}</span></${tag}>`;
 }
-export const legend = (items) => `<ul class="legend">${items.map(([cls, text]) => `<li><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="${cls}" width="10" height="10" rx="2"/></svg>${text}</li>`).join("")}</ul>`;
+export const legend = (items) => `<ul class="legend">${items.map(([cls, text]) => `<li><svg viewBox="0 0 10 10" aria-hidden="true">${KSHAPE[cls] ? `<path class="${cls}" d="${glyph(KSHAPE[cls], 5, 5, 4.6)}"/>` : `<rect class="${cls}" width="10" height="10" rx="2"/>`}</svg>${text}</li>`).join("")}</ul>`;
 
 // ---- what the three builds the browser can load hold: asked once, at build time, of the same WebAssembly ----
 let liveCache = null;
@@ -164,3 +164,40 @@ export async function liveUse() {
 }
 
 export { esc, fmt, at, SITE };
+
+// ---- shapes: each kind of term its own, as the home page's field and the query page's walk draw them ----
+// a class is a hexagon, a datatype property a diamond, an object property a triangle, an annotation property a
+// pentagon, an individual a circle; what a node of a graph is (a function, a file) has one of its own too
+export const KSHAPE = { "k-class": "hexagon", "k-data": "diamond", "k-object": "triangle", "k-annot": "pentagon", "k-ind": "circle", "k-other": "square" };
+export const kindClass = (kind) => (KINDS.find(([k]) => k === kind) || [, , "k-other"])[2];
+const CORNERS = { triangle: [3, 0], diamond: [4, 0], square: [4, Math.PI / 4], pentagon: [5, 0], hexagon: [6, Math.PI / 6] };
+export function glyph(shape, cx, cy, r) {
+  if (shape === "circle") return `M${(cx - r).toFixed(2)},${cy.toFixed(2)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
+  const [n, turn] = CORNERS[shape] || CORNERS.square;
+  const k = shape === "triangle" ? 1.12 : shape === "square" ? 1.08 : 1; // a triangle looks smaller than a circle of its radius
+  return Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + turn + (i * 2 * Math.PI) / n; return `${i ? "L" : "M"}${(cx + Math.cos(a) * r * k).toFixed(2)},${(cy + Math.sin(a) * r * k + (shape === "triangle" ? r * 0.12 : 0)).toFixed(2)}`; }).join("") + "Z";
+}
+// what a node of ontosys's graph is, from its IRI: …/file/<path>/fn/<name>, …/id/<project>/<kind>/<name>
+export function nodeOf(iri) {
+  const f = /\/project\/[^/]+\/file\/(.+)$/.exec(iri);
+  if (f) {
+    const segs = f[1].split("/"), i = segs.findIndex((s) => /\.[A-Za-z0-9]{1,8}$/.test(s)), rest = i < 0 ? [] : segs.slice(i + 1);
+    const kind = rest.length ? rest[rest.length - 2] : "file";
+    return { kind, name: decodeURIComponent(rest.length ? rest.filter((_, k) => k % 2 === 1).join(".") : segs[i < 0 ? segs.length - 1 : i]), where: i < 0 ? "" : segs.slice(0, i + 1).join("/") };
+  }
+  const m = /^https:\/\/ontosys\.io\/id\/[^/]+\/([^/]+)\/(.+)$/.exec(iri);
+  if (m) {
+    // …/id/<project>/fn/<path>/<name>[/estimate | /loop/<n>]: the function, or a part of it
+    const parts = decodeURIComponent(m[2]).split("/"), fi = parts.findIndex((s) => /\.[A-Za-z0-9]{1,8}$/.test(s));
+    if (fi < 0) return { kind: m[1], name: m[1] === "commit" ? parts[0].slice(0, 10) : parts[parts.length - 1], where: "" };
+    const where = parts.slice(0, fi + 1).join("/"), rest = parts.slice(fi + 1);
+    if (rest.length <= 1) return { kind: m[1], name: rest[0] || parts[fi], where };
+    const last = rest[rest.length - 1], num = /^\d+$/.test(last), sub = num ? rest[rest.length - 2] : last, owner = m[1] === "fn" ? rest[0] : "";
+    return { kind: sub, name: owner ? (num ? `${sub} ${last} of ${owner}` : `${owner}'s ${sub}`) : `${sub}${num ? ` ${last}` : ""}`, where };
+  }
+  return { kind: "node", name: iri.replace(/^.*[/#]/, ""), where: "" };
+}
+const NODE_SHAPE = { estimate: "pentagon", mention: "diamond", commit: "circle", narrative: "diamond", fn: "hexagon", method: "pentagon", xsym: "triangle", struct: "square", class: "square", type: "square", enum: "square", trait: "square", interface: "square", field: "diamond", file: "circle" };
+const NODE_WORD = { fn: "a function", method: "a method", xsym: "outside the repository", struct: "a struct", class: "a class", type: "a type", field: "a field", file: "a file", loop: "a loop", call: "a call", estimate: "a growth estimate", section: "a section", commit: "a commit", doc: "a document", mention: "a mention", narrative: "a narrative" };
+export const nodeShape = (kind) => NODE_SHAPE[kind] || "square";
+export const nodeWord = (kind) => NODE_WORD[kind] || `a ${kind}`;

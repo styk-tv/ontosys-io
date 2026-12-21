@@ -31,6 +31,6 @@ ${html}
   return [{
     path: "explorer/index.html", priority: 0.7,
     llms: { title: "The explorer", about: "ontosys serve: one built graph in a browser, read-only (explore by following links, a delta view between two builds, SPARQL, statistics, a JSON API); it never fetches a repository" },
-    html: page({ section: "explorer", head: meta({ title: "The ontosys explorer: one built graph in your browser, read-only | ontosys", description: "ontosys serve opens a built graph in a browser on your machine: follow calls from any function, compare two builds, ask SPARQL. It is read-only and never fetches a repository.", path: "/explorer/", image: "/og/ontosys.png" }) + css + ld({ "@context": "https://schema.org", "@type": "TechArticle", headline: "The ontosys explorer", url: `${SITE.url}/explorer/`, image: strip.map((s) => SITE.url + s.src) }), body }),
+    html: page({ section: "explorer", head: meta({ title: "The ontosys explorer: one built graph in your browser, read-only", description: "ontosys serve opens a built graph in a browser on your machine: follow calls from any function, compare two builds, ask SPARQL. It is read-only and never fetches a repository.", path: "/explorer/", image: "/og/ontosys.png" }) + css + ld({ "@context": "https://schema.org", "@type": "TechArticle", headline: "The ontosys explorer", url: `${SITE.url}/explorer/`, image: strip.map((s) => SITE.url + s.src) }), body }),
   }];
 }

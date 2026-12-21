@@ -2,6 +2,7 @@
 // package, so the browser can ask again as the figure plays and compare (src/home/read.js).
 import { ask, PREFIXES, builds } from "../ask.mjs";
 import { esc, fmt, mb, meta, page, PIN, SITE, GROWTH } from "../site.mjs";
+import { highlight } from "../highlight.mjs";
 
 const Q = {
   file: `SELECT ?file ?language WHERE { ?f a co:File ; rdfs:label ?file ; ex:language ?language }`,
@@ -78,6 +79,51 @@ export default function home({ self, vocab, pin, catalog }) {
     UnstructuredFlow: "control flow the analysis does not follow",
   };
   const bmax = Math.max(...self.blockers.map((b) => b[1]));
+  // "Use it": three ways in, each in a tab of its own; the code is coloured here, at build time (../highlight.mjs)
+  const USE = [
+    { id: "cli", title: "Command line", sub: "Linux, macOS, anywhere Rust builds", lang: "shell", hl: "sh",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 10l3 2.5L7 15M12.5 15.5H17"/></svg>',
+      code: `# Linux (amd64, arm64)
+curl -fsSL https://raw.githubusercontent.com/styk-tv/ontosys/main/lib/rust/install.sh | sh
+
+# anywhere else: needs Rust and a C compiler
+cargo install --locked --git https://github.com/styk-tv/ontosys --tag ${pin.tag} ontosys-cli
+
+# then, at the top of any git repository
+ontosys init
+ontosys build
+ontosys query "SELECT ?f WHERE { ?f a <https://ontosys.io/ns/code#AnalysedFunction> } LIMIT 5"`,
+      say: `<code>ontosys build</code> writes the graph to <code>.ontosys/data/</code>: <code>graph.nt</code>, <code>complexity.nt</code> and <code>build.nt</code>. <a href="/cli/">Every command</a>.` },
+    { id: "js", title: "JavaScript", sub: "browsers and Node", lang: "javascript", hl: "js",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5C6 5 6 7 6 9s-1.5 3-2.5 3C4.5 12 6 13 6 15s0 4 2.5 4M15.5 5C18 5 18 7 18 9s1.5 3 2.5 3c-1 0-2.5 1-2.5 3s0 4-2.5 4"/></svg>',
+      code: `npm install ontosys@${pin.version}
+
+import { load } from "ontosys";
+
+const built = load({
+  "graph.nt": await (await fetch("/data/graph.nt")).text(),
+  "complexity.nt": await (await fetch("/data/complexity.nt")).text(),
+}); // loaded once: each question after this takes milliseconds
+const r = built.query(\`
+  PREFIX code: <https://ontosys.io/ns/code#>
+  SELECT ?f ?depth WHERE { ?f code:transitiveLoopDepth ?depth }
+  ORDER BY DESC(?depth) LIMIT 10\`);
+built.free(); // its memory, back at once`,
+      say: `The package's own WebAssembly, the same bytes as the command line's. <a href="/query/">Ask it here</a>, or <a href="/query/#qb-own">build a folder of your own</a> in this tab.` },
+    { id: "py", title: "Python", sub: "3.11 and later", lang: "python", hl: "py",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 0-4 1.6-4 3v2h4.5M12 21c4 0 4-1.6 4-3v-2h-4.5"/><path d="M8 8H5.5C4 8 3 9.5 3 12s1 4 2.5 4H8v-2.5c0-1.4 1-2.5 2.5-2.5h3c1.4 0 2.5-1 2.5-2.5V6c0-1.4-1.6-3-4-3"/><path d="M16 16h2.5c1.5 0 2.5-1.5 2.5-4s-1-4-2.5-4H16"/></svg>',
+      code: `pip install ontosys==${pin.version}
+
+import ontosys
+
+files = {"orders.py": open("orders.py", "rb").read()}
+shop = ontosys.load(ontosys.build(files, project="shop"))
+slow = shop.query("""
+PREFIX code: <https://ontosys.io/ns/code#>
+SELECT ?function WHERE {
+  ?e code:estimates ?function ; code:upperClass code:ON2 }""")`,
+      say: `Builds in memory from the bytes you hand it, then answers from the loaded build. <a href="https://pypi.org/project/ontosys/">On PyPI</a>.` },
+  ];
   const body = `
 <section class="hero" aria-labelledby="hero-h">
   <div>
@@ -85,10 +131,10 @@ export default function home({ self, vocab, pin, catalog }) {
     <h1 id="hero-h">A repository's code, as a <b>graph</b></h1>
     <p class="lede big">ontosys reads Go, Rust, Python, TypeScript, JavaScript and C, each with the language's own grammar, and writes what it finds as RDF: every function, what it calls and what calls it, how complex it is, and how its work grows, with the assumptions behind that. Then you ask it in SPARQL, at the command line or right here.</p>
     <ul class="claims">
-      <li><b>Deeper than the syntax tree.</b> It follows what runs. <code>common</code> has one loop, but the loop calls <code>contains</code>, which loops too, so its work grows as O(n²). <a href="#read">Watch it read them</a>.</li>
-      <li><b>One answer everywhere.</b> The command line and the npm package give the same bytes for the same query, and every release compares them by SHA-256. <a href="#ask">Ask it here</a>, in a Web Worker, on the package's own WebAssembly.</li>
-      <li><b>Checked against each language's own tools.</b> ${fmt(edges)} call edges compared with go/types, rust-analyzer, jedi, the TypeScript compiler and clang: ${dis === 1 ? "one disagreement" : `${dis} disagreements`}. <a href="#accuracy">The table</a>.</li>
-      <li><b>Plain RDF, named terms.</b> N-Triples and Turtle any RDF tool reads, described by an OWL vocabulary of ${fmt(terms)} terms, and every <code>ontosys.io/ns/</code> IRI opens <a href="/ns/">its own entry here</a>.</li>
+      <li class="claim c-deep"><span class="claim-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="s" pathLength="1" cx="7" cy="7" r="3"/><path class="s" pathLength="1" d="M9.2 9.2 13.6 13.6"/><circle class="s" pathLength="1" cx="16" cy="16" r="2.6"/><path class="s" pathLength="1" d="M22.4 13.4a7 7 0 1 1-4.1-4"/><path class="s" pathLength="1" d="M18.2 18.2 22.6 22.6"/><circle class="s f" pathLength="1" cx="25" cy="25" r="2.8"/></svg></span><b>Deeper than the syntax tree.</b><span class="claim-t"> It follows what runs. <code>common</code> has one loop, but the loop calls <code>contains</code>, which loops too, so its work grows as O(n²). <a href="#read">Watch it read them</a>.</span></li>
+      <li class="claim c-same"><span class="claim-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" pathLength="1" x="3" y="4.5" width="9" height="7" rx="1.6"/><rect class="s" pathLength="1" x="3" y="20.5" width="9" height="7" rx="1.6"/><path class="s" pathLength="1" d="M12 8c5 0 6 8 9.4 8M12 24c5 0 6-8 9.4-8"/><circle class="s f" pathLength="1" cx="25" cy="16" r="3.2"/></svg></span><b>One answer everywhere.</b><span class="claim-t"> The command line and the npm package give the same bytes for the same query, and every release compares them by SHA-256. <a href="#ask">Ask it here</a>, in a Web Worker, on the package's own WebAssembly.</span></li>
+      <li class="claim c-check"><span class="claim-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="s" pathLength="1" cx="16" cy="16" r="11.5"/><path class="s" pathLength="1" d="M10.6 16.4l3.8 3.8 7.2-8"/></svg></span><b>Checked against each language's own tools.</b><span class="claim-t"> ${fmt(edges)} call edges compared with go/types, rust-analyzer, jedi, the TypeScript compiler and clang: ${dis === 1 ? "one disagreement" : `${dis} disagreements`}. <a href="#accuracy">The table</a>.</span></li>
+      <li class="claim c-rdf"><span class="claim-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="s f" pathLength="1" cx="6.5" cy="16" r="3.4"/><path class="s" pathLength="1" d="M10.4 16h9.4M17 12.8l3.2 3.2-3.2 3.2"/><rect class="s" pathLength="1" x="21.6" y="12" width="8" height="8" rx="1.4"/><path class="s" pathLength="1" d="M10 8.5h8M10 23.5h5"/></svg></span><b>Plain RDF, named terms.</b><span class="claim-t"> N-Triples and Turtle any RDF tool reads, described by an OWL vocabulary of ${fmt(terms)} terms, and every <code>ontosys.io/ns/</code> IRI opens <a href="/ns/">its own entry here</a>.</span></li>
     </ul>
     <p class="cta"><a class="btn" href="/graph/">ontosys, read by itself</a><a class="btn ghost" href="/query/">Ask it in SPARQL</a><a class="btn ghost" href="/lab/">Enter the lab</a></p>
     <p class="wasm">WebAssembly: loads when the first figure asks</p>
@@ -186,55 +232,23 @@ export default function home({ self, vocab, pin, catalog }) {
 
 <section class="sec" id="install" aria-labelledby="install-h">
   <h2 id="install-h">Use it</h2>
-  <div class="cols2">
-    <div>
-      <h3>The command line</h3>
-<pre><code># Linux (amd64, arm64)
-curl -fsSL https://raw.githubusercontent.com/styk-tv/ontosys/main/lib/rust/install.sh | sh
-
-# anywhere else: needs Rust and a C compiler
-cargo install --locked --git https://github.com/styk-tv/ontosys --tag ${esc(pin.tag)} ontosys-cli
-
-# then, at the top of any git repository
-ontosys init
-ontosys build
-ontosys query "SELECT ?f WHERE { ?f a &lt;https://ontosys.io/ns/code#AnalysedFunction&gt; } LIMIT 5"</code></pre>
+  <p>The same graph, three ways in: build and ask at the command line, or load a build and ask it from JavaScript or Python, in the same bytes. Each example below was run as written with ontosys ${esc(pin.version)}.</p>
+  <div class="use" id="use">
+    <div class="use-tabs" role="tablist" aria-label="Where to use it" hidden>
+      ${USE.map((u, i) => `<button type="button" role="tab" class="use-tab u-${u.id}" id="use-t-${u.id}" aria-controls="use-${u.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${u.icon}<span>${u.title}<small>${u.sub}</small></span></button>`).join("")}
     </div>
-    <div>
-      <h3>JavaScript, in browsers and Node</h3>
-<pre><code>npm install ontosys@${esc(pin.version)}
-
-import { load } from "ontosys";
-
-const built = load({
-  "graph.nt": await (await fetch("/data/graph.nt")).text(),
-  "complexity.nt": await (await fetch("/data/complexity.nt")).text(),
-}); // loaded once: each question after this takes milliseconds
-const r = built.query(\`
-  PREFIX code: &lt;https://ontosys.io/ns/code#&gt;
-  SELECT ?f ?depth WHERE { ?f code:transitiveLoopDepth ?depth }
-  ORDER BY DESC(?depth) LIMIT 10\`);
-built.free(); // its memory, back at once</code></pre>
-    </div>
-    <div>
-      <h3>Python, 3.11 and later</h3>
-<pre><code>pip install ontosys==${esc(pin.version)}
-
-import ontosys
-
-files = {"orders.py": open("orders.py", "rb").read()}
-shop = ontosys.load(ontosys.build(files, project="shop"))
-slow = shop.query("""
-PREFIX code: &lt;https://ontosys.io/ns/code#&gt;
-SELECT ?function WHERE {
-  ?e code:estimates ?function ; code:upperClass code:ON2 }""")</code></pre>
-    </div>
+    ${USE.map((u) => `<div class="use-panel u-${u.id}" role="tabpanel" id="use-${u.id}" aria-labelledby="use-t-${u.id}">
+      <h3 class="use-h">${u.title} <small>${u.sub}</small></h3>
+      <div class="use-win"><div class="use-bar"><span class="use-lang">${u.lang}</span><button type="button" class="use-copy" data-copy="use-code-${u.id}" hidden>Copy</button></div>
+      <pre class="use-code" id="use-code-${u.id}"><code>${highlight(u.code, u.hl)}</code></pre></div>
+      <p class="use-say">${u.say}</p>
+    </div>`).join("")}
   </div>
 </section>`;
   return page({
     section: "",
     bodyClass: "home",
-    head: meta({ title: "ontosys: a repository's code as a graph, and SPARQL over it", description: "ontosys reads Go, Rust, Python, TypeScript, JavaScript and C with each language's own grammar and writes every function, call, loop and growth estimate as RDF. Ask it in SPARQL, at the command line or in your browser.", path: "/" }) +
+    head: meta({ title: "ontosys: a repository's code as a graph, and SPARQL over it", description: "ontosys reads Go, Rust, Python, TypeScript, JavaScript and C with each language's own grammar, writes every function, call and growth estimate as RDF, and answers SPARQL.", path: "/" }) +
       `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "ontosys", description: "A repository's code as an RDF graph, and SPARQL over it.", codeRepository: SITE.repo, programmingLanguage: ["Rust", "JavaScript"], license: "https://opensource.org/licenses/MIT", version: pin.version, author: { "@type": "Person", name: SITE.author, url: SITE.authorUrl } })}</script>`,
     scripts: ["/src/home/home.js"],
     body,

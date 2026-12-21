@@ -24,5 +24,6 @@ SPEC*
 /public/sitemap.xml
 /public/robots.txt
 /public/llms.txt
+/public/humans.txt
 # the names the leak scan looks for, which must not be published themselves (tools/verify.mjs)
 /.private-patterns

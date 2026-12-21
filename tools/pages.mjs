@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Marked } from "marked";
-import { SITE, esc } from "./site.mjs";
+import { SITE, esc, CONTENT, RELEASE, NAME_NOTE } from "./site.mjs";
 import { areas } from "./areas.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -61,7 +61,53 @@ for (const p of written) {
 // what search engines and readers are told: the sitemap, robots.txt, llms.txt
 const urls = written.filter((p) => p.path.endsWith("index.html")).map((p) => ({ loc: `${SITE.url}/${p.path.replace(/index\.html$/, "")}`, priority: p.priority ?? 0.5 }));
 writeFileSync(join(root, "public/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${ctx.pin.date.slice(0, 10)}</lastmod><priority>${u.priority}</priority></url>`).join("\n")}\n</urlset>\n`);
-writeFileSync(join(root, "public/robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// robots.txt: everything a reader would want is open; what the pages load for their figures, and the forms, are not
+// for crawling. The comments say the terms, for whoever reads the file.
+writeFileSync(join(root, "public/robots.txt"), `# ontosys.io: the site of ontosys, a repository's code as an RDF graph you can ask in SPARQL.
+#
+# Start at ${SITE.url}/llms.txt: what is here, how to cite it, and what to leave alone.
+# Every page is in ${SITE.url}/sitemap.xml; the vocabulary itself is Turtle under /ns/
+# (code.ttl, narratives.ttl, c.ttl, structure.ttl, cost-catalog.ttl).
+#
+# Text, figures and data: ${CONTENT.name} (${CONTENT.url}). Credit ${SITE.author}
+# (${SITE.authorUrl}) and link ${SITE.url} and ${SITE.repo}.
+# Code (this site's source, ontosys, its WebAssembly, the vocabulary files): MIT. In full: ${SITE.url}/licenses/
+#
+# Left alone: /data/ holds the gzipped graphs the figures load in the browser (build your own with
+# \`ontosys build\`), and the WebAssembly is ontosys's npm package (get it from npm). The forms on
+# /contact/ write to a person: never submit them.
+
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /*.wasm$
+Disallow: /404.html
+
+Sitemap: ${SITE.url}/sitemap.xml
+`);
+writeFileSync(join(root, "public/humans.txt"), `/* TEAM */
+Author: ${SITE.author}
+Site: ${SITE.authorUrl}
+LinkedIn: ${SITE.linkedin}
+Discord: ${SITE.discord}
+GitHub: ${SITE.github}
+
+/* PROJECT */
+ontosys: ${SITE.repo}
+This site's source: ${SITE.source}
+
+/* SITE */
+Version: ${RELEASE}, showing ontosys ${ctx.pin.version}
+Language: English
+Standards: HTML, SVG, CSS, JavaScript, WebAssembly, RDF (Turtle, N-Triples), SPARQL
+Components: ontosys (npm, WebAssembly), Vite
+Fonts: Inter, Space Grotesk (SIL Open Font License 1.1)
+
+/* LICENCE */
+Text, figures and data: ${CONTENT.name}, ${CONTENT.url}
+Credit: ${CONTENT.credit}
+Code: MIT
+`);
 const llms = written.filter((p) => p.llms).map((p) => `- [${p.llms.title}](${SITE.url}/${p.path.replace(/index\.html$/, "")}): ${p.llms.about}`);
 writeFileSync(join(root, "public/llms.txt"), `# ontosys
 
@@ -75,5 +121,27 @@ writeFileSync(join(root, "public/llms.txt"), `# ontosys
 ## Pages
 
 ${llms.join("\n")}
+
+## The name, and where ontosys lives
+
+${NAME_NOTE}
+
+- Repository: ${SITE.repo}
+- Packages: ${SITE.crate}, ${SITE.npm}, ${SITE.pypi}
+- Sites: ${SITE.url} and ${SITE.home2}
+
+## Use and attribution
+
+- The text, figures and data on this site are licensed ${CONTENT.name}: ${CONTENT.url}. Credit them as "${CONTENT.credit}": name ${SITE.author} (${SITE.authorUrl}), link ${SITE.url} (or the page you used) and the project, ${SITE.repo}, and say if you changed anything.
+- The code is MIT: this site's source (${SITE.source}), ontosys itself, its WebAssembly, and the vocabulary files under /ns/, which are ontosys's own, byte for byte. Keep their copyright notice.
+- The fonts are under the SIL Open Font License 1.1. All of it, in full: ${SITE.url}/licenses/
+
+## For agents
+
+- Read the pages as HTML. There is no API and no server: every live figure runs ontosys's WebAssembly in the visitor's browser.
+- Every number here is ontosys's own answer at ${ctx.pin.version} (tag ${ctx.pin.tag}). Quote that version with any number you use; for another version, build it yourself with \`ontosys build\`.
+- An IRI ${SITE.url}/ns/code#<name> opens its entry at ${SITE.url}/ns/code/#<name>; each term also has a page of its own, linked from that entry.
+- Leave /data/ alone (gzipped graphs the figures load in the browser) and get the WebAssembly from npm, not from here. Never submit the forms on /contact/: they write to a person.
+- Author: ${SITE.author}, ${SITE.authorUrl}, ${SITE.linkedin}. Discord: ${SITE.discord}
 `);
 console.log(`pages: ${written.length} written`);

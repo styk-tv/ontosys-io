@@ -19,7 +19,7 @@ export default function notfound() {
 <header class="page-head">
   <p class="kicker">404 · not on this site</p>
   <h1>No page at this address</h1>
-  <p class="lede">The address may be from an earlier version of the site, or mistyped. A vocabulary term is at its own address under <a href="/ns/">/ns/</a>: <code>https://ontosys.io/ns/code#Function</code> is described at <a href="/ns/code/#Function">/ns/code/#Function</a>.</p>
+  <p class="lede">The address may be from an earlier version of the site, or mistyped. A vocabulary term is at its own address under <a href="/ns/">/ns/</a>: <code>https://ontosys.io/ns/code#AnalysedFunction</code> is described at <a href="/ns/code/#AnalysedFunction">/ns/code/#AnalysedFunction</a>.</p>
 </header>
 <section class="section">
   <h2>What is here</h2>

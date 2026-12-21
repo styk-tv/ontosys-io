@@ -72,7 +72,7 @@ for (const f of pages) {
   if (!forms.length && connect.length) fail(`${f}: the policy lets the page send to ${connect.join(", ")}, and it has no form`);
   if (/\sstyle="/.test(html)) fail(`${f}: a style attribute, which the policy refuses`);
   for (const m of html.matchAll(/<(script|link)\b[^>]*>/g)) {
-    if (/rel="(canonical|alternate)"/.test(m[0])) continue;
+    if (/rel="(canonical|alternate|license)"/.test(m[0])) continue; // a name, not a load
     if (/\b(src|href)="(https?:)?\/\//.test(m[0])) fail(`${f}: loads ${m[0]} from another origin`);
   }
   for (const m of html.matchAll(/\b(?:href|src)="(\/[^"#?]*)/g)) if (!m[1].startsWith("//") && !links.has(m[1])) links.set(m[1], f);

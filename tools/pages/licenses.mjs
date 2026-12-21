@@ -1,7 +1,7 @@
 // The licences: ontosys's, the fonts', and what this site serves and from where (nothing from another site).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { meta, page, crumbs, PIN, SITE, CSP, FORM_CSP, FORMS, formsOn, esc, fmt, at, mb } from "../site.mjs";
+import { meta, page, crumbs, PIN, SITE, CSP, FORM_CSP, FORMS, formsOn, esc, fmt, at, mb, CONTENT, NAME_NOTE } from "../site.mjs";
 import { css, words } from "./_ref.mjs";
 
 export default function licenses(ctx) {
@@ -26,13 +26,36 @@ export default function licenses(ctx) {
 <header class="page-head">
   <p class="kicker">What this site serves, and on what terms</p>
   <h1>Licences</h1>
-  <p class="lede">ontosys is MIT. The two typefaces are under the SIL Open Font License. Everything on this site is served from this site: no script, font, picture or request goes to another one.</p>
+  <p class="lede">What this site says, draws and counts is yours to use under <a href="${CONTENT.url}" rel="license noopener">${CONTENT.name}</a>, with credit to ${esc(SITE.author)} and links to the site and the project. The code is MIT, and the two typefaces are under the SIL Open Font License. Everything on this site is served from this site: no script, font, picture or request goes to another one.</p>
 </header>
 <div class="lic">
+<section class="sec" id="use" aria-labelledby="use-h">
+  <h2 id="use-h">Use and attribution</h2>
+  <p>You may copy, share and adapt what you find here, for any purpose, commercial too, as long as you give credit: name the author, link this site (or the page you used) and the project, link the licence, and say whether you changed anything.</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>What</th><th>Licence</th><th>Credit</th></tr></thead><tbody>
+  <tr><td><b>The text of every page</b>, the figures and their drawings, the tables, the numbers and the data this site computed (the answers, <code>/data/</code>, the link preview picture)</td><td><a href="${CONTENT.url}" rel="license noopener">${CONTENT.name}</a></td><td>${esc(SITE.author)}, <a href="${SITE.authorUrl}" rel="noopener">styk.tv</a>; <a href="/">ontosys.io</a>; <a href="${SITE.repo}" rel="noopener">styk-tv/ontosys</a></td></tr>
+  <tr><td><b>Code</b>: this site's source, ontosys, its command line, libraries and WebAssembly, and what this site serves byte for byte from ontosys's repository (the vocabulary and cost catalog in Turtle, the explorer's screenshots)</td><td>MIT</td><td>Keep the copyright notice: © ${esc(SITE.author)}</td></tr>
+  <tr><td><b>The fonts</b>, Inter and Space Grotesk</td><td>SIL Open Font License 1.1</td><td><a href="#fonts">below</a></td></tr>
+  </tbody></table></div>
+  <h3>Credit, ready to copy</h3>
+  <p>As text:</p>
+  <pre class="credit">From ontosys.io (${SITE.url}), by ${esc(SITE.author)} (${SITE.authorUrl}), licensed ${CONTENT.name} (${CONTENT.url}).
+Project: ${SITE.repo}</pre>
+  <p>As HTML, with the page you used in place of the first link, and "adapted from" if you changed it:</p>
+  <pre class="credit">${esc(`From <a href="${SITE.url}/">ontosys.io</a> by <a href="${SITE.authorUrl}">${SITE.author}</a>, <a href="${CONTENT.url}">${CONTENT.name}</a>. Project: <a href="${SITE.repo}">styk-tv/ontosys</a>.`)}</pre>
+  <p>The author: <a href="${SITE.authorUrl}" rel="noopener">${esc(SITE.author)}</a> · <a href="${SITE.linkedin}" rel="noopener">LinkedIn</a> · <a href="${SITE.github}" rel="noopener">GitHub</a> · <a href="${SITE.discord}" rel="noopener">Discord</a>. Machines read the same terms in <a href="/llms.txt">llms.txt</a>, <a href="/robots.txt">robots.txt</a> and <a href="/humans.txt">humans.txt</a>, and every page names its licence in its head.</p>
+</section>
 <section class="sec" aria-labelledby="ontosys-h">
   <h2 id="ontosys-h">ontosys</h2>
   <p>ontosys, its command line, its library on crates.io and its npm package are released under the MIT licence, © ${esc(SITE.author)}. The text is the repository's <a href="${at("LICENSE")}" rel="noopener">LICENSE</a> at ${esc(PIN.tag)}; the npm package carries its own copy, shown here.</p>
   <details><summary>The licence, as the npm package ships it</summary><pre>${esc(readFileSync(join(root, "node_modules/ontosys/LICENSE"), "utf8").trim())}</pre></details>
+  <h3 id="name">The name, and where ontosys lives</h3>
+  <p>${esc(NAME_NOTE)}</p>
+  <ul class="official">
+    <li>The repository: <a href="${SITE.repo}" rel="noopener">github.com/styk-tv/ontosys</a></li>
+    <li>The packages: <a href="${SITE.crate}" rel="noopener">crates.io/crates/ontosys</a>, <a href="${SITE.npm}" rel="noopener">npmjs.com/package/ontosys</a>, <a href="${SITE.pypi}" rel="noopener">pypi.org/project/ontosys</a></li>
+    <li>The sites: <a href="/">ontosys.io</a> and <a href="${SITE.home2}" rel="noopener">styk.tv/ontosys</a></li>
+  </ul>
 </section>
 <section class="sec" id="fonts" aria-labelledby="fonts-h">
   <h2 id="fonts-h">The fonts</h2>
@@ -55,6 +78,6 @@ export default function licenses(ctx) {
 </div>`;
   return [{
     path: "licenses/index.html", priority: 0.3,
-    html: page({ section: "", head: meta({ title: "Licences: ontosys, the fonts, and what this site serves | ontosys", description: "ontosys is MIT; Inter and Space Grotesk are under the SIL Open Font License 1.1. What this site serves and from where: everything from this site, nothing from another.", path: "/licenses/" }) + css, body }),
+    html: page({ section: "", head: meta({ title: "Licences and attribution: CC BY 4.0 content, MIT code | ontosys", description: "This site's text, figures and data are CC BY 4.0, credited to Peter Styk with links to ontosys.io and the project; the code is MIT; the fonts are under the SIL OFL 1.1.", path: "/licenses/" }) + css, body }),
   }];
 }
