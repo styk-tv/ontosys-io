@@ -2,7 +2,7 @@
 // (web/screenshots/, served at /explorer/*.png) where the text talks about them.
 import { meta, page, crumbs, PIN, SITE, esc, at } from "../site.mjs";
 import { css, ld } from "./_ref.mjs";
-import { rewriter, shots } from "./_docs.mjs";
+import { rewriter, shots, pngSize } from "./_docs.mjs";
 
 export default function explorer(ctx) {
   const text = ctx.doc("SERVE").replace(/^# .*\n+/, "");
@@ -22,7 +22,7 @@ export default function explorer(ctx) {
 </header>
 <div class="callout"><b>It shows one built graph, read-only, and never fetches a repository.</b> <code>ontosys serve</code> reads what a build already wrote in <code>.ontosys/data/</code> and serves it on <code>127.0.0.1</code>, on your machine. Building is the job of <a href="/cli/">the command line</a> (<a href="/cli/serve/"><code>ontosys serve</code> and its flags</a>), and <a href="/live/">the live page</a> builds a repository in your browser instead.</div>
 <ul class="shots" aria-label="The screenshots in the guide">
-  ${strip.map((s) => `<li><a href="#${s.sec.id}"><img src="${s.src}" alt="" width="320" height="200" loading="lazy">${esc(s.alt || s.sec.title)}</a></li>`).join("\n  ")}
+  ${strip.map((s) => { const [w, h] = pngSize(ctx.root, s.src); return `<li><a href="#${s.sec.id}"><img src="${s.src}" alt="" width="${w}" height="${h}" loading="lazy">${esc(s.alt || s.sec.title)}</a></li>`; }).join("\n  ")}
 </ul>
 <div class="md">
 ${html}

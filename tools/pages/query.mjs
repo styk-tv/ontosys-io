@@ -125,7 +125,7 @@ ORDER BY ?property` },
 ];
 
 // how each build is pictured on its card
-const BICON = {
+export const BICON = {
   shop: ICON('<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>'),
   members: ICON('<circle cx="6" cy="7" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="8.5" cy="15" r="2.2"/><circle cx="15.5" cy="15" r="2.2"/><path d="M4 21h16"/>'),
   complexity: ICON('<path d="M3 20h18M3 20V4"/><path d="M5 18c6 0 10-3 14-13"/><circle cx="19" cy="5" r="1.6"/>'),

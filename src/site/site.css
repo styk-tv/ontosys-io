@@ -26,6 +26,9 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); font-feature-settings: "cv11", "ss01"; }
+/* an image is only ever narrowed: its height follows its width, so its width and height attributes give the
+   proportions (and the room it takes before it loads) and never a second, fixed dimension */
+img { max-width: 100%; height: auto; }
 a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:hover { color: var(--accent); }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .6em; }
@@ -269,7 +272,7 @@ select, input[type="text"], input[type="search"] { font: inherit; color: var(--i
 .md table { border-collapse: collapse; font-size: .88rem; margin: 1rem 0; display: block; overflow-x: auto; }
 .md th, .md td { border: 1px solid var(--line); padding: .4rem .7rem; text-align: left; }
 .md th { background: var(--bg2); }
-.md img { max-width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+.md img { max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
 .md blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 3px solid var(--line2); color: var(--ink2); }
 .md ul, .md ol { padding-left: 1.4rem; }
 .md li { margin: .25rem 0; }
@@ -287,11 +290,13 @@ select, input[type="text"], input[type="search"] { font: inherit; color: var(--i
 .tip b { color: var(--bg); }
 .tip code { background: none; border: 0; color: inherit; padding: 0; }
 
-.lab-grid { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.lab-grid { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.6rem; align-items: start; }
 .lab-nav { position: sticky; top: 5rem; display: flex; flex-direction: column; gap: .3rem; }
-.lab-nav a { display: block; padding: .55rem .75rem; border-radius: 8px; text-decoration: none; color: var(--ink2); font-size: .92rem; border: 1px solid transparent; }
+.lab-nav a { --b: var(--accent); display: flex; align-items: center; gap: .55rem; padding: .5rem .7rem; border-radius: 8px; text-decoration: none; color: var(--ink2); font-size: .92rem; border: 1px solid transparent; }
 .lab-nav a:hover { background: var(--card); border-color: var(--line); }
-.lab-nav a b { display: block; color: var(--ink); font-weight: 600; }
+.lab-nav a b { color: var(--ink); font-weight: 600; }
+.lab-nav a i { flex: none; width: 1.3rem; height: 1.3rem; display: grid; place-items: center; border-radius: 50%; font: 600 .7rem/1 var(--mono); color: var(--b); background: color-mix(in srgb, var(--b) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--b) 45%, var(--line)); }
+.lab-to-no-bound { --b: var(--hot); } .lab-to-resolving { --b: var(--edge); } .lab-to-bounds { --b: var(--g-ONLogN); } .lab-to-findings { --b: var(--g-ONK); }
 @media (max-width: 900px) { .lab-grid { grid-template-columns: 1fr; } .lab-nav { position: static; flex-direction: row; flex-wrap: wrap; } }
 .place { scroll-margin-top: 5rem; padding-bottom: 2rem; }
 .place + .place { border-top: 1px solid var(--line); padding-top: 2.2rem; }

@@ -3,6 +3,7 @@
 // and asks the same build again, live, the question that proves what the figure shows (src/lab/).
 import { esc, fmt, meta, page, crumbs, GROWTH } from "../site.mjs";
 import { labData } from "./_lab-data.mjs";
+import { bench } from "./_lab-bench.mjs";
 
 const GL = Object.fromEntries(GROWTH);
 const gc = (g) => (g ? `<span class="gc ${g}">${GL[g] || g}</span>` : `<span class="gc none">not stated</span>`);
@@ -25,7 +26,7 @@ export default function lab(ctx) {
   const reason = Object.fromEntries(d.reasons.map((r) => [r.id, r]));
   const t = d.totals;
 
-  const nav = `<nav class="lab-nav" aria-label="Places in the lab">${PLACES.map(([id, title, sub], i) => `<a href="#${id}" data-place="${id}"><b>${i + 1}. ${esc(title)}</b>${esc(sub)}</a>`).join("")}<p class="wasm lab-wasm">WebAssembly: loads when the first place asks</p></nav>`;
+  const nav = `<nav class="lab-nav" aria-label="Places in the lab">${PLACES.map(([id, title, sub], i) => `<a class="lab-to-${id}" href="#${id}" data-place="${id}" title="${esc(sub)}"><i>${i + 1}</i><b>${esc(title)}</b></a>`).join("")}<p class="wasm lab-wasm">WebAssembly: loads when the first place asks</p></nav>`;
 
   const chainRows = [...d.chain.chains, d.chain.shop].map((c) => `<tr><td>${c.map((f) => code(f.name)).join(" → ")}</td><td class="r">${c.map((f) => f.nesting).join(", ")}</td><td class="r">${c.map((f) => f.depth).join(", ")}</td><td>${gc(c[0].upper)}</td></tr>`).join("");
 
@@ -113,11 +114,19 @@ export default function lab(ctx) {
 
   const body = `
 ${crumbs([["/", "ontosys"], ["/lab/", "Lab"]])}
-<header class="page-head">
-  <p class="kicker">The lab · ${PLACES.length} places · 2D, and live</p>
-  <h1>Lab</h1>
-  <p class="lede">Five ideas of ontosys, each built as something to play with. Each figure plays by itself when it comes into view and holds still when you take a control. And each is checked against what ontosys's own graph says: your browser asks a real build in SPARQL, with ontosys ${esc(pin.version)}'s WebAssembly in a Worker, and shows the question it asked and the time it took.</p>
+<header class="page-head lab-head">
+  <div>
+    <p class="kicker">The lab · ${PLACES.length} places · 2D, and live</p>
+    <h1>Lab</h1>
+    <p class="lede">Five ideas of ontosys, each built as something to play with, and each checked against what ontosys's own graph says.</p>
+  </div>
+  <ul class="lab-how">
+    <li class="h-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span><b>It plays by itself.</b> Each figure starts when it comes into view.</span></li>
+    <li class="h-hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.6"/><circle cx="9" cy="16" r="2.6"/></svg><span><b>It holds still when you take a control.</b> From there it is yours to change.</span></li>
+    <li class="h-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>It is checked live.</b> Your browser asks a real build in SPARQL, with ontosys ${esc(pin.version)}'s WebAssembly in a Worker, and shows the question it asked and the time it took.</span></li>
+  </ul>
 </header>
+${bench(PLACES)}
 <div class="lab-grid">
 ${nav}
 <div class="lab-main">
